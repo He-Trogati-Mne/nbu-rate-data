@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-28T14:29:59.129Z",
-  "runId": "46154664415",
+  "checkedAt": "2026-11-28T18:56:40.865Z",
+  "runId": "46178229523",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -30,6 +30,12 @@
         }
       ],
       "reason": "http_error"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -78,6 +84,12 @@
       ],
       "reason": "skipped_restricted"
     },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "https://www.grant.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -103,12 +115,11 @@
       "attempts": [
         {
           "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
+          "status": "error",
+          "reason": "page.goto: Timeout 18000ms exceeded."
         }
       ],
-      "reason": "no_unambiguous_rates"
+      "reason": "error"
     },
     "universal": {
       "status": "not_updated",
