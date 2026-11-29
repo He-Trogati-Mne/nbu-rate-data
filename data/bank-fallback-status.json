@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-29T00:35:32.750Z",
-  "runId": "46206844289",
+  "checkedAt": "2026-11-29T06:26:31.280Z",
+  "runId": "46233235190",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -67,6 +67,12 @@
       ],
       "reason": "http_error"
     },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "https://www.grant.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "industrial": {
       "status": "not_updated",
       "primaryReason": "https://industrialbank.ua/ua/: HTTP 403; https://industrialbank.ua/: HTTP 403",
@@ -77,6 +83,19 @@
         }
       ],
       "reason": "skipped_restricted"
+    },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
     },
     "vostok": {
       "status": "not_updated",
@@ -90,19 +109,6 @@
       "attempts": [
         {
           "url": "https://mtb.ua/currency",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
           "http": 200,
           "tables": 0,
           "status": "no_unambiguous_rates"
@@ -151,6 +157,12 @@
       ],
       "reason": "skipped_restricted"
     },
+    "poltava": {
+      "status": "not_updated",
+      "primaryReason": "https://poltavabank.com/: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://poltavabank.com/\", waiting until \"domcontentloaded\"\n",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "family": {
       "status": "not_updated",
       "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
@@ -173,6 +185,12 @@
         }
       ],
       "reason": "http_error"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
