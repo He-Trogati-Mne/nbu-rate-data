@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-29T16:58:32.363Z",
-  "runId": "46286628322",
+  "checkedAt": "2026-11-29T23:09:35.631Z",
+  "runId": "46321433834",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -31,12 +31,6 @@
       ],
       "reason": "http_error"
     },
-    "ukrgas": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "pivdenny": {
       "status": "not_updated",
       "primaryReason": "https://bank.com.ua/currency-metals-rates: HTTP 403; https://front.bank.com.ua/currency-metals-rates: HTTP 403; https://front.bank.com.ua/: HTTP 403; https://bank.com.ua/: HTTP 403",
@@ -60,6 +54,12 @@
         }
       ],
       "reason": "http_error"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
