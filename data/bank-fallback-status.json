@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-29T15:39:23.431Z",
-  "runId": "46279286149",
+  "checkedAt": "2026-11-29T16:58:32.363Z",
+  "runId": "46286628322",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -30,6 +30,12 @@
         }
       ],
       "reason": "http_error"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "not_updated",
