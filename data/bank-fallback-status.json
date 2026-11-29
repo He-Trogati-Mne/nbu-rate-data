@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-29T08:07:25.153Z",
-  "runId": "46240835307",
+  "checkedAt": "2026-11-29T15:39:23.431Z",
+  "runId": "46279286149",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -78,12 +78,6 @@
       ],
       "reason": "skipped_restricted"
     },
-    "grant": {
-      "status": "not_updated",
-      "primaryReason": "https://www.grant.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -115,6 +109,12 @@
         }
       ],
       "reason": "no_unambiguous_rates"
+    },
+    "unex": {
+      "status": "not_updated",
+      "primaryReason": "https://unexbank.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "universal": {
       "status": "not_updated",
