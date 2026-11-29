@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-29T06:36:50.646Z",
-  "runId": "46234006136",
+  "checkedAt": "2026-11-29T07:59:56.767Z",
+  "runId": "46240263906",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -173,6 +173,12 @@
         }
       ],
       "reason": "http_error"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "The operation was aborted due to timeout",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
