@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-29T07:59:56.767Z",
-  "runId": "46240263906",
+  "checkedAt": "2026-11-29T08:07:25.153Z",
+  "runId": "46240835307",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -77,6 +77,12 @@
         }
       ],
       "reason": "skipped_restricted"
+    },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "https://www.grant.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "vostok": {
       "status": "not_updated",
@@ -173,12 +179,6 @@
         }
       ],
       "reason": "http_error"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "The operation was aborted due to timeout",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
