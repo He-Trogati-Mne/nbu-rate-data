@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-30T16:07:10.294Z",
-  "runId": "46457453125",
+  "checkedAt": "2026-11-30T17:22:48.855Z",
+  "runId": "46471950242",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -67,18 +67,16 @@
       ],
       "reason": "http_error"
     },
-    "asvio": {
+    "industrial": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403; https://industrialbank.ua/: HTTP 403",
       "attempts": [
         {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
+          "url": "https://industrialbank.ua/ua/",
+          "status": "skipped_restricted"
         }
       ],
-      "reason": "no_unambiguous_rates"
+      "reason": "skipped_restricted"
     },
     "vostok": {
       "status": "not_updated",
@@ -99,16 +97,18 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "industrial": {
+    "asvio": {
       "status": "not_updated",
-      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403; https://industrialbank.ua/: HTTP 403",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": [
         {
-          "url": "https://industrialbank.ua/ua/",
-          "status": "skipped_restricted"
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
         }
       ],
-      "reason": "skipped_restricted"
+      "reason": "no_unambiguous_rates"
     },
     "universal": {
       "status": "not_updated",
@@ -121,6 +121,12 @@
       ],
       "reason": "skipped_restricted"
     },
+    "avangard": {
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "No independently verified bank buy/sell source configured"
+    },
     "bizbank": {
       "status": "not_updated",
       "primaryReason": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/: HTTP 403; https://www.bisbank.com.ua/: HTTP 403",
@@ -132,9 +138,9 @@
       ],
       "reason": "skipped_restricted"
     },
-    "avangard": {
+    "family": {
       "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: HTTP 403",
+      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "No independently verified bank buy/sell source configured"
     },
@@ -154,12 +160,6 @@
         }
       ],
       "reason": "http_error"
-    },
-    "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "No independently verified bank buy/sell source configured"
     },
     "komin": {
       "status": "not_updated",
