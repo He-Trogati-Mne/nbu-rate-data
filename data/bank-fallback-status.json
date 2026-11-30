@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-30T05:08:37.676Z",
-  "runId": "46357232367",
+  "checkedAt": "2026-11-30T10:32:32.621Z",
+  "runId": "46400338726",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -67,6 +67,18 @@
       ],
       "reason": "http_error"
     },
+    "poltava": {
+      "status": "not_updated",
+      "primaryReason": "https://poltavabank.com/: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://poltavabank.com/\", waiting until \"domcontentloaded\"\n",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "kredo": {
+      "status": "not_updated",
+      "primaryReason": "https://kredobank.com.ua/info/kursy-valyut/commercial: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://kredobank.com.ua/info/kursy-valyut/commercial\", waiting until \"domcontentloaded\"\n",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "industrial": {
       "status": "not_updated",
       "primaryReason": "https://industrialbank.ua/ua/: HTTP 403; https://industrialbank.ua/: HTTP 403",
@@ -77,6 +89,19 @@
         }
       ],
       "reason": "skipped_restricted"
+    },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
     },
     "vostok": {
       "status": "not_updated",
@@ -97,25 +122,6 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
-    "unex": {
-      "status": "not_updated",
-      "primaryReason": "https://unexbank.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "universal": {
       "status": "not_updated",
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
@@ -127,18 +133,11 @@
       ],
       "reason": "skipped_restricted"
     },
-    "agroprosperis": {
+    "polikom": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [
-        {
-          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-          "http": 200,
-          "tables": 1,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
+      "primaryReason": "https://www.policombank.com/: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://www.policombank.com/\", waiting until \"domcontentloaded\"\n",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "avangard": {
       "status": "not_updated",
@@ -191,6 +190,12 @@
         }
       ],
       "reason": "error"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
   "updated": 0
