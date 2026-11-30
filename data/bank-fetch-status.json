@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-30T17:22:48.794Z",
-  "runId": "46471950242",
+  "checkedAt": "2026-11-30T17:50:34.318Z",
+  "runId": "46477082720",
   "updated": 33,
   "refreshed": 33,
   "total": 48,
@@ -135,17 +135,6 @@
       ],
       "rateDate": "2026-11-30"
     },
-    "a-bank": {
-      "status": "updated",
-      "source": "https://a-bank.com.ua/backend/api/v1/rates",
-      "via": "api",
-      "currencies": [
-        "EUR",
-        "USD"
-      ],
-      "rateDate": "2026-11-30",
-      "rateType": "cash"
-    },
     "ukrexim": {
       "status": "updated",
       "source": "https://www.eximb.com/ua/",
@@ -156,6 +145,17 @@
         "GBP"
       ],
       "rateDate": null
+    },
+    "a-bank": {
+      "status": "updated",
+      "source": "https://a-bank.com.ua/backend/api/v1/rates",
+      "via": "api",
+      "currencies": [
+        "EUR",
+        "USD"
+      ],
+      "rateDate": "2026-11-30",
+      "rateType": "cash"
     },
     "pravex": {
       "status": "updated",
@@ -181,6 +181,17 @@
       ],
       "rateDate": "2026-11-30",
       "rateType": "card"
+    },
+    "globus": {
+      "status": "updated",
+      "source": "https://globusbank.com.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "rateDate": null
     },
     "otp": {
       "status": "updated",
@@ -209,17 +220,6 @@
         ],
         "reason": "http_error"
       }
-    },
-    "globus": {
-      "status": "updated",
-      "source": "https://globusbank.com.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
-      ],
-      "rateDate": null
     },
     "kredo": {
       "status": "updated",
@@ -264,13 +264,15 @@
       ],
       "rateDate": "2026-11-30"
     },
-    "alliance": {
+    "ukrcapital": {
       "status": "updated",
-      "source": "https://www.alb.ua/",
-      "via": "browser",
+      "source": "https://www.ukrcapital.com.ua/",
+      "via": "html",
       "currencies": [
         "USD",
-        "EUR"
+        "EUR",
+        "GBP",
+        "PLN"
       ],
       "rateDate": null
     },
@@ -285,15 +287,23 @@
       ],
       "rateDate": null
     },
-    "ukrcapital": {
+    "alliance": {
       "status": "updated",
-      "source": "https://www.ukrcapital.com.ua/",
-      "via": "html",
+      "source": "https://www.alb.ua/",
+      "via": "browser",
       "currencies": [
         "USD",
-        "EUR",
-        "GBP",
-        "PLN"
+        "EUR"
+      ],
+      "rateDate": null
+    },
+    "grant": {
+      "status": "updated",
+      "source": "https://www.grant.ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR"
       ],
       "rateDate": null
     },
@@ -313,16 +323,6 @@
         ],
         "reason": "skipped_restricted"
       }
-    },
-    "grant": {
-      "status": "updated",
-      "source": "https://www.grant.ua/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
     },
     "vostok": {
       "status": "not_updated",
@@ -462,12 +462,6 @@
       "rateDate": "2026-11-30",
       "rateType": "cash"
     },
-    "avangard": {
-      "status": "not_updated",
-      "reason": "https://avgd.ua/: HTTP 403",
-      "previousUpdatedAt": null,
-      "previousSource": null
-    },
     "unex": {
       "status": "updated",
       "source": "https://unexbank.ua/",
@@ -477,6 +471,12 @@
         "EUR"
       ],
       "rateDate": null
+    },
+    "avangard": {
+      "status": "not_updated",
+      "reason": "https://avgd.ua/: HTTP 403",
+      "previousUpdatedAt": null,
+      "previousSource": null
     },
     "bizbank": {
       "status": "not_updated",
@@ -495,9 +495,9 @@
         "reason": "skipped_restricted"
       }
     },
-    "oksi": {
+    "metabank": {
       "status": "updated",
-      "source": "https://oxibank.ua/",
+      "source": "https://www.mbank.com.ua/",
       "via": "html",
       "currencies": [
         "USD",
@@ -505,9 +505,9 @@
       ],
       "rateDate": null
     },
-    "metabank": {
+    "oksi": {
       "status": "updated",
-      "source": "https://www.mbank.com.ua/",
+      "source": "https://oxibank.ua/",
       "via": "html",
       "currencies": [
         "USD",
