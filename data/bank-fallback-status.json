@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-30T10:32:32.621Z",
-  "runId": "46400338726",
+  "checkedAt": "2026-11-30T11:03:14.640Z",
+  "runId": "46405132579",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -67,18 +67,6 @@
       ],
       "reason": "http_error"
     },
-    "poltava": {
-      "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://poltavabank.com/\", waiting until \"domcontentloaded\"\n",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "kredo": {
-      "status": "not_updated",
-      "primaryReason": "https://kredobank.com.ua/info/kursy-valyut/commercial: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://kredobank.com.ua/info/kursy-valyut/commercial\", waiting until \"domcontentloaded\"\n",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "industrial": {
       "status": "not_updated",
       "primaryReason": "https://industrialbank.ua/ua/: HTTP 403; https://industrialbank.ua/: HTTP 403",
@@ -89,19 +77,6 @@
         }
       ],
       "reason": "skipped_restricted"
-    },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
     },
     "vostok": {
       "status": "not_updated",
@@ -122,6 +97,19 @@
       ],
       "reason": "no_unambiguous_rates"
     },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "universal": {
       "status": "not_updated",
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
@@ -132,12 +120,6 @@
         }
       ],
       "reason": "skipped_restricted"
-    },
-    "polikom": {
-      "status": "not_updated",
-      "primaryReason": "https://www.policombank.com/: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://www.policombank.com/\", waiting until \"domcontentloaded\"\n",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "avangard": {
       "status": "not_updated",
@@ -156,12 +138,6 @@
       ],
       "reason": "skipped_restricted"
     },
-    "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "No independently verified bank buy/sell source configured"
-    },
     "trust-capital": {
       "status": "not_updated",
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
@@ -179,6 +155,12 @@
       ],
       "reason": "http_error"
     },
+    "family": {
+      "status": "not_updated",
+      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "No independently verified bank buy/sell source configured"
+    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: page.goto: Timeout 35000ms exceeded.\nCall log:\n  - navigating to \"https://cib.com.ua/uk/about/page/informaciya-pro-bank\", waiting until \"domcontentloaded\"\n",
@@ -190,12 +172,6 @@
         }
       ],
       "reason": "error"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 0
