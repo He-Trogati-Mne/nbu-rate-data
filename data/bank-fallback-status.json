@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-01T21:36:24.991Z",
-  "runId": "46750034703",
+  "checkedAt": "2026-12-01T23:42:07.296Z",
+  "runId": "46771305512",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -14,6 +14,12 @@
         }
       ],
       "reason": "no_unambiguous_rates"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "raif": {
       "status": "not_updated",
@@ -54,6 +60,12 @@
         }
       ],
       "reason": "http_error"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
