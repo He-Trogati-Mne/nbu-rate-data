@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-30T17:50:34.372Z",
-  "runId": "46477082720",
+  "checkedAt": "2026-12-01T06:09:07.878Z",
+  "runId": "46587785248",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -55,6 +55,12 @@
       ],
       "reason": "http_error"
     },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk: HTTP 403; https://ideabank.ua/: HTTP 403",
@@ -78,6 +84,19 @@
       ],
       "reason": "skipped_restricted"
     },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -97,18 +116,11 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "asvio": {
+    "polikom": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
+      "primaryReason": "https://www.policombank.com/: HTTP 502",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "universal": {
       "status": "not_updated",
@@ -121,11 +133,30 @@
       ],
       "reason": "skipped_restricted"
     },
+    "agroprosperis": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [
+        {
+          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
+          "http": 200,
+          "tables": 1,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: HTTP 403",
       "attempts": [],
       "reason": "No independently verified bank buy/sell source configured"
+    },
+    "unex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "bizbank": {
       "status": "not_updated",
