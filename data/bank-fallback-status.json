@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-01T23:42:07.296Z",
-  "runId": "46771305512",
+  "checkedAt": "2026-12-02T02:12:39.439Z",
+  "runId": "46792793127",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -60,12 +60,6 @@
         }
       ],
       "reason": "http_error"
-    },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -150,12 +144,6 @@
       ],
       "reason": "skipped_restricted"
     },
-    "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "No independently verified bank buy/sell source configured"
-    },
     "trust-capital": {
       "status": "not_updated",
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
@@ -172,6 +160,12 @@
         }
       ],
       "reason": "http_error"
+    },
+    "family": {
+      "status": "not_updated",
+      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "No independently verified bank buy/sell source configured"
     },
     "komin": {
       "status": "not_updated",
