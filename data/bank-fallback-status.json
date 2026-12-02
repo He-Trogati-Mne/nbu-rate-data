@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-02T13:57:54.486Z",
-  "runId": "46896064097",
+  "checkedAt": "2026-12-02T19:05:04.289Z",
+  "runId": "46946427854",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -54,6 +54,12 @@
         }
       ],
       "reason": "http_error"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "https://www.intesasanpaolobank.ua/kursy-valyut: HTTP 503",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -160,6 +166,12 @@
         }
       ],
       "reason": "http_error"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
