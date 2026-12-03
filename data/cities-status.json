@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-03T16:25:00.578434+00:00",
-  "runId": "47150141513",
-  "updated": 6,
-  "total": 7,
-  "quoteRows": 48,
+  "checkedAt": "2026-12-03T17:59:55.948832+00:00",
+  "runId": "47168537332",
+  "updated": 7,
+  "total": 10,
+  "quoteRows": 51,
   "settlements": 12,
-  "failed": 1,
+  "failed": 3,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -69,6 +69,29 @@
       "settlements": [
         "Львів"
       ]
+    },
+    "clearing": {
+      "status": "updated",
+      "rows": 3,
+      "source": "https://clhs.com.ua/ua/kursi-valyut",
+      "settlements": [
+        "Київ"
+      ]
+    },
+    "bizbank": {
+      "status": "error",
+      "reason": "robots.txt HTTP 403; source skipped",
+      "source": "https://www.bisbank.com.ua/kurs-valyut/"
+    },
+    "unex": {
+      "status": "error",
+      "source": "https://unexbank.ua/privatnim-osobam/kursi-valyut",
+      "rows": 0,
+      "settlements": [],
+      "cityErrors": {
+        "source": "No unambiguous visible city selector"
+      },
+      "reason": "No unambiguous visible city selector"
     }
   }
 }
