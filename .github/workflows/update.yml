@@ -17,6 +17,10 @@ on:
         type: choice
         options: ['none', 'kraken', 'binance', 'all']
         default: 'none'
+      refresh_directory:
+        description: 'Примусово оновити довідник населених пунктів КАТОТТГ'
+        type: boolean
+        default: false
       publish:
         description: 'Зберегти дані у main (вимкніть для тесту)'
         type: boolean
@@ -29,7 +33,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,10 +41,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Залежності імпорту КАТОТТГ
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python -m pip install 'openpyxl>=3.1,<4'
       - name: Перевірка захисту історії
         run: |
           node scripts/update-all.mjs --self-test
           node scripts/bank-fallbacks.mjs --self-test
+          python scripts/fetch-cities.py --self-test
       - name: Встановлення Chromium
         timeout-minutes: 6
         continue-on-error: true
@@ -52,6 +64,7 @@ jobs:
           HISTORY: ${{ inputs.history && '1' || '0' }}
           NBU_ARCHIVE_IMPORT: ${{ inputs.archive || 'none' }}
           NBU_STOCK_BACKFILL: ${{ inputs.stock_backfill && '1' || '0' }}
+          NBU_REFRESH_DIRECTORY: ${{ inputs.refresh_directory && '1' || '0' }}
           CRYPTOCOMPARE_API_KEY: ${{ secrets.CRYPTOCOMPARE_API_KEY }}
         run: |
           if [[ "$HISTORY" == 1 ]]; then
@@ -69,6 +82,8 @@ jobs:
             data/bank-fallback-status.json
             data/bank-fetch-status.json
             data/stocks-status.json
+            data/cities-status.json
+            data/settlements/index.json
           if-no-files-found: warn
           retention-days: 7
       - name: Публікація JSON
