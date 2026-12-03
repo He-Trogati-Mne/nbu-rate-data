@@ -1,4 +1,4 @@
-// Fallbacks only for failed primary adapters; no proxy, credentials or access-control bypass.
+import {checkRobots,BOT} from './robots-policy.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 export const candidates = {
@@ -47,7 +47,6 @@ export function parseTables(tables,anchors,today){
   const dates=[...byDate.keys()].sort((a,b)=>String(b).localeCompare(String(a)));const d=dates[0];const data=byDate.get(d);
   if(data&&complete(data)&&fresh(d||table.rateDate,today))results.push({data,rateDate:d||table.rateDate||null,rateType:'bank_buy_sell'});
  }
- // Do not choose arbitrarily between different cash/card/online tables.
  if(!results.length)return null;
  if(results.some(x=>CODES.some(c=>JSON.stringify(x.data[c])!==JSON.stringify(results[0].data[c]))))return null;
  return results[0];
@@ -63,27 +62,29 @@ async function main(){
  const nbu=await read('data/nbu.json');const anchors=Object.fromEntries(nbu.data.filter(x=>CODES.includes(x.cc)).map(x=>[x.cc,Number(x.rate)]));
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const report={checkedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID||null,banks:{},updated:0};
- const pending=Object.entries(original.banks).filter(([,v])=>v.status!=='updated');
+ const pending=Object.entries(original.banks).filter(([,v])=>v.status!=='updated');report.total=pending.length;
+ const local=await read('data/cities.json').catch(()=>null);const localStatus=await read('data/cities-status.json').catch(()=>null);
  let browser;
  try{
   for(const [id,primary] of pending){
    const entry={status:'not_updated',primaryReason:primary.reason,attempts:[]};report.banks[id]=entry;
+   if(id==='mtb'&&(!start||Date.parse(localStatus?.checkedAt)>=Date.parse(start))){const rows=Object.values(local?.data||{}).flat().filter(r=>r.provider==='mtb'&&r.settlement==='Одеса'&&r.state==='updated'&&r.source==='https://mtb.ua/currency');const data=Object.fromEntries(rows.filter(r=>CODES.includes(r.currency)&&pair(String(r.buy),String(r.sell),anchors[r.currency])).map(r=>[r.currency,{buy:r.buy,sell:r.sell}]));if(complete(data)){await save('data/mtb.json',{updatedAt:rows[0].checkedAt,source:'mtb.ua',sourceUrl:rows[0].source,rateType:'cash',branch:rows[0].branch,via:'verified-city-adapter',data});Object.assign(entry,{status:'updated',source:rows[0].source,via:'verified-city-adapter',currencies:Object.keys(data)});original.banks[id]={...entry};report.updated++;continue;}}
+   if(/HTTP (?:401|403|429)|robots\.txt/i.test(primary.reason||'')){entry.reason='Source access restricted; no retry';continue;}
    if(!candidates[id]){entry.reason=['family','avangard','vostok'].includes(id)?'No independently verified bank buy/sell source configured':'No fallback configured';continue;}
    for(const url of candidates[id]){
-    // Respect an explicit refusal or rate limit from the same URL in this run.
     if((primary.reason||'').includes(`${url}: HTTP 403`)||(primary.reason||'').includes(`${url}: HTTP 401`)||/\b429\b/.test(primary.reason||'')){entry.attempts.push({url,status:'skipped_restricted'});continue;}
     const attempt={url};entry.attempts.push(attempt);let context;
     try{
+     await checkRobots(url);
      if(!browser){const {chromium}=await import('playwright');browser=await chromium.launch({headless:true});}
-     context=await browser.newContext({locale:'uk-UA',timezoneId:'Europe/Kyiv'});const page=await context.newPage();
+     context=await browser.newContext({locale:'uk-UA',timezoneId:'Europe/Kyiv',userAgent:BOT});const page=await context.newPage();
      const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:18000});attempt.http=response?.status()??null;
-     if(!response||!response.ok()){attempt.status='http_error';continue;}
+     if(!response||!response.ok()){attempt.status='http_error';if([401,403,429].includes(response?.status()))break;continue;}
      if(new URL(page.url()).hostname.replace(/^www\./,'')!==new URL(url).hostname.replace(/^www\./,'')){attempt.status='unexpected_redirect';continue;}
      await page.waitForTimeout(2000);
      const tables=await page.locator('table:visible').evaluateAll(ts=>ts.slice(0,30).map(t=>({rateDate:(()=>{const text=t.parentElement?.innerText||'';const m=text.match(/(?:станом на|на сьогодні|as of|on date)\s*[:,]?\s*(\d{2})\.(\d{2})\.(\d{4})/i);return m?`${m[3]}-${m[2]}-${m[1]}`:null;})(),rows:[...t.rows].filter(r=>r.getClientRects().length).slice(0,250).map(r=>[...r.cells].map(c=>c.innerText.trim()))})));
      let parsed=parseTables(tables,anchors,today);
      if(!parsed&&id==='raif'){
-      // Only a labelled cash block with exactly one buy/sell pair per row.
       const blocks=await page.locator('.bank-rate-body__body-block:visible').evaluateAll(bs=>bs.map(b=>({title:b.querySelector('.bank-rate-body__title-block')?.innerText||'',rows:[...b.querySelectorAll('.bank-rate-body__row')].map(r=>({left:r.querySelector('.bank-rate-body__col-left')?.innerText||'',right:r.querySelector('.bank-rate-body__col-right')?.innerText||''}))})));
       const cash=blocks.filter(b=>/^(у касі банку|cash(?: exchange)?(?: at (?:the )?bank)?)$/i.test(b.title.trim()));if(cash.length===1)parsed=parseRaif(cash[0].rows,anchors);
      }
@@ -91,7 +92,6 @@ async function main(){
      if(!parsed){attempt.status='no_unambiguous_rates';continue;}
      let old;try{old=await read(`data/${id}.json`);}catch(e){if(e.code!=='ENOENT')throw e;}
      if(parsed.rateDate&&old?.rateDate&&parsed.rateDate<old.rateDate){attempt.status='older_than_saved';continue;}
-     // A fallback must not silently remove currencies already present in a verified snapshot.
      if(old?.data&&Object.keys(old.data).some(k=>!Object.hasOwn(parsed.data,k))){attempt.status='partial_currency_coverage';continue;}
      const payload={updatedAt:new Date().toISOString(),source:new URL(url).hostname,via:'fallback-browser',sourceUrl:url,rateDate:parsed.rateDate,rateType:parsed.rateType,data:parsed.data};
      await save(`data/${id}.json`,payload);
