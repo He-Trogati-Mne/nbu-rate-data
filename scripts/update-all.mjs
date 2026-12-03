@@ -5,6 +5,8 @@ import { spawn } from 'node:child_process';
 const root = 'data', reportFile = `${root}/update-status.json`;
 const diagnostic = process.argv.includes('--diagnostics');
 const forceHistory = process.argv.includes('--history');
+const forceDirectory = process.argv.includes('--refresh-directory') || process.env.NBU_REFRESH_DIRECTORY === '1';
+const directoryInterval = 7 * 86400000;
 const started = new Date().toISOString(), today = started.slice(0,10);
 const archive = process.env.NBU_ARCHIVE_IMPORT || 'none';
 const report = { checkedAt: started, runId: process.env.GITHUB_RUN_ID || null, mode: diagnostic?'diagnostics':'update', stages: {}, historyProtection: [], sources: {} };
@@ -80,7 +82,7 @@ async function stage(name,script,env={},minutes=5,args=[]){
   const begin=Date.now();console.log(`\n=== ${name} ===`);
   const childEnv={...process.env};for(const k of ['NBU_FETCH_MODE','NBU_BANK_IDS','NBU_BANK_STATUS_FILE','NBU_CRYPTO_PROVIDERS','NBU_CRYPTO_BACKFILL_PAGES'])delete childEnv[k];Object.assign(childEnv,env);
   const result=await new Promise(resolve=>{
-    const child=spawn(script.endsWith('.py')?'python3':process.execPath,[`scripts/${script}`,...args],{env:childEnv,stdio:'inherit',detached:process.platform!=='win32'});
+    const child=spawn(script.endsWith('.py')?(process.env.NBU_PYTHON || (process.platform==='win32'?'python':'python3')):process.execPath,[`scripts/${script}`,...args],{env:childEnv,stdio:'inherit',detached:process.platform!=='win32'});
     let timedOut=false;const timer=setTimeout(()=>{timedOut=true;try{if(process.platform!=='win32')process.kill(-child.pid,'SIGKILL');else child.kill('SIGKILL');}catch{}},minutes*60000);
     child.once('error',e=>{clearTimeout(timer);resolve({status:'error',error:e.message});});
     child.once('close',(code,signal)=>{clearTimeout(timer);resolve({status:timedOut?'timeout':code===0?'finished':'error',exitCode:code,signal});});
@@ -110,7 +112,7 @@ function category(reason=''){
   return 'other_or_unknown';
 }
 async function collectReports(){
-  for(const id of ['core-status','bank-fetch-status','crypto-quotes-status','crypto-history-status','stocks-status','bank-health','bank-fallback-status','banks-registry','kuna-status']){
+  for(const id of ['core-status','bank-fetch-status','crypto-quotes-status','crypto-history-status','stocks-status','bank-health','bank-fallback-status','banks-registry','kuna-status','cities-status']){
     const value=await maybe(`${root}/${id}.json`);
     if(!value){report.sources[id]={missing:true};continue;}
     const current=typeof value.checkedAt==='string'&&Date.parse(value.checkedAt)>=Date.parse(started)&&(!value.runId||value.runId===report.runId);
@@ -132,17 +134,42 @@ async function repairNbuRecent(){
   if(added){h.updatedAt=new Date().toISOString();await save(file,h);}
   return {added,failures};
 }
+
+function directoryDecision(index, previousAttempt, force=forceDirectory) {
+  if(force) return 'run';
+  const stamp=Date.parse(index?.updatedAt || '');
+  if(index?.complete===true && Number.isFinite(stamp) && stamp<=Date.parse(started) && Date.parse(started)-stamp<directoryInterval) return 'weekly_success_already_recorded';
+  if(previousAttempt===today) return 'daily_attempt_already_recorded';
+  return 'run';
+}
+async function updateDirectory(before) {
+  const prefix='data/settlements/';
+  const index=await maybe(prefix+'index.json');
+  const decision=directoryDecision(index,report.dailyAttempts.settlements);
+  if(decision!=='run'){report.stages.settlements={status:decision};return;}
+  report.dailyAttempts.settlements=today;
+  const args=process.env.NBU_CATALOG_URL?['--url',process.env.NBU_CATALOG_URL]:[];
+  await stage('settlements','import-settlements.py',{},5,args);
+  if(report.stages.settlements.status==='finished')return;
+  for(const [file,bytes] of before)if(file.startsWith(prefix)){
+    await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,bytes);
+  }
+  try{for(const file of await files(prefix))if(!before.has(file))await fs.unlink(file);}
+  catch(e){if(e.code!=='ENOENT')throw e;}
+}
 async function main(){
-  // Read the previous report before updating. Invalid input JSON aborts before collectors run.
   const previous=await maybe(reportFile);
   report.dailyAttempts={...(previous?.dailyAttempts||{})};
   const before=new Map();for(const f of await files(root)){const bytes=await fs.readFile(f);JSON.parse(bytes);before.set(f,bytes);}
   try{
+    if(!diagnostic){
+      await stage('cities','fetch-cities.py',{},3);
+      await updateDirectory(before);
+    }
     await stage('core','fetch-core.mjs',{},3);
     await stage('banks','fetch.js',{NBU_FETCH_MODE:'banks'},9);
     if(report.stages.banks.status==='finished')await stage('bank_fallbacks','bank-fallbacks.mjs',{NBU_UPDATE_STARTED:started},8);
     await stage('stocks','fetch-stocks.mjs',{NBU_STOCK_BACKFILL:process.env.NBU_STOCK_BACKFILL==='1'?'1':'0'},6);
-    // Extras are quick and NBU history checks for new dates itself. Retry on every run.
     await stage('extras_and_nbu_history','fetch.js',{NBU_FETCH_MODE:'extras'},5);
     try{report.nbuRecentRepair=await repairNbuRecent();}catch(e){report.nbuRecentRepair={error:e.message};}
     if(forceHistory||diagnostic||report.dailyAttempts.crypto!==today){
@@ -173,6 +200,10 @@ async function main(){
   lines.push('','### Резервні парсери');
   for(const [id,b] of Object.entries(report.sources['bank-fallback-status']?.value?.banks||{}))lines.push(`- ${id}: ${b.status} — ${b.attempts?.map(a=>`${a.url}: ${a.http??''} ${a.status}${a.reason?' '+a.reason:''}`).join('; ')||b.reason||''}`);
   const stocks=report.sources['stocks-status']?.value;if(stocks)lines.push('',`### Акції: нові ${stocks.updated}, без змін ${stocks.unchanged??0}, старі джерела ${stocks.older??0}, помилки ${Object.keys(stocks.errors||{}).length}`);
+  const cityStatus=report.sources['cities-status']?.value;
+  if(cityStatus)lines.push('',`### Міста: котирувань ${cityStatus.quoteRows??0}, населених пунктів ${cityStatus.settlements??0}, помилок джерел ${cityStatus.failed??0}`);
+  const directory=await maybe('data/settlements/index.json');
+  if(directory)lines.push('',`### КАТОТТГ: ${directory.total??0} населених пунктів; оновлено ${directory.updatedAt??'—'}`);
   if(report.nbuRecentRepair)lines.push('',`### НБУ: доповнення останніх 7 днів — ${JSON.stringify(report.nbuRecentRepair)}`);
   lines.push('','### Захист історії',`- Відновлень: ${report.historyProtection.length}`);
   for(const h of report.historyProtection)lines.push(`- ${h.file}: ${h.action}${h.count==null?'':` (${h.count})`}${h.reason?' — '+h.reason:''}`);
@@ -183,5 +214,6 @@ if(process.argv.includes('--self-test')){
   if(protect('data/nbu-history.json',old,next)!==2||next.data['2003-01-01'].USD!==5||next.data['2003-01-01'].EUR!==6||next.data[today].USD!==45)throw Error('NBU self-test failed');
   const crypto={data:{coins:[{id:'btc',history:{'2020-01-01':10}},{id:'eth',history:{'2020-01-01':1}}]}}, fresh={data:{coins:[{id:'btc',history:{[today]:20}}]}};
   if(protect('data/crypto.json',crypto,fresh)!==2||fresh.data.coins.length!==2||fresh.data.coins[0].history['2020-01-01']!==10)throw Error('Crypto self-test failed');
-  console.log('History protection self-test passed');
+  if(directoryDecision(null,undefined,false)!=='run'||directoryDecision(null,today,false)!=='daily_attempt_already_recorded'||directoryDecision({complete:true,updatedAt:started},undefined,false)!=='weekly_success_already_recorded'||directoryDecision({complete:true,updatedAt:started},today,true)!=='run'||directoryDecision({complete:true,updatedAt:new Date(Date.parse(started)-directoryInterval-1000).toISOString()},undefined,false)!=='run')throw Error('Directory schedule self-test failed');
+  console.log('History protection and directory schedule self-tests passed');
 }else await main();
