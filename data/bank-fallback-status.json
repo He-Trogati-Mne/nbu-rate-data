@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-03T00:24:47.037Z",
-  "runId": "47002546226",
+  "checkedAt": "2026-12-03T11:15:40.657Z",
+  "runId": "47093463678",
   "banks": {
     "ukrsib": {
       "status": "not_updated",
@@ -14,6 +14,12 @@
         }
       ],
       "reason": "no_unambiguous_rates"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "raif": {
       "status": "not_updated",
@@ -138,6 +144,12 @@
       ],
       "reason": "skipped_restricted"
     },
+    "family": {
+      "status": "not_updated",
+      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "No independently verified bank buy/sell source configured"
+    },
     "trust-capital": {
       "status": "not_updated",
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
@@ -154,12 +166,6 @@
         }
       ],
       "reason": "http_error"
-    },
-    "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "No independently verified bank buy/sell source configured"
     },
     "komin": {
       "status": "not_updated",
