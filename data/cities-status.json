@@ -1,127 +1,74 @@
 {
-  "checkedAt": "2026-12-03T15:58:39.865726+00:00",
-  "runId": "47144916579",
-  "updated": 29,
-  "total": 29,
-  "quoteRows": 144,
-  "settlements": 31,
-  "failed": 0,
+  "checkedAt": "2026-12-03T16:25:00.578434+00:00",
+  "runId": "47150141513",
+  "updated": 6,
+  "total": 7,
+  "quoteRows": 48,
+  "settlements": 12,
+  "failed": 1,
   "sources": {
     "piraeus": {
       "status": "updated",
-      "rows": 32
+      "rows": 32,
+      "source": "https://www.piraeusbank.ua/ua/home/kursy-valyut",
+      "settlements": [
+        "Івано-Франківськ",
+        "Ірпінь",
+        "Дніпро",
+        "Житомир",
+        "Київ",
+        "Львів",
+        "Одеса",
+        "Харків",
+        "Хмельницький",
+        "Черкаси",
+        "Шпола"
+      ]
     },
-    "centro:Біла Церква": {
-      "status": "updated",
-      "rows": 4
+    "poltava": {
+      "status": "error",
+      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "source": "https://poltavabank.com/"
     },
-    "centro:Вінниця": {
+    "accord": {
       "status": "updated",
-      "rows": 4
+      "rows": 3,
+      "source": "https://accordbank.com.ua/ua/retail/currency-exchange/?tab=crossrates_tab",
+      "settlements": [
+        "Київ"
+      ]
     },
-    "centro:Дніпро": {
+    "mtb": {
       "status": "updated",
-      "rows": 4
+      "rows": 4,
+      "source": "https://mtb.ua/currency",
+      "settlements": [
+        "Одеса"
+      ]
     },
-    "centro:Житомир": {
+    "polikom": {
       "status": "updated",
-      "rows": 4
+      "rows": 3,
+      "source": "https://www.policombank.com/kurs-valjut",
+      "settlements": [
+        "Чернігів"
+      ]
     },
-    "centro:Запоріжжя": {
+    "radabank": {
       "status": "updated",
-      "rows": 4
+      "rows": 3,
+      "source": "https://www.radabank.com.ua/",
+      "settlements": [
+        "Дніпро"
+      ]
     },
-    "centro:Івано-Франківськ": {
+    "kredo": {
       "status": "updated",
-      "rows": 4
-    },
-    "centro:Кам’янець-Подільський": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Кам’янське": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Ковель": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Кременчук": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Кривий Ріг": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Кропивницький": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Луцьк": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Львів": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Миколаїв": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Одеса": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Полтава": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Рівне": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Суми": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Тернопіль": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Ужгород": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Умань": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Харків": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Херсон": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Хмельницький": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Черкаси": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Чернівці": {
-      "status": "updated",
-      "rows": 4
-    },
-    "centro:Чернігів": {
-      "status": "updated",
-      "rows": 4
+      "rows": 3,
+      "source": "https://kredobank.com.ua/info/kursy-valyut/commercial",
+      "settlements": [
+        "Львів"
+      ]
     }
   }
 }
