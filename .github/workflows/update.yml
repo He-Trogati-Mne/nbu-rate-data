@@ -53,6 +53,7 @@ jobs:
           node scripts/update-all.mjs --self-test
           node scripts/bank-fallbacks.mjs --self-test
           python scripts/fetch-cities.py --self-test
+          node scripts/city-unex.mjs --self-test
       - name: Встановлення Chromium
         timeout-minutes: 6
         continue-on-error: true
@@ -84,6 +85,8 @@ jobs:
             data/stocks-status.json
             data/cities-status.json
             data/city-branches.json
+            data/bank-registry-status.json
+            data/bank-files.json
             data/settlements/index.json
           if-no-files-found: warn
           retention-days: 7
