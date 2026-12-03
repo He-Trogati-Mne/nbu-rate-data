@@ -111,7 +111,7 @@ function category(reason=''){
   return 'other_or_unknown';
 }
 async function collectReports(){
-  for(const id of ['core-status','bank-fetch-status','crypto-quotes-status','crypto-history-status','stocks-status','bank-health','bank-fallback-status','banks-registry','kuna-status','cities-status']){
+  for(const id of ['core-status','bank-fetch-status','crypto-quotes-status','crypto-history-status','stocks-status','bank-health','bank-fallback-status','banks-registry','bank-registry-status','kuna-status','cities-status']){
     const value=await maybe(`${root}/${id}.json`);
     if(!value){report.sources[id]={missing:true};continue;}
     const current=typeof value.checkedAt==='string'&&Date.parse(value.checkedAt)>=Date.parse(started)&&(!value.runId||value.runId===report.runId);
@@ -161,7 +161,8 @@ async function main(){
   const before=new Map();for(const f of await files(root)){const bytes=await fs.readFile(f);JSON.parse(bytes);before.set(f,bytes);}
   try{
     if(!diagnostic){
-      await stage('cities','fetch-cities.py',{},3);
+      await stage('cities','fetch-cities.py',{},7);
+      if(report.stages.cities.status==='finished')await stage('city_unex','city-unex.mjs',{},3);
       await updateDirectory(before);
     }
     await stage('core','fetch-core.mjs',{},3);
@@ -186,20 +187,23 @@ async function main(){
     }
     await stage('bank_health','bank-health.mjs',{},1);
   }finally{await guard(before);}
+  const bankIds=[...new Set(['privat','mono',...Object.keys((await maybe('data/bank-fetch-status.json'))?.banks||{}),...Object.keys((await maybe('data/bank-files.json'))?.known||{})])];
+  const available=[];for(const id of bankIds){if(!/^[a-z0-9-]+$/.test(id))continue;const b=await maybe(`data/${id}.json`);if(b?.data&&b.updatedAt)available.push(id);}
+  await save('data/bank-files.json',{schemaVersion:1,checkedAt:new Date().toISOString(),files:available.sort(),known:Object.fromEntries(bankIds.map(id=>[id,true]))});
   await collectReports();
   if(diagnostic){await stage('bank_browser_diagnostics','bank-diagnostics.mjs',{BANK_IDS:process.env.BANK_IDS||'all'},48);await save('diagnostics/update-report.json',report);}
   else await save(reportFile,report);
   const lines=['## NBU Rate — звіт',`- Режим: ${report.mode}`, ...Object.entries(report.stages).map(([k,v])=>`- ${k}: ${v.status}${v.seconds===undefined?'':` (${v.seconds}s)`}`),'','### Джерела'];
   for(const [id,r] of Object.entries(report.sources)){
     if(r.missing){lines.push(`- ${id}: відсутній звіт`);continue;}
-    const v=r.value;lines.push(`- ${id}: ${r.current?'поточна перевірка':'попередній звіт'}${Number.isFinite(v.updated)?` ${v.updated}/${v.total}`:''}${Array.isArray(v.failures)?` — ${v.failures.length} помилок`:''}`);
+    const v=r.value;lines.push(`- ${id}: ${r.current?'поточна перевірка':'попередній звіт'}${Number.isFinite(v.updated)?` ${v.updated}${Number.isFinite(v.total)?'/'+v.total:''}`:''}${Array.isArray(v.failures)?` — ${v.failures.length} помилок`:''}`);
   }
   lines.push('','### Банки — помилки (див. час звіту)');for(const b of report.bankIssues||[])lines.push(`- ${b.bank}: ${b.category} — ${String(b.reason||'unknown').replace(/\n/g,' ')}`);
   lines.push('','### Резервні парсери');
   for(const [id,b] of Object.entries(report.sources['bank-fallback-status']?.value?.banks||{}))lines.push(`- ${id}: ${b.status} — ${b.attempts?.map(a=>`${a.url}: ${a.http??''} ${a.status}${a.reason?' '+a.reason:''}`).join('; ')||b.reason||''}`);
   const stocks=report.sources['stocks-status']?.value;if(stocks)lines.push('',`### Акції: нові ${stocks.updated}, без змін ${stocks.unchanged??0}, старі джерела ${stocks.older??0}, помилки ${Object.keys(stocks.errors||{}).length}`);
   const cityStatus=report.sources['cities-status']?.value;
-  if(cityStatus)lines.push('',`### Міста: котирувань ${cityStatus.quoteRows??0}, населених пунктів ${cityStatus.settlements??0}, помилок джерел ${cityStatus.failed??0}`);
+  if(cityStatus){lines.push('',`### Міста: котирувань ${cityStatus.quoteRows??0}, населених пунктів ${cityStatus.settlements??0}, помилок джерел ${cityStatus.failed??0}`);for(const [id,s] of Object.entries(cityStatus.sources||{}))lines.push(`- ${id}: ${s.status}${s.reason?' — '+s.reason:''}${s.rows!=null?' · '+s.rows+' котирувань':''}`);}
   const directory=await maybe('data/settlements/index.json');
   if(directory)lines.push('',`### КАТОТТГ: ${directory.total??0} населених пунктів; оновлено ${directory.updatedAt??'—'}`);
   if(report.nbuRecentRepair)lines.push('',`### НБУ: доповнення останніх 7 днів — ${JSON.stringify(report.nbuRecentRepair)}`);
