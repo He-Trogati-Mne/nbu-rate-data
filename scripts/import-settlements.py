@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Import the official KATOTTG workbook. Requires openpyxl. No partial publication."""
 import argparse, io, json, re, urllib.request
 from collections import defaultdict
@@ -9,7 +8,6 @@ SOURCE='https://mindev.gov.ua/storage/app/sites/1/uploaded-files/kodifikator-07-
 REGIONS=dict(zip('01 05 07 12 14 18 21 23 26 32 35 44 46 48 51 53 56 59 61 63 65 68 71 73 74 80 85'.split(),'simferopol vinnytsia lutsk dnipro donetsk zhytomyr uzhhorod zaporizhzhia ivano-frankivsk kyiv kropyvnytskyi luhansk lviv mykolaiv odesa poltava rivne sumy ternopil kharkiv kherson khmelnytskyi cherkasy chernivtsi chernihiv kyiv sevastopol'.split()))
 CODE=re.compile(r'UA\d{17}$')
 def parse(wb):
-    # Official layout: five hierarchy columns, category, name. Detect rows by valid code and category.
     best=[]
     for ws in wb.worksheets:
         rows=[]
@@ -30,7 +28,6 @@ def parse(wb):
         region=REGIONS.get(code[2:4]);
         if not region:continue
         seen.add(code)
-        # Parent codes have a separate unique system number; match hierarchy prefix instead.
         regions[region].append([code,name,kind,'',''])
     parents={}
     for code,kind,name in best:
