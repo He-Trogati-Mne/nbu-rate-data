@@ -4,15 +4,16 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.request import Request, urlopen
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 from urllib.error import HTTPError
-from urllib.robotparser import RobotFileParser
+
 from zoneinfo import ZoneInfo
 
 ROOT=Path('data'); PIR='https://www.piraeusbank.ua/ua/home/kursy-valyut'; POL='https://poltavabank.com/'
 UA='NBU-Rate/1.0 (+https://nbu-rate.info/)'
 SOURCES={'piraeus': 'https://www.piraeusbank.ua/ua/home/kursy-valyut', 'poltava': 'https://poltavabank.com/', 'accord': 'https://accordbank.com.ua/ua/retail/currency-exchange/?tab=crossrates_tab', 'mtb': 'https://mtb.ua/currency', 'polikom': 'https://www.policombank.com/kurs-valjut', 'radabank': 'https://www.radabank.com.ua/', 'kredo': 'https://kredobank.com.ua/info/kursy-valyut/commercial'}
-HOSTS={urlparse(u).hostname for u in SOURCES.values()} | {'piraeusbank.ua','www.poltavabank.com','www.accordbank.com.ua','www.mtb.ua','policombank.com','radabank.com.ua','www.kredobank.com.ua'}
+SOURCES.update({'unex':'https://unexbank.ua/privatnim-osobam/kursi-valyut','clearing':'https://clhs.com.ua/ua/kursi-valyut','bizbank':'https://www.bisbank.com.ua/kurs-valyut/'})
+HOSTS={urlparse(u).hostname for u in SOURCES.values()} | {'piraeusbank.ua','www.poltavabank.com','www.accordbank.com.ua','www.mtb.ua','policombank.com','radabank.com.ua','www.kredobank.com.ua','www.clhs.com.ua','bisbank.com.ua'}
 REGIONS={'Київ':'kyiv','Вінниця':'vinnytsia','Луцьк':'lutsk','Дніпро':'dnipro','Житомир':'zhytomyr','Ужгород':'uzhhorod','Запоріжжя':'zaporizhzhia','Івано-Франківськ':'ivano-frankivsk','Кропивницький':'kropyvnytskyi','Львів':'lviv','Миколаїв':'mykolaiv','Одеса':'odesa','Полтава':'poltava','Рівне':'rivne','Суми':'sumy','Тернопіль':'ternopil','Харків':'kharkiv','Херсон':'kherson','Хмельницький':'khmelnytskyi','Черкаси':'cherkasy','Чернівці':'chernivtsi','Чернігів':'chernihiv','Ірпінь':'kyiv','Біла Церква':'kyiv','Ковель':'lutsk','Кременчук':'poltava','Кривий Ріг':'dnipro','Кам’янське':'dnipro','Кам’янець-Подільський':'khmelnytskyi','Умань':'cherkasy','Шпола':'cherkasy'}
 def norm(s): return unicodedata.normalize('NFC',s).replace('’',"'").replace('ʼ',"'").strip().casefold()
 NAMES={norm(k):k for k in REGIONS}
@@ -38,26 +39,50 @@ class Page(HTMLParser):
         if self.heading is not None:self.heading.append(s)
     @property
     def text(self):return ' '.join(self.parts)
+ROBOTS_CACHE={}
+def robots_allowed(raw,url):
+    groups=[];group=None
+    for line in raw.splitlines():
+        line=line.split('#',1)[0]
+        if ':' not in line:continue
+        k,v=(x.strip() for x in line.split(':',1));k=k.lower()
+        if k=='user-agent':
+            if group is None or group[1]:group=([],[]);groups.append(group)
+            group[0].append(v.lower())
+        elif group and k in ('allow','disallow') and v:group[1].append((k,v))
+    specific=[g for g in groups if any(a!='*' and a in 'nbu-rate' for a in g[0])]
+    selected=specific or [g for g in groups if '*' in g[0]]
+    u=urlparse(url);target=u.path+('?' + u.query if u.query else '');matches=[]
+    for _,rules in selected:
+        for kind,rule in rules:
+            pattern='^'+'.*'.join(re.escape(x) for x in rule.rstrip('$').split('*'))+('$' if rule.endswith('$') else '')
+            if re.search(pattern,target):matches.append((len(rule.replace('*','').replace('$','')),kind=='allow'))
+    return max(matches,default=(0,True))[1]
+
 def fetch(url):
     parsed=urlparse(url)
     if parsed.scheme!='https' or parsed.hostname not in HOSTS:raise ValueError('Source not allowlisted')
     robots_url=f'https://{parsed.netloc}/robots.txt'
     try:
-        with urlopen(Request(robots_url,headers={'User-Agent':UA}),timeout=10) as r:
-            if urlparse(r.geturl()).hostname not in HOSTS:raise ValueError('Unexpected robots redirect')
-            raw=r.read(512_000).decode('utf-8',errors='replace')
+        if robots_url in ROBOTS_CACHE:raw=ROBOTS_CACHE[robots_url]
+        else:
+            with urlopen(Request(robots_url,headers={'User-Agent':UA}),timeout=10) as r:
+                if urlparse(r.geturl()).hostname not in HOSTS:raise ValueError('Unexpected robots redirect')
+                raw=r.read(512_000).decode('utf-8',errors='replace')
+            ROBOTS_CACHE[robots_url]=raw
     except HTTPError as e:
         if e.code not in (404,410):raise ValueError(f'robots.txt HTTP {e.code}; source skipped') from e
         raw=''
-    rules=RobotFileParser();rules.parse(raw.splitlines())
-    if not rules.can_fetch('NBU-Rate',url):raise ValueError('robots.txt disallows collection')
+    if not robots_allowed(raw,url):raise ValueError('robots.txt disallows collection')
     with urlopen(Request(url,headers={'User-Agent':UA,'Accept':'text/html','Cache-Control':'no-cache'}),timeout=15) as r:
         if urlparse(r.geturl()).hostname not in HOSTS:raise ValueError('Unexpected redirect')
         return Page(r.read(5_000_000).decode(r.headers.get_content_charset() or 'utf-8',errors='replace'))
 
 def allowed(r):
     expected=SOURCES.get(r.get('provider'))
-    return expected is not None and r.get('source')==expected and r.get('kind')=='bank' and r.get('rateType')=='cash'
+    source=r.get('source','')
+    same=source==expected or (r.get('provider')=='bizbank' and source in BIS_URLS.values())
+    return expected is not None and same and r.get('kind')=='bank' and r.get('rateType')=='cash'
 
 RATE=r'(?:\d{1,3}[.,]\d{1,4}|[-–—])'
 NEW_RATE=r'(?:\d{1,3}(?:[.,]\d{1,4})?|[-–—])'
@@ -150,21 +175,72 @@ def kredo(page,checked):
     stamp=f'{int(d[1]):02d}.{months.index(d[2].lower())+1:02d}.{d[3]}'
     return local_rows('kredo','Львів','Курси відділень Львова (не окремої каси)',[(c,b,a) for c,a,b in q],checked,date_at(stamp,checked),'date','city')
 
+# One adapter per bank, separate city endpoint for each officially linked BIS page.
+BIS_SLUGS={'Київ':'kyyiv','Полтава':'poltava'}
+# Additional URLs must be discovered from official city links, not guessed.
+BIS_URLS={city:SOURCES['bizbank']+slug+'/' for city,slug in BIS_SLUGS.items()}
+def clearing(page,checked):
+    m=re.search(r'Курс валют в касі банку станом на (\d{2}\.\d{2}\.\d{4})\s*-\s*(Головний офіс,\s*м\.\s*Київ,.*?)\s+Валюти\s+Купівля\s+Продаж\s+НБУ\s+(.*?)\s+Курс конвертації по карткам',page.text,re.I)
+    if not m:raise ValueError('Kyiv head office cash table missing')
+    quotes=[]
+    for code,name in [('USD','Долар США'),('EUR','Євро'),('GBP','(?:Англійський )?Фунт Стерлінгів')]:
+        q=re.search(name+r'\s+('+NEW_RATE+r')\s+('+NEW_RATE+r')\s+'+NEW_RATE+r'(?=\s|$)',m[3],re.I)
+        if q:quotes.append((code,q[1],q[2]))
+    if not {'USD','EUR'}.issubset({x[0] for x in quotes}):raise ValueError('Incomplete cash table')
+    return local_rows('clearing','Київ',m[2],quotes,checked,date_at(m[1],checked),'date')
+def bis_page(page,checked,city,url):
+    heading='Курс валют в місті '+city
+    if not any(norm(h)==norm(heading) for h in page.headings):raise ValueError('City heading mismatch')
+    m=re.search(re.escape(heading)+r'\s+(\d{2}\.\d{2}\.\d{4}).*?Комерційний Курс\s+Курс для Карткових рахунків\s+Курс НБУ\s+Купівля\s+Продаж\s+(.*?)\s+Купівля\s+Продаж',page.text,re.I)
+    if not m:raise ValueError('Commercial city table missing')
+    pairs=re.findall(r'\b(USD|EUR|PLN|GBP)\s+('+NEW_RATE+r')\s+('+NEW_RATE+r')(?=\s|$)',m[2]);published=date_at(m[1],checked)
+    result=local_rows('bizbank',city,'Комерційний курс міста (не окрема каса)',pairs,checked,published,'date','city')
+    if not {'USD','EUR'}.issubset({r['currency'] for r in result}):raise ValueError('Incomplete city table')
+    for r in result:r['source']=url
+    return result
+def discover_bis(page):
+    out={}
+    for href,title in page.links:
+        m=re.fullmatch(r'Курс валют\s+(.+)',title,re.I)
+        if not m:continue
+        city=NAMES.get(norm(m[1]));url=urljoin(SOURCES['bizbank'],href);u=urlparse(url)
+        if city and u.scheme=='https' and u.hostname=='www.bisbank.com.ua' and re.fullmatch(r'/kurs-valyut/[a-z-]+/',u.path) and not u.query and not u.fragment:out[city]=url
+    return out
+def bizbank(checked):
+    discovered=discover_bis(fetch(SOURCES['bizbank']));BIS_URLS.update(discovered)
+    if not discovered:raise ValueError('No official city links')
+    out=[];errors={}
+    for city,url in discovered.items():
+        try:out.extend(bis_page(fetch(url),checked,city,url))
+        except Exception as e:
+            errors[city]=str(e)
+            if re.search(r'HTTP (401|403|429)|robots.txt',str(e)):break
+    if not out:raise ValueError('No city quotes: '+str(errors))
+    return out,errors
+
 def write(name,value):
     ROOT.mkdir(exist_ok=True);p=ROOT/name;tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');tmp.replace(p)
 def main():
     checked=now();oldpath=ROOT/'cities.json';old=json.loads(oldpath.read_text(encoding='utf-8')) if oldpath.exists() else {'data':{}}
+    # Existing BIS records are accepted only from validated canonical city paths; all other providers retain exact URL allowlist.
+    for rows in old['data'].values():
+        for r in rows:
+            if r.get('provider')=='bizbank' and r.get('settlement') in REGIONS and re.fullmatch(r'https://www\.bisbank\.com\.ua/kurs-valyut/[a-z-]+/',r.get('source','')):BIS_URLS[r['settlement']]=r['source']
     prev=[r for rows in old['data'].values() for r in rows if allowed(r)];out=[];status={};tasks={}
     def attempt(key,fn):
-        try:rows=fn();return key,rows,None
-        except Exception as e:return key,[],str(e)
+        try:
+            result=fn();rows,details=result if isinstance(result,tuple) else (result,{})
+            return key,rows,None,details
+        except Exception as e:return key,[],str(e),{}
     tasks['piraeus']=lambda:piraeus(fetch(PIR),checked)
     tasks['poltava']=lambda:poltava(fetch(POL),checked)
-    for provider,parser in [('accord',accord),('mtb',mtb),('polikom',polikom),('radabank',radabank),('kredo',kredo)]:
+    for provider,parser in [('accord',accord),('mtb',mtb),('polikom',polikom),('radabank',radabank),('kredo',kredo),('clearing',clearing)]:
         tasks[provider]=lambda provider=provider,parser=parser:parser(fetch(SOURCES[provider]),checked)
+    tasks['bizbank']=lambda:bizbank(checked)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        for key,rows,error in ex.map(lambda kv:attempt(*kv),tasks.items()):
+        for key,rows,error,details in ex.map(lambda kv:attempt(*kv),tasks.items()):
             status[key]={'status':'error','reason':error,'source':SOURCES[key]} if error else {'status':'updated','rows':len(rows),'source':SOURCES[key],'settlements':sorted({r['settlement'] for r in rows})}
+            if details:status[key]['cityErrors']=details
             print(key,status[key]);out.extend(rows)
     def key(r):return (r['provider'],r['settlement'],r['branch'],r['currency'])
     fresh={key(r):r for r in out}
@@ -202,5 +278,9 @@ def test():
         try:parser(Page(html.replace(city,'Інше місто')),checked)
         except ValueError:pass
         else:raise AssertionError('Unverified city accepted: '+parser.__name__)
-    print('City parser self-test passed (7 sources)')
+    q=clearing(Page('Курс валют в касі банку станом на 03.12.2026 - Головний офіс, м. Київ, вул. Борисоглібська, 5-A Валюти Купівля Продаж НБУ Долар США 45.00 45.50 45.20 Євро 49.00 49.60 49.25 Курс конвертації по карткам'),checked);assert q[0]['buy']==45 and allowed(q[0])
+    q=bis_page(Page('<h1>Курс валют в місті Полтава</h1> 03.12.2026 Комерційний Курс Курс для Карткових рахунків Курс НБУ Купівля Продаж USD 45.00 45.50 EUR 49.00 49.60 EUR/USD 1.09 1.10 Купівля Продаж USD 40 60'),checked,'Полтава',BIS_URLS['Полтава']);assert len(q)==2 and q[0]['buy']==45 and allowed(q[0]);assert discover_bis(Page('<a href="/kurs-valyut/poltava/">Курс валют Полтава</a>'))=={'Полтава':BIS_URLS['Полтава']}
+    assert not robots_allowed('User-agent: *\nDisallow: /',PIR)
+    assert not robots_allowed('User-agent: *\nDisallow: /*.pdf$\nAllow: /','https://example.com/file.pdf')
+    print('City parser self-test passed (9 sources)')
 if __name__=='__main__':test() if '--self-test' in sys.argv else main()
