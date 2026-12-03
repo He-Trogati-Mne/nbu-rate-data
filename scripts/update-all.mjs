@@ -71,7 +71,6 @@ function protect(file,old,next) {
     for(const k of ['symbol','base','quote','currency','interval'])if(old[k]&&next[k]!==old[k])throw Error(`Archive metadata changed: ${k}`);
     return historyMap(old.data,next.data,{lockPast:file.startsWith('data/crypto-history/')});
   }
-  // Other existing files: reject empty/replaced snapshot containers.
   if(own(old,'data')) {
     if(Array.isArray(old.data)&&old.data.length&&(!Array.isArray(next.data)||!next.data.length))throw Error('Empty snapshot');
     if(obj(old.data)&&Object.keys(old.data).length&&(!obj(next.data)||!Object.keys(next.data).length))throw Error('Empty snapshot');
@@ -134,7 +133,6 @@ async function repairNbuRecent(){
   if(added){h.updatedAt=new Date().toISOString();await save(file,h);}
   return {added,failures};
 }
-
 function directoryDecision(index, previousAttempt, force=forceDirectory) {
   if(force) return 'run';
   const stamp=Date.parse(index?.updatedAt || '');
