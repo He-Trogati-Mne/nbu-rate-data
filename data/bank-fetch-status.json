@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-03T20:48:55.064Z",
-  "runId": "47198529416",
-  "updated": 31,
-  "refreshed": 31,
+  "checkedAt": "2026-12-04T00:38:35.849Z",
+  "runId": "47237387912",
+  "updated": 30,
+  "refreshed": 30,
   "total": 48,
-  "notUpdated": 17,
+  "notUpdated": 18,
   "banks": {
     "ukrsib": {
       "status": "updated",
@@ -15,7 +15,7 @@
         "EUR",
         "GBP"
       ],
-      "rateDate": "2026-12-03",
+      "rateDate": "2026-12-04",
       "rateType": "cash"
     },
     "sense": {
@@ -26,7 +26,7 @@
         "USD",
         "EUR"
       ],
-      "rateDate": "2026-12-03",
+      "rateDate": "2026-12-04",
       "rateType": "cash"
     },
     "pumb": {
@@ -41,21 +41,21 @@
       "previousUpdatedAt": null,
       "previousSource": null
     },
-    "ukrgas": {
-      "status": "not_updated",
-      "reason": "https://www.ukrgasbank.com/: fetch failed",
-      "previousUpdatedAt": "2026-12-03T16:25:22.193Z",
-      "previousSource": "www.ukrgasbank.com"
-    },
     "pivdenny": {
       "status": "not_updated",
       "reason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
       "previousUpdatedAt": "2026-11-23T21:40:20.117Z",
       "previousSource": "bank.com.ua"
     },
+    "ukrgas": {
+      "status": "not_updated",
+      "reason": "https://www.ukrgasbank.com/: fetch failed",
+      "previousUpdatedAt": "2026-12-03T16:25:22.193Z",
+      "previousSource": "www.ukrgasbank.com"
+    },
     "ukrexim": {
       "status": "updated",
-      "source": "https://www.eximb.com/ua/business/pryvatnym-klientam/pryvatnym-klientam-inshi-poslugy/obmin-valyut/kursy-valyut/",
+      "source": "https://www.eximb.com/ua/",
       "via": "browser",
       "currencies": [
         "USD",
@@ -87,7 +87,7 @@
         "EUR",
         "USD"
       ],
-      "rateDate": "2026-12-03",
+      "rateDate": "2026-12-04",
       "rateType": "cash"
     },
     "oschad": {
@@ -98,7 +98,7 @@
         "USD",
         "EUR"
       ],
-      "rateDate": "2026-12-03"
+      "rateDate": "2026-12-04"
     },
     "pravex": {
       "status": "updated",
@@ -109,7 +109,7 @@
         "EUR",
         "GBP"
       ],
-      "rateDate": "2026-12-03",
+      "rateDate": "2026-12-04",
       "rateType": "cash"
     },
     "tas": {
@@ -118,11 +118,11 @@
       "via": "api",
       "currencies": [
         "GBP",
-        "PLN",
+        "USD",
         "EUR",
-        "USD"
+        "PLN"
       ],
-      "rateDate": "2026-12-03",
+      "rateDate": "2026-12-04",
       "rateType": "card"
     },
     "otp": {
@@ -141,16 +141,6 @@
       "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
       "previousSource": "minfin.com.ua"
     },
-    "piraeus": {
-      "status": "updated",
-      "source": "https://www.piraeusbank.ua/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
-    },
     "globus": {
       "status": "updated",
       "source": "https://globusbank.com.ua/",
@@ -159,6 +149,16 @@
         "USD",
         "EUR",
         "GBP"
+      ],
+      "rateDate": null
+    },
+    "piraeus": {
+      "status": "updated",
+      "source": "https://www.piraeusbank.ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR"
       ],
       "rateDate": null
     },
@@ -188,7 +188,7 @@
         "EUR",
         "PLN"
       ],
-      "rateDate": "2026-12-03"
+      "rateDate": "2026-12-04"
     },
     "ukrcapital": {
       "status": "updated",
@@ -223,6 +223,12 @@
       ],
       "rateDate": null
     },
+    "industrial": {
+      "status": "not_updated",
+      "reason": "https://industrialbank.ua/ua/: HTTP 403",
+      "previousUpdatedAt": "2026-11-24T22:38:50.101Z",
+      "previousSource": "industrialbank.ua"
+    },
     "grant": {
       "status": "updated",
       "source": "https://www.grant.ua/",
@@ -232,12 +238,6 @@
         "EUR"
       ],
       "rateDate": null
-    },
-    "industrial": {
-      "status": "not_updated",
-      "reason": "https://industrialbank.ua/ua/: HTTP 403",
-      "previousUpdatedAt": "2026-11-24T22:38:50.101Z",
-      "previousSource": "industrialbank.ua"
     },
     "vostok": {
       "status": "not_updated",
@@ -304,10 +304,10 @@
       "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile",
       "via": "api",
       "currencies": [
-        "EUR",
-        "USD"
+        "USD",
+        "EUR"
       ],
-      "rateDate": "2026-12-03",
+      "rateDate": "2026-12-04",
       "rateType": "online"
     },
     "accord": {
@@ -332,47 +332,6 @@
       "previousUpdatedAt": "2026-11-24T22:39:14.106Z",
       "previousSource": "www.universalbank.com.ua"
     },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/: fetch failed",
-      "previousUpdatedAt": "2026-12-03T16:26:22.561Z",
-      "previousSource": "ii-bank.com.ua"
-    },
-    "agroprosperis": {
-      "status": "updated",
-      "source": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": "2026-12-03",
-      "rateType": "cash"
-    },
-    "avangard": {
-      "status": "not_updated",
-      "reason": "https://avgd.ua/: robots.txt HTTP 403",
-      "previousUpdatedAt": null,
-      "previousSource": null
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
-      "previousSource": "minfin.com.ua",
-      "fallback": {
-        "status": "not_updated",
-        "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-        "attempts": [
-          {
-            "url": "https://cib.com.ua/uk",
-            "status": "error",
-            "reason": "The operation was aborted due to timeout"
-          }
-        ],
-        "reason": "error"
-      }
-    },
     "unex": {
       "status": "updated",
       "source": "https://unexbank.ua/",
@@ -382,6 +341,47 @@
         "EUR"
       ],
       "rateDate": null
+    },
+    "agroprosperis": {
+      "status": "updated",
+      "source": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": "2026-12-04",
+      "rateType": "cash"
+    },
+    "avangard": {
+      "status": "not_updated",
+      "reason": "https://avgd.ua/: robots.txt HTTP 403",
+      "previousUpdatedAt": null,
+      "previousSource": null
+    },
+    "bizbank": {
+      "status": "not_updated",
+      "reason": "https://www.bisbank.com.ua/: fetch failed",
+      "previousUpdatedAt": "2026-12-03T20:47:22.627Z",
+      "previousSource": "www.bisbank.com.ua",
+      "fallback": {
+        "status": "not_updated",
+        "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
+        "attempts": [
+          {
+            "url": "https://www.bisbank.com.ua/",
+            "status": "error",
+            "reason": "fetch failed"
+          }
+        ],
+        "reason": "error"
+      }
+    },
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed",
+      "previousUpdatedAt": "2026-12-03T16:26:22.561Z",
+      "previousSource": "ii-bank.com.ua"
     },
     "metabank": {
       "status": "updated",
@@ -418,9 +418,27 @@
       "rateType": "cash",
       "branch": "Головний офіс, м. Київ, вул. Борисоглібська, 5-A"
     },
-    "bizbank": {
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
+      "previousSource": "minfin.com.ua",
+      "fallback": {
+        "status": "not_updated",
+        "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+        "attempts": [
+          {
+            "url": "https://cib.com.ua/uk",
+            "status": "error",
+            "reason": "The operation was aborted due to timeout"
+          }
+        ],
+        "reason": "error"
+      }
+    },
+    "oksi": {
       "status": "updated",
-      "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/",
+      "source": "https://oxibank.ua/",
       "via": "html",
       "currencies": [
         "USD",
@@ -439,16 +457,6 @@
       "rateDate": null,
       "rateType": "cash",
       "branch": "Київське відділення №1"
-    },
-    "oksi": {
-      "status": "updated",
-      "source": "https://oxibank.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
     },
     "pinbank": {
       "status": "updated",
@@ -475,8 +483,8 @@
   "errors": {
     "pumb": "https://about.pumb.ua/: robots.txt HTTP 403",
     "raif": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-    "ukrgas": "https://www.ukrgasbank.com/: fetch failed",
     "pivdenny": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
+    "ukrgas": "https://www.ukrgasbank.com/: fetch failed",
     "lviv": "robots.txt: Disallow: / (banklviv.com)",
     "idea": "https://ideabank.ua/uk: robots.txt HTTP 403",
     "poltava": "https://poltavabank.com/: fetch failed",
@@ -485,13 +493,14 @@
     "asvio": "Не знайдено перевірених курсів після JavaScript",
     "altbank": "https://altbank.ua/en: robots.txt HTTP 500",
     "universal": "https://www.universalbank.com.ua/: HTTP 403",
-    "mib": "https://www.ii-bank.com.ua/: fetch failed",
     "avangard": "https://avgd.ua/: robots.txt HTTP 403",
-    "komin": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+    "bizbank": "https://www.bisbank.com.ua/: fetch failed",
+    "mib": "https://www.ii-bank.com.ua/: fetch failed",
     "family": "https://www.fbank.com.ua/: robots.txt HTTP 403",
-    "trust-capital": "https://www.tc-bank.com/: HTTP 403"
+    "trust-capital": "https://www.tc-bank.com/: HTTP 403",
+    "komin": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
   },
   "note": "Жодні попередні JSON не видаляються та не отримуються зі сторонніх агрегаторів.",
-  "primaryUpdated": 30,
+  "primaryUpdated": 29,
   "fallbackUpdated": 1
 }
