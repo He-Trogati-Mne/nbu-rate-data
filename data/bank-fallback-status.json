@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-04T15:24:37.287Z",
-  "runId": "47363772074",
+  "checkedAt": "2026-12-04T20:19:10.001Z",
+  "runId": "47416890270",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -14,9 +14,9 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "oschad": {
+    "ukrgas": {
       "status": "not_updated",
-      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
+      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
     },
@@ -25,12 +25,6 @@
       "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "ukrgas": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "lviv": {
       "status": "not_updated",
@@ -99,6 +93,31 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "avangard": {
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "bizbank": {
+      "status": "not_updated",
+      "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
+      "attempts": [
+        {
+          "url": "https://www.bisbank.com.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
@@ -107,30 +126,6 @@
           "url": "https://cib.com.ua/uk",
           "status": "error",
           "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
-    "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "bizbank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
-      "attempts": [
-        {
-          "url": "https://www.bisbank.com.ua/",
-          "status": "error",
-          "reason": "fetch failed"
         }
       ],
       "reason": "error"
@@ -149,5 +144,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 19
 }
