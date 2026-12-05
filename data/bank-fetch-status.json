@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-05T18:53:28.176Z",
-  "runId": "47556089939",
-  "updated": 28,
-  "refreshed": 28,
+  "checkedAt": "2026-12-05T19:30:14.835Z",
+  "runId": "47559709299",
+  "updated": 29,
+  "refreshed": 29,
   "total": 48,
-  "notUpdated": 20,
+  "notUpdated": 19,
   "banks": {
     "ukrsib": {
       "status": "updated",
@@ -53,22 +53,6 @@
       "previousUpdatedAt": "2026-12-03T16:25:22.193Z",
       "previousSource": "www.ukrgasbank.com"
     },
-    "oschad": {
-      "status": "updated",
-      "source": "https://www.oschadbank.ua/msb/currency-rate",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": "2026-12-05"
-    },
-    "lviv": {
-      "status": "not_updated",
-      "reason": "robots.txt: Disallow: / (banklviv.com)",
-      "previousUpdatedAt": null,
-      "previousSource": null
-    },
     "ukrexim": {
       "status": "updated",
       "source": "https://www.eximb.com/ua/",
@@ -80,15 +64,11 @@
       ],
       "rateDate": null
     },
-    "credit-agricole": {
-      "status": "updated",
-      "source": "https://credit-agricole.ua/kurs-valyut",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
+    "lviv": {
+      "status": "not_updated",
+      "reason": "robots.txt: Disallow: / (banklviv.com)",
+      "previousUpdatedAt": null,
+      "previousSource": null
     },
     "a-bank": {
       "status": "updated",
@@ -100,6 +80,26 @@
       ],
       "rateDate": "2026-12-05",
       "rateType": "cash"
+    },
+    "credit-agricole": {
+      "status": "updated",
+      "source": "https://credit-agricole.ua/kurs-valyut",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
+    },
+    "oschad": {
+      "status": "updated",
+      "source": "https://www.oschadbank.ua/msb/currency-rate",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": "2026-12-05"
     },
     "pravex": {
       "status": "updated",
@@ -126,6 +126,33 @@
       "rateDate": "2026-12-05",
       "rateType": "card"
     },
+    "otp": {
+      "status": "updated",
+      "source": "https://www.otpbank.com.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
+    },
+    "globus": {
+      "status": "updated",
+      "source": "https://globusbank.com.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "rateDate": null
+    },
+    "idea": {
+      "status": "not_updated",
+      "reason": "https://ideabank.ua/uk: robots.txt HTTP 403",
+      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
+      "previousSource": "minfin.com.ua"
+    },
     "kredo": {
       "status": "updated",
       "source": "https://kredobank.com.ua/info/kursy-valyut/commercial",
@@ -137,16 +164,6 @@
       ],
       "rateDate": null
     },
-    "otp": {
-      "status": "updated",
-      "source": "https://www.otpbank.com.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
-    },
     "piraeus": {
       "status": "updated",
       "source": "https://www.piraeusbank.ua/",
@@ -154,23 +171,6 @@
       "currencies": [
         "USD",
         "EUR"
-      ],
-      "rateDate": null
-    },
-    "idea": {
-      "status": "not_updated",
-      "reason": "https://ideabank.ua/uk: robots.txt HTTP 403",
-      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
-      "previousSource": "minfin.com.ua"
-    },
-    "globus": {
-      "status": "updated",
-      "source": "https://globusbank.com.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
       ],
       "rateDate": null
     },
@@ -300,16 +300,6 @@
       "rateDate": "2026-12-04",
       "rateType": "card"
     },
-    "accord": {
-      "status": "updated",
-      "source": "https://accordbank.com.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
-    },
     "procredit": {
       "status": "updated",
       "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile",
@@ -320,6 +310,16 @@
       ],
       "rateDate": "2026-12-05",
       "rateType": "online"
+    },
+    "accord": {
+      "status": "updated",
+      "source": "https://accordbank.com.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
     },
     "altbank": {
       "status": "not_updated",
@@ -392,23 +392,15 @@
       "previousUpdatedAt": "2026-12-03T16:26:22.561Z",
       "previousSource": "ii-bank.com.ua"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
-      "previousSource": "minfin.com.ua",
-      "fallback": {
-        "status": "not_updated",
-        "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-        "attempts": [
-          {
-            "url": "https://cib.com.ua/uk",
-            "status": "error",
-            "reason": "The operation was aborted due to timeout"
-          }
-        ],
-        "reason": "error"
-      }
+    "metabank": {
+      "status": "updated",
+      "source": "https://www.mbank.com.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
     },
     "family": {
       "status": "not_updated",
@@ -435,16 +427,6 @@
       "rateType": "cash",
       "branch": "Головний офіс, м. Київ, вул. Борисоглібська, 5-A"
     },
-    "metabank": {
-      "status": "updated",
-      "source": "https://www.mbank.com.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
-    },
     "oksi": {
       "status": "updated",
       "source": "https://oxibank.ua/",
@@ -454,6 +436,36 @@
         "EUR"
       ],
       "rateDate": null
+    },
+    "sky": {
+      "status": "updated",
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates",
+      "via": "api",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null,
+      "rateType": "cash",
+      "branch": "Київське відділення №1"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: fetch failed",
+      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
+      "previousSource": "minfin.com.ua",
+      "fallback": {
+        "status": "not_updated",
+        "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: fetch failed",
+        "attempts": [
+          {
+            "url": "https://cib.com.ua/uk",
+            "status": "error",
+            "reason": "The operation was aborted due to timeout"
+          }
+        ],
+        "reason": "error"
+      }
     },
     "pinbank": {
       "status": "updated",
@@ -465,13 +477,6 @@
         "PLN"
       ],
       "rateDate": null
-    },
-    "sky": {
-      "status": "not_updated",
-      "reason": "fetch failed",
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates",
-      "previousUpdatedAt": "2026-12-05T17:23:10.520Z",
-      "previousSource": "api.sky.bank"
     },
     "krystal": {
       "status": "updated",
@@ -501,12 +506,11 @@
     "avangard": "https://avgd.ua/: robots.txt HTTP 403",
     "bizbank": "https://www.bisbank.com.ua/: fetch failed",
     "mib": "https://www.ii-bank.com.ua/: fetch failed",
-    "komin": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
     "family": "https://www.fbank.com.ua/: robots.txt HTTP 403",
     "trust-capital": "https://www.tc-bank.com/: HTTP 403",
-    "sky": "fetch failed"
+    "komin": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: fetch failed"
   },
   "note": "Жодні попередні JSON не видаляються та не отримуються зі сторонніх агрегаторів.",
-  "primaryUpdated": 27,
+  "primaryUpdated": 28,
   "fallbackUpdated": 1
 }
