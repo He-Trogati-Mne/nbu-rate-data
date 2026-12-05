@@ -1,22 +1,16 @@
 {
-  "checkedAt": "2026-12-05T03:06:17.018Z",
-  "runId": "47471108797",
+  "checkedAt": "2026-12-05T11:51:15.298Z",
+  "runId": "47516348404",
   "banks": {
-    "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "pivdenny": {
+    "pumb": {
       "status": "not_updated",
-      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -25,6 +19,12 @@
       "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
+    },
+    "pivdenny": {
+      "status": "not_updated",
+      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "lviv": {
       "status": "not_updated",
@@ -105,6 +105,19 @@
       ],
       "reason": "error"
     },
+    "agroprosperis": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [
+        {
+          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
+          "http": 200,
+          "tables": 1,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
@@ -143,5 +156,5 @@
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 20
 }
