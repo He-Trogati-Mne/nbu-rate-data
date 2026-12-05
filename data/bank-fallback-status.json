@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-05T12:19:13.032Z",
-  "runId": "47518767830",
+  "checkedAt": "2026-12-05T13:47:17.948Z",
+  "runId": "47526628995",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -106,24 +106,6 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
@@ -138,6 +120,24 @@
           "url": "https://www.bisbank.com.ua/",
           "status": "error",
           "reason": "fetch failed"
+        }
+      ],
+      "reason": "error"
+    },
+    "avangard": {
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
         }
       ],
       "reason": "error"
