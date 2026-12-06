@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-06T19:14:11.521Z",
-  "runId": "47689882782",
+  "checkedAt": "2026-12-06T20:10:09.200Z",
+  "runId": "47695606858",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -81,6 +81,12 @@
       ],
       "reason": "no_unambiguous_rates"
     },
+    "radabank": {
+      "status": "not_updated",
+      "primaryReason": "https://www.radabank.com.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
@@ -112,28 +118,27 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "bizbank": {
       "status": "not_updated",
       "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
       "attempts": [
         {
           "url": "https://www.bisbank.com.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
+          "status": "error",
+          "reason": "fetch failed"
         }
       ],
-      "reason": "no_unambiguous_rates"
+      "reason": "error"
+    },
+    "avangard": {
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "komin": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: fetch failed",
       "attempts": [
         {
           "url": "https://cib.com.ua/uk",
@@ -157,5 +162,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 21
 }
