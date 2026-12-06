@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-06T18:53:58.782Z",
-  "runId": "47687801786",
+  "checkedAt": "2026-12-06T19:14:11.521Z",
+  "runId": "47689882782",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -93,6 +93,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "agroprosperis": {
       "status": "not_updated",
       "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
@@ -118,17 +124,12 @@
       "attempts": [
         {
           "url": "https://www.bisbank.com.ua/",
-          "status": "error",
-          "reason": "fetch failed"
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
         }
       ],
-      "reason": "error"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "no_unambiguous_rates"
     },
     "komin": {
       "status": "not_updated",
