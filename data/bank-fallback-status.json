@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-06T22:22:31.600Z",
-  "runId": "47709420246",
+  "checkedAt": "2026-12-06T23:53:58.933Z",
+  "runId": "47718660675",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -105,6 +105,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "agroprosperis": {
       "status": "not_updated",
       "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
@@ -136,11 +142,17 @@
       ],
       "reason": "error"
     },
-    "mib": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
     },
     "family": {
       "status": "not_updated",
@@ -156,21 +168,9 @@
     },
     "sky": {
       "status": "not_updated",
-      "primaryReason": "https://api.sky.bank/currency/get-offices-currency-rates: HTTP 500",
+      "primaryReason": "fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
     }
   },
   "updated": 1,
