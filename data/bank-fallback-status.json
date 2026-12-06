@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-06T20:10:09.200Z",
-  "runId": "47695606858",
+  "checkedAt": "2026-12-06T21:00:28.602Z",
+  "runId": "47700845273",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -87,6 +87,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "credit-dnipro": {
+      "status": "not_updated",
+      "primaryReason": "https://creditdnepr.com.ua/currency: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://creditdnepr.com.ua/currency\", waiting until \"domcontentloaded\"\n",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
@@ -98,12 +104,6 @@
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "agroprosperis": {
       "status": "not_updated",
@@ -118,6 +118,12 @@
       ],
       "reason": "no_unambiguous_rates"
     },
+    "avangard": {
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "bizbank": {
       "status": "not_updated",
       "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
@@ -130,15 +136,9 @@
       ],
       "reason": "error"
     },
-    "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "komin": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: fetch failed",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
       "attempts": [
         {
           "url": "https://cib.com.ua/uk",
@@ -147,6 +147,12 @@
         }
       ],
       "reason": "error"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "family": {
       "status": "not_updated",
@@ -162,5 +168,5 @@
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 22
 }
