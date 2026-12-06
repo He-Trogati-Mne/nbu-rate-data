@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-06T01:56:28.313Z",
-  "runId": "47595406057",
+  "checkedAt": "2026-12-06T03:31:12.403Z",
+  "runId": "47603380875",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -13,6 +13,12 @@
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "oschad": {
+      "status": "not_updated",
+      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -41,6 +47,12 @@
     "poltava": {
       "status": "not_updated",
       "primaryReason": "https://poltavabank.com/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "https://www.grant.ua/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
     },
@@ -112,6 +124,12 @@
       ],
       "reason": "no_unambiguous_rates"
     },
+    "avangard": {
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "bizbank": {
       "status": "not_updated",
       "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
@@ -123,12 +141,6 @@
         }
       ],
       "reason": "error"
-    },
-    "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
     },
     "komin": {
       "status": "not_updated",
@@ -156,5 +168,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 22
 }
