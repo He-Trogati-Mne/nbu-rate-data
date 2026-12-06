@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-06T21:39:00.681Z",
-  "runId": "47704864876",
+  "checkedAt": "2026-12-06T22:22:31.600Z",
+  "runId": "47709420246",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -13,12 +13,6 @@
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "oschad": {
-      "status": "not_updated",
-      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -37,6 +31,12 @@
       "primaryReason": "robots.txt: Disallow: / (banklviv.com)",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -142,18 +142,6 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
     "family": {
       "status": "not_updated",
       "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
@@ -165,8 +153,26 @@
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "https://api.sky.bank/currency/get-offices-currency-rates: HTTP 500",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
     }
   },
   "updated": 1,
-  "total": 22
+  "total": 23
 }
