@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-06T15:15:22.597Z",
-  "runId": "47665476134",
+  "checkedAt": "2026-12-06T15:52:30.224Z",
+  "runId": "47669306689",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -13,12 +13,6 @@
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "oschad": {
-      "status": "not_updated",
-      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -124,18 +118,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "bizbank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
-      "attempts": [
-        {
-          "url": "https://www.bisbank.com.ua/",
-          "status": "error",
-          "reason": "fetch failed"
-        }
-      ],
-      "reason": "error"
-    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
@@ -162,5 +144,5 @@
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 19
 }
