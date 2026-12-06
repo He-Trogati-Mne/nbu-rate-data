@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-06T14:39:54.258Z",
-  "runId": "47661893819",
+  "checkedAt": "2026-12-06T15:15:22.597Z",
+  "runId": "47665476134",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -13,6 +13,12 @@
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "oschad": {
+      "status": "not_updated",
+      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -93,17 +99,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "agroprosperis": {
       "status": "not_updated",
@@ -136,11 +136,17 @@
       ],
       "reason": "error"
     },
-    "mib": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
     },
     "family": {
       "status": "not_updated",
@@ -156,5 +162,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 21
 }
