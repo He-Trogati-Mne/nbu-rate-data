@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-06T21:00:28.602Z",
-  "runId": "47700845273",
+  "checkedAt": "2026-12-06T21:39:00.681Z",
+  "runId": "47704864876",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -13,6 +13,12 @@
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "oschad": {
+      "status": "not_updated",
+      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -87,12 +93,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "credit-dnipro": {
-      "status": "not_updated",
-      "primaryReason": "https://creditdnepr.com.ua/currency: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://creditdnepr.com.ua/currency\", waiting until \"domcontentloaded\"\n",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
@@ -136,6 +136,12 @@
       ],
       "reason": "error"
     },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
@@ -147,12 +153,6 @@
         }
       ],
       "reason": "error"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "family": {
       "status": "not_updated",
