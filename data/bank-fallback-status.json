@@ -1,16 +1,22 @@
 {
-  "checkedAt": "2026-12-07T06:47:01.312Z",
-  "runId": "47766211278",
+  "checkedAt": "2026-12-07T09:50:48.857Z",
+  "runId": "47793589225",
   "banks": {
-    "pumb": {
+    "oschad": {
       "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "pumb": {
+      "status": "not_updated",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -81,15 +87,15 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "radabank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.radabank.com.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "universal": {
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -105,30 +111,17 @@
       ],
       "reason": "error"
     },
-    "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "agroprosperis": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [
-        {
-          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-          "http": 200,
-          "tables": 1,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "bizbank": {
       "status": "not_updated",
@@ -141,12 +134,6 @@
         }
       ],
       "reason": "error"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "family": {
       "status": "not_updated",
@@ -162,5 +149,5 @@
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 20
 }
