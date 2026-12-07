@@ -1,22 +1,16 @@
 {
-  "checkedAt": "2026-12-07T09:50:48.857Z",
-  "runId": "47793589225",
+  "checkedAt": "2026-12-07T14:33:55.583Z",
+  "runId": "47842862089",
   "banks": {
-    "oschad": {
+    "pumb": {
       "status": "not_updated",
-      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -87,6 +81,18 @@
       ],
       "reason": "no_unambiguous_rates"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
+    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
@@ -99,14 +105,14 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
+    "bizbank": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
       "attempts": [
         {
-          "url": "https://cib.com.ua/uk",
+          "url": "https://www.bisbank.com.ua/",
           "status": "error",
-          "reason": "The operation was aborted due to timeout"
+          "reason": "fetch failed"
         }
       ],
       "reason": "error"
@@ -123,18 +129,6 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "bizbank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
-      "attempts": [
-        {
-          "url": "https://www.bisbank.com.ua/",
-          "status": "error",
-          "reason": "fetch failed"
-        }
-      ],
-      "reason": "error"
-    },
     "family": {
       "status": "not_updated",
       "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
@@ -149,5 +143,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 19
 }
