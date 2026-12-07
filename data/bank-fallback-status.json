@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-07T23:14:29.513Z",
-  "runId": "47941918302",
+  "checkedAt": "2026-12-07T23:49:22.073Z",
+  "runId": "47947657232",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -14,17 +14,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "ukrgas": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "pivdenny": {
       "status": "not_updated",
       "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "lviv": {
       "status": "not_updated",
@@ -99,6 +99,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
@@ -116,12 +122,6 @@
         }
       ],
       "reason": "error"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
