@@ -1,18 +1,12 @@
 {
-  "checkedAt": "2026-12-08T10:54:17.258Z",
-  "runId": "48044006920",
+  "checkedAt": "2026-12-08T12:27:07.734Z",
+  "runId": "48059342106",
   "banks": {
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "ukrgas": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "pumb": {
       "status": "not_updated",
@@ -25,6 +19,12 @@
       "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "lviv": {
       "status": "not_updated",
@@ -117,18 +117,6 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
     "family": {
       "status": "not_updated",
       "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
@@ -140,6 +128,18 @@
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
     }
   },
   "updated": 1,
