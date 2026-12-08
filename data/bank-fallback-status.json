@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-08T22:12:29.200Z",
-  "runId": "48173268173",
+  "checkedAt": "2026-12-08T22:23:14.749Z",
+  "runId": "48175325432",
   "banks": {
-    "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "pumb": {
+      "status": "not_updated",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -152,8 +152,14 @@
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "https://api.sky.bank/currency/get-offices-currency-rates: HTTP 500",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 22
 }
