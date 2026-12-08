@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-08T13:53:26.433Z",
-  "runId": "48074549313",
+  "checkedAt": "2026-12-08T14:23:58.438Z",
+  "runId": "48080361289",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -14,17 +14,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "pivdenny": {
-      "status": "not_updated",
-      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "ukrgas": {
       "status": "not_updated",
       "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
+    },
+    "pivdenny": {
+      "status": "not_updated",
+      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "lviv": {
       "status": "not_updated",
@@ -70,7 +70,7 @@
     },
     "asvio": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "primaryReason": "https://www.asviobank.ua/: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://www.asviobank.ua/\", waiting until \"domcontentloaded\"\n",
       "attempts": [
         {
           "url": "https://www.asviobank.ua/",
@@ -99,12 +99,6 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "bizbank": {
       "status": "not_updated",
       "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
@@ -116,6 +110,12 @@
         }
       ],
       "reason": "error"
+    },
+    "avangard": {
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "komin": {
       "status": "not_updated",
