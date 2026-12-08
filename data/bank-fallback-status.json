@@ -1,16 +1,22 @@
 {
-  "checkedAt": "2026-12-08T18:56:33.884Z",
-  "runId": "48135680432",
+  "checkedAt": "2026-12-08T19:56:30.865Z",
+  "runId": "48147384609",
   "banks": {
+    "pumb": {
+      "status": "not_updated",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "pumb": {
+    "pivdenny": {
       "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -19,12 +25,6 @@
       "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
-    },
-    "pivdenny": {
-      "status": "not_updated",
-      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
     },
     "lviv": {
       "status": "not_updated",
@@ -50,19 +50,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -81,17 +68,18 @@
         "GBP"
       ]
     },
-    "komin": {
+    "asvio": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": [
         {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
         }
       ],
-      "reason": "error"
+      "reason": "no_unambiguous_rates"
     },
     "altbank": {
       "status": "not_updated",
@@ -129,11 +117,17 @@
       ],
       "reason": "error"
     },
-    "grant": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://www.grant.ua/: The operation was aborted due to timeout",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
     },
     "family": {
       "status": "not_updated",
@@ -149,5 +143,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 19
 }
