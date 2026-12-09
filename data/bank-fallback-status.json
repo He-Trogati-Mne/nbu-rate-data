@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-09T20:26:43.892Z",
-  "runId": "48397134726",
+  "checkedAt": "2026-12-09T20:58:42.019Z",
+  "runId": "48403298932",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -87,6 +87,18 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
+    },
     "universal": {
       "status": "not_updated",
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
@@ -99,35 +111,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "bizbank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
-      "attempts": [
-        {
-          "url": "https://www.bisbank.com.ua/",
-          "status": "error",
-          "reason": "fetch failed"
-        }
-      ],
-      "reason": "error"
-    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
     },
     "family": {
       "status": "not_updated",
@@ -143,5 +131,5 @@
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 18
 }
