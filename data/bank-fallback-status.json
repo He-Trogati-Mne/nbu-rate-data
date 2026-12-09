@@ -1,34 +1,16 @@
 {
-  "checkedAt": "2026-12-09T19:52:03.083Z",
-  "runId": "48389369392",
+  "checkedAt": "2026-12-09T20:01:25.123Z",
+  "runId": "48392198563",
   "banks": {
-    "ukrsib": {
+    "raif": {
       "status": "not_updated",
-      "primaryReason": "Очікується Chromium",
-      "attempts": [
-        {
-          "url": "https://ukrsibbank.com/currency-cash/",
-          "status": "error",
-          "reason": "browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
-        }
-      ],
-      "reason": "error"
-    },
-    "sense": {
-      "status": "not_updated",
-      "primaryReason": "Очікується Chromium",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -50,51 +32,15 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "ukrexim": {
-      "status": "not_updated",
-      "primaryReason": "https://www.eximb.com/ua/business/pryvatnym-klientam/pryvatnym-klientam-inshi-poslugy/obmin-valyut/kursy-valyut/: fetch failed; https://www.eximb.com/ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Очікується Chromium",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "piraeus": {
-      "status": "not_updated",
-      "primaryReason": "https://www.piraeusbank.ua/: fetch failed; https://www.piraeusbank.ua/ua/kursy-valyut-dlya-operatsiy-iz-platizhnymy-kartkamy: HTTP 404",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "poltava": {
       "status": "not_updated",
       "primaryReason": "https://poltavabank.com/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "ukrcapital": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ukrcapital.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "grant": {
-      "status": "not_updated",
-      "primaryReason": "Сторінку завантажено, але курси не розпізнані",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "alliance": {
-      "status": "not_updated",
-      "primaryReason": "Сторінку завантажено, але курси не розпізнані",
       "attempts": [],
       "reason": "No fallback configured"
     },
@@ -112,7 +58,7 @@
     },
     "mtb": {
       "status": "updated",
-      "primaryReason": "Очікується Chromium",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
       "attempts": [],
       "source": "https://mtb.ua/currency",
       "via": "verified-city-adapter",
@@ -124,27 +70,22 @@
     },
     "asvio": {
       "status": "not_updated",
-      "primaryReason": "Сторінку завантажено, але курси не розпізнані",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": [
         {
           "url": "https://www.asviobank.ua/",
-          "status": "error",
-          "reason": "browserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell"
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
         }
       ],
-      "reason": "error"
-    },
-    "credit-dnipro": {
-      "status": "not_updated",
-      "primaryReason": "Очікується Chromium",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "no_unambiguous_rates"
     },
     "altbank": {
       "status": "not_updated",
-      "primaryReason": "Очікується Chromium",
+      "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "universal": {
       "status": "not_updated",
@@ -152,36 +93,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk: The operation was aborted due to timeout; https://cib.com.ua/uk/private: The operation was aborted due to timeout; https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
-    "agroprosperis": {
-      "status": "updated",
-      "primaryReason": "Очікується Chromium",
-      "attempts": [
-        {
-          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-          "http": 200,
-          "tables": 1,
-          "status": "updated"
-        }
-      ],
-      "source": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-      "via": "fallback-browser",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "avangard": {
       "status": "not_updated",
@@ -189,20 +105,26 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://ii-bank.com.ua/uk/private-clients/rates: fetch failed; https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "bizbank": {
       "status": "not_updated",
-      "primaryReason": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/: fetch failed; https://www.bisbank.com.ua/: fetch failed",
+      "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
       "attempts": [
         {
           "url": "https://www.bisbank.com.ua/",
           "status": "error",
           "reason": "fetch failed"
+        }
+      ],
+      "reason": "error"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
         }
       ],
       "reason": "error"
@@ -218,14 +140,8 @@
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "clearing": {
-      "status": "not_updated",
-      "primaryReason": "Очікується Chromium",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
-  "updated": 2,
-  "total": 30
+  "updated": 1,
+  "total": 19
 }
