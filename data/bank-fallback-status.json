@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-08T22:23:14.749Z",
-  "runId": "48175325432",
+  "checkedAt": "2026-12-09T01:25:10.075Z",
+  "runId": "48204260006",
   "banks": {
-    "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "raif": {
+      "status": "not_updated",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -31,12 +31,6 @@
       "primaryReason": "robots.txt: Disallow: / (banklviv.com)",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -93,17 +87,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "unex": {
       "status": "not_updated",
       "primaryReason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": [],
       "reason": "No fallback configured"
+    },
+    "universal": {
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "avangard": {
       "status": "not_updated",
@@ -152,14 +146,8 @@
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "https://api.sky.bank/currency/get-offices-currency-rates: HTTP 500",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 22
+  "total": 20
 }
