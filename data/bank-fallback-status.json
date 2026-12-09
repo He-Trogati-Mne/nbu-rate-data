@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-09T07:13:16.749Z",
-  "runId": "48249356396",
+  "checkedAt": "2026-12-09T07:50:20.145Z",
+  "runId": "48255013771",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -13,12 +13,6 @@
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "oschad": {
-      "status": "not_updated",
-      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -99,12 +93,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
@@ -122,6 +110,12 @@
         }
       ],
       "reason": "error"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
@@ -149,5 +143,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 19
 }
