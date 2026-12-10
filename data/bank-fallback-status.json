@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-10T05:04:28.688Z",
-  "runId": "48476399093",
+  "checkedAt": "2026-12-10T07:10:23.931Z",
+  "runId": "48492997621",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -93,30 +93,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "agroprosperis": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [
-        {
-          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-          "http": 200,
-          "tables": 1,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "bizbank": {
       "status": "not_updated",
@@ -129,6 +110,12 @@
         }
       ],
       "reason": "error"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "family": {
       "status": "not_updated",
@@ -153,6 +140,12 @@
         }
       ],
       "reason": "error"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
