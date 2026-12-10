@@ -1,28 +1,16 @@
 {
-  "checkedAt": "2026-12-09T23:19:13.349Z",
-  "runId": "48428653383",
+  "checkedAt": "2026-12-10T00:18:27.902Z",
+  "runId": "48438109457",
   "banks": {
-    "sense": {
-      "status": "not_updated",
-      "primaryReason": "https://sensebank.ua/currency-exchange: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://sensebank.ua/currency-exchange\", waiting until \"domcontentloaded\"\n",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "pivdenny": {
+    "pumb": {
       "status": "not_updated",
-      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -32,17 +20,17 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
+    "pivdenny": {
+      "status": "not_updated",
+      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "lviv": {
       "status": "not_updated",
       "primaryReason": "robots.txt: Disallow: / (banklviv.com)",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -93,39 +81,21 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
+    "universal": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -141,6 +111,24 @@
       ],
       "reason": "error"
     },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
+    },
     "family": {
       "status": "not_updated",
       "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
@@ -152,14 +140,8 @@
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 22
+  "total": 19
 }
