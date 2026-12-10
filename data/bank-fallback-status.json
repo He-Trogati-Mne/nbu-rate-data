@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-10T10:50:06.728Z",
-  "runId": "48528691814",
+  "checkedAt": "2026-12-10T11:31:12.620Z",
+  "runId": "48535748977",
   "banks": {
     "raif": {
       "status": "not_updated",
@@ -41,6 +41,12 @@
     "poltava": {
       "status": "not_updated",
       "primaryReason": "https://poltavabank.com/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "https://www.grant.ua/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
     },
@@ -143,5 +149,5 @@
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 20
 }
