@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-11T21:00:52.395Z",
-  "runId": "48874210823",
+  "checkedAt": "2026-12-11T21:26:21.373Z",
+  "runId": "48878755045",
   "banks": {
-    "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "pumb": {
+      "status": "not_updated",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -81,12 +81,6 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "credit-dnipro": {
-      "status": "not_updated",
-      "primaryReason": "https://creditdnepr.com.ua/currency: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://creditdnepr.com.ua/currency\", waiting until \"domcontentloaded\"\n",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
@@ -98,12 +92,6 @@
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "avangard": {
       "status": "not_updated",
@@ -123,17 +111,11 @@
       ],
       "reason": "error"
     },
-    "family": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "trust-capital": {
-      "status": "not_updated",
-      "primaryReason": "https://www.tc-bank.com/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
@@ -146,8 +128,20 @@
         }
       ],
       "reason": "error"
+    },
+    "family": {
+      "status": "not_updated",
+      "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "trust-capital": {
+      "status": "not_updated",
+      "primaryReason": "https://www.tc-bank.com/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 19
 }
