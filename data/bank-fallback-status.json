@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-11T05:07:19.055Z",
-  "runId": "48717908674",
+  "checkedAt": "2026-12-11T07:20:09.940Z",
+  "runId": "48735095968",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -50,11 +50,18 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "grant": {
+    "asvio": {
       "status": "not_updated",
       "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
     },
     "vostok": {
       "status": "not_updated",
@@ -74,19 +81,6 @@
         "GBP"
       ]
     },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
@@ -99,24 +93,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "agroprosperis": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [
-        {
-          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-          "http": 200,
-          "tables": 1,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
-    "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "bizbank": {
       "status": "not_updated",
@@ -130,11 +111,11 @@
       ],
       "reason": "error"
     },
-    "mib": {
+    "avangard": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "not_updated",
@@ -162,5 +143,5 @@
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 19
 }
