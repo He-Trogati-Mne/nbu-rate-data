@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-11T21:26:21.373Z",
-  "runId": "48878755045",
+  "checkedAt": "2026-12-11T21:54:32.301Z",
+  "runId": "48883563365",
   "banks": {
-    "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "raif": {
+      "status": "not_updated",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -44,11 +44,11 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "industrial": {
+    "krystal": {
       "status": "not_updated",
-      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
+      "primaryReason": "https://crystalbank.com.ua/currency: fetch failed",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "vostok": {
       "status": "not_updated",
@@ -67,6 +67,12 @@
         "EUR",
         "GBP"
       ]
+    },
+    "industrial": {
+      "status": "not_updated",
+      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "asvio": {
       "status": "not_updated",
@@ -117,18 +123,6 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
     "family": {
       "status": "not_updated",
       "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
@@ -140,8 +134,20 @@
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 20
 }
