@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-11T04:23:46.774Z",
-  "runId": "48712673315",
+  "checkedAt": "2026-12-11T05:07:19.055Z",
+  "runId": "48717908674",
   "banks": {
-    "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "raif": {
+      "status": "not_updated",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -49,6 +49,12 @@
       "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "vostok": {
       "status": "not_updated",
@@ -153,12 +159,6 @@
         }
       ],
       "reason": "error"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 1,
