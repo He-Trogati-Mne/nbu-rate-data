@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-11T12:08:50.670110+00:00",
-  "runId": "48779534959",
-  "updated": 6,
+  "checkedAt": "2026-12-11T14:50:07.366392+00:00",
+  "runId": "48806555718",
+  "updated": 7,
   "total": 10,
-  "quoteRows": 48,
+  "quoteRows": 51,
   "settlements": 12,
-  "failed": 4,
+  "failed": 3,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -55,9 +55,12 @@
       ]
     },
     "radabank": {
-      "status": "error",
-      "reason": "Ambiguous head office rates",
-      "source": "https://www.radabank.com.ua/"
+      "status": "updated",
+      "rows": 3,
+      "source": "https://www.radabank.com.ua/",
+      "settlements": [
+        "Дніпро"
+      ]
     },
     "kredo": {
       "status": "updated",
