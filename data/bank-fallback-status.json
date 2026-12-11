@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-11T21:54:32.301Z",
-  "runId": "48883563365",
+  "checkedAt": "2026-12-11T22:07:59.466Z",
+  "runId": "48885643862",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -14,9 +14,9 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "ukrgas": {
+    "oschad": {
       "status": "not_updated",
-      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
+      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
     },
@@ -26,11 +26,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "ukrgas": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "lviv": {
       "status": "not_updated",
       "primaryReason": "robots.txt: Disallow: / (banklviv.com)",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -117,6 +129,12 @@
       ],
       "reason": "error"
     },
+    "unex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
@@ -149,5 +167,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 23
 }

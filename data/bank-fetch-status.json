@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-11T21:54:32.235Z",
-  "runId": "48883563365",
-  "updated": 29,
-  "refreshed": 29,
+  "checkedAt": "2026-12-11T22:07:59.420Z",
+  "runId": "48885643862",
+  "updated": 26,
+  "refreshed": 26,
   "total": 48,
-  "notUpdated": 19,
+  "notUpdated": 22,
   "banks": {
     "ukrsib": {
       "status": "updated",
@@ -15,7 +15,7 @@
         "EUR",
         "GBP"
       ],
-      "rateDate": "2026-12-11",
+      "rateDate": "2026-12-12",
       "rateType": "cash"
     },
     "sense": {
@@ -26,7 +26,7 @@
         "USD",
         "EUR"
       ],
-      "rateDate": "2026-12-11",
+      "rateDate": "2026-12-12",
       "rateType": "cash"
     },
     "pumb": {
@@ -41,11 +41,11 @@
       "previousUpdatedAt": null,
       "previousSource": null
     },
-    "ukrgas": {
+    "oschad": {
       "status": "not_updated",
-      "reason": "https://www.ukrgasbank.com/: fetch failed",
-      "previousUpdatedAt": "2026-12-03T16:25:22.193Z",
-      "previousSource": "www.ukrgasbank.com"
+      "reason": "https://www.oschadbank.ua/currency-rate: fetch failed",
+      "previousUpdatedAt": "2026-12-11T21:53:44.202Z",
+      "previousSource": "www.oschadbank.ua"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -53,30 +53,17 @@
       "previousUpdatedAt": "2026-11-23T21:40:20.117Z",
       "previousSource": "bank.com.ua"
     },
-    "credit-agricole": {
-      "status": "updated",
-      "source": "https://credit-agricole.ua/kurs-valyut",
-      "via": "html",
-      "currencies": [
-        "EUR"
-      ],
-      "rateDate": null
+    "ukrgas": {
+      "status": "not_updated",
+      "reason": "https://www.ukrgasbank.com/: fetch failed",
+      "previousUpdatedAt": "2026-12-03T16:25:22.193Z",
+      "previousSource": "www.ukrgasbank.com"
     },
     "lviv": {
       "status": "not_updated",
       "reason": "robots.txt: Disallow: / (banklviv.com)",
       "previousUpdatedAt": null,
       "previousSource": null
-    },
-    "oschad": {
-      "status": "updated",
-      "source": "https://www.oschadbank.ua/msb/currency-rate",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": "2026-12-11"
     },
     "a-bank": {
       "status": "updated",
@@ -86,7 +73,7 @@
         "EUR",
         "USD"
       ],
-      "rateDate": "2026-12-11",
+      "rateDate": "2026-12-12",
       "rateType": "cash"
     },
     "ukrexim": {
@@ -100,39 +87,41 @@
       ],
       "rateDate": null
     },
-    "pravex": {
+    "credit-agricole": {
       "status": "updated",
-      "source": "https://www.intesasanpaolobank.ua/kursy-valyut",
-      "via": "browser",
+      "source": "https://credit-agricole.ua/kurs-valyut",
+      "via": "html",
       "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
+        "EUR"
       ],
-      "rateDate": "2026-12-11",
-      "rateType": "cash"
+      "rateDate": null
+    },
+    "pravex": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "previousUpdatedAt": "2026-12-11T21:54:11.884Z",
+      "previousSource": "www.intesasanpaolobank.ua"
     },
     "tas": {
       "status": "updated",
       "source": "https://tascombank.ua/api/currencies/v2",
       "via": "api",
       "currencies": [
-        "EUR",
         "GBP",
-        "PLN",
-        "USD"
+        "USD",
+        "EUR",
+        "PLN"
       ],
-      "rateDate": "2026-12-11",
+      "rateDate": "2026-12-12",
       "rateType": "card"
     },
-    "globus": {
+    "otp": {
       "status": "updated",
-      "source": "https://globusbank.com.ua/",
+      "source": "https://www.otpbank.com.ua/",
       "via": "html",
       "currencies": [
         "USD",
-        "EUR",
-        "GBP"
+        "EUR"
       ],
       "rateDate": null
     },
@@ -153,6 +142,17 @@
       ],
       "rateDate": null
     },
+    "globus": {
+      "status": "updated",
+      "source": "https://globusbank.com.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "rateDate": null
+    },
     "piraeus": {
       "status": "updated",
       "source": "https://www.piraeusbank.ua/",
@@ -169,16 +169,6 @@
       "previousUpdatedAt": "2026-12-03T16:26:11.635Z",
       "previousSource": "poltavabank.com"
     },
-    "otp": {
-      "status": "updated",
-      "source": "https://www.otpbank.com.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
-    },
     "polikom": {
       "status": "updated",
       "source": "https://www.policombank.com/kurs-valjut",
@@ -188,7 +178,7 @@
         "EUR",
         "PLN"
       ],
-      "rateDate": "2026-12-11"
+      "rateDate": "2026-12-12"
     },
     "ukrcapital": {
       "status": "updated",
@@ -208,9 +198,9 @@
       "previousUpdatedAt": "2026-12-11T21:25:49.784Z",
       "previousSource": "crystalbank.com.ua"
     },
-    "grant": {
+    "alliance": {
       "status": "updated",
-      "source": "https://www.grant.ua/",
+      "source": "https://www.alb.ua/",
       "via": "browser",
       "currencies": [
         "USD",
@@ -218,9 +208,9 @@
       ],
       "rateDate": null
     },
-    "alliance": {
+    "grant": {
       "status": "updated",
-      "source": "https://www.alb.ua/",
+      "source": "https://www.grant.ua/",
       "via": "browser",
       "currencies": [
         "USD",
@@ -294,17 +284,6 @@
       "rateDate": "2026-12-11",
       "rateType": "card"
     },
-    "procredit": {
-      "status": "updated",
-      "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile",
-      "via": "api",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": "2026-12-11",
-      "rateType": "online"
-    },
     "radabank": {
       "status": "updated",
       "source": "https://www.radabank.com.ua/",
@@ -315,6 +294,17 @@
         "PLN"
       ],
       "rateDate": null
+    },
+    "procredit": {
+      "status": "updated",
+      "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile",
+      "via": "api",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": "2026-12-12",
+      "rateType": "online"
     },
     "altbank": {
       "status": "not_updated",
@@ -346,7 +336,7 @@
         "USD",
         "EUR"
       ],
-      "rateDate": "2026-12-11",
+      "rateDate": "2026-12-12",
       "rateType": "cash"
     },
     "avangard": {
@@ -374,14 +364,10 @@
       }
     },
     "unex": {
-      "status": "updated",
-      "source": "https://unexbank.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених курсів після JavaScript",
+      "previousUpdatedAt": "2026-12-11T21:53:54.679Z",
+      "previousSource": "unexbank.ua"
     },
     "mib": {
       "status": "not_updated",
@@ -414,6 +400,16 @@
       "rateType": "cash",
       "branch": "Головний офіс, м. Київ, вул. Борисоглібська, 5-A"
     },
+    "metabank": {
+      "status": "updated",
+      "source": "https://www.mbank.com.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
+    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
@@ -432,9 +428,9 @@
         "reason": "error"
       }
     },
-    "metabank": {
+    "oksi": {
       "status": "updated",
-      "source": "https://www.mbank.com.ua/",
+      "source": "https://oxibank.ua/",
       "via": "html",
       "currencies": [
         "USD",
@@ -454,16 +450,6 @@
       "rateType": "cash",
       "branch": "Київське відділення №1"
     },
-    "oksi": {
-      "status": "updated",
-      "source": "https://oxibank.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
-    },
     "pinbank": {
       "status": "updated",
       "source": "https://www.pinbank.ua/",
@@ -479,9 +465,11 @@
   "errors": {
     "pumb": "https://about.pumb.ua/: robots.txt HTTP 403",
     "raif": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-    "ukrgas": "https://www.ukrgasbank.com/: fetch failed",
+    "oschad": "https://www.oschadbank.ua/currency-rate: fetch failed",
     "pivdenny": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
+    "ukrgas": "https://www.ukrgasbank.com/: fetch failed",
     "lviv": "robots.txt: Disallow: / (banklviv.com)",
+    "pravex": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
     "idea": "https://ideabank.ua/uk: robots.txt HTTP 403",
     "poltava": "https://poltavabank.com/: fetch failed",
     "krystal": "https://crystalbank.com.ua/currency: fetch failed",
@@ -492,12 +480,13 @@
     "universal": "https://www.universalbank.com.ua/: HTTP 403",
     "avangard": "https://avgd.ua/: robots.txt HTTP 403",
     "bizbank": "https://www.bisbank.com.ua/: fetch failed",
+    "unex": "Не знайдено перевірених курсів після JavaScript",
     "mib": "https://www.ii-bank.com.ua/: fetch failed",
     "family": "https://www.fbank.com.ua/: robots.txt HTTP 403",
     "trust-capital": "https://www.tc-bank.com/: HTTP 403",
     "komin": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
   },
   "note": "Жодні попередні JSON не видаляються та не отримуються зі сторонніх агрегаторів.",
-  "primaryUpdated": 28,
+  "primaryUpdated": 25,
   "fallbackUpdated": 1
 }
