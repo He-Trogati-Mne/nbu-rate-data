@@ -1,24 +1,18 @@
 {
-  "checkedAt": "2026-12-11T22:07:59.466Z",
-  "runId": "48885643862",
+  "checkedAt": "2026-12-11T22:36:21.981Z",
+  "runId": "48890137342",
   "banks": {
-    "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "oschad": {
+    "pumb": {
       "status": "not_updated",
-      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -56,11 +50,11 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "krystal": {
+    "industrial": {
       "status": "not_updated",
-      "primaryReason": "https://crystalbank.com.ua/currency: fetch failed",
+      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "vostok": {
       "status": "not_updated",
@@ -80,12 +74,6 @@
         "GBP"
       ]
     },
-    "industrial": {
-      "status": "not_updated",
-      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "asvio": {
       "status": "not_updated",
       "primaryReason": "Не знайдено перевірених курсів після JavaScript",
@@ -98,6 +86,12 @@
         }
       ],
       "reason": "no_unambiguous_rates"
+    },
+    "radabank": {
+      "status": "not_updated",
+      "primaryReason": "https://www.radabank.com.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "altbank": {
       "status": "not_updated",
@@ -128,12 +122,6 @@
         }
       ],
       "reason": "error"
-    },
-    "unex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "mib": {
       "status": "not_updated",
@@ -167,5 +155,5 @@
     }
   },
   "updated": 1,
-  "total": 23
+  "total": 21
 }
