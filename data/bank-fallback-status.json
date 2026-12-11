@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-11T23:32:24.102Z",
-  "runId": "48898277584",
+  "checkedAt": "2026-12-11T23:57:42.860Z",
+  "runId": "48901746348",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -93,18 +93,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
@@ -123,12 +111,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "bizbank": {
       "status": "not_updated",
       "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
@@ -140,6 +122,12 @@
         }
       ],
       "reason": "error"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "family": {
       "status": "not_updated",
@@ -153,13 +141,19 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "sky": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
     }
   },
   "updated": 1,
-  "total": 22
+  "total": 21
 }
