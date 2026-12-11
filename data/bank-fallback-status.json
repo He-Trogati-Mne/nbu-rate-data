@@ -1,16 +1,22 @@
 {
-  "checkedAt": "2026-12-11T09:56:32.109Z",
-  "runId": "48758430149",
+  "checkedAt": "2026-12-11T12:11:01.419Z",
+  "runId": "48779534959",
   "banks": {
+    "raif": {
+      "status": "not_updated",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "raif": {
+    "pivdenny": {
       "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
+      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -19,12 +25,6 @@
       "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
-    },
-    "pivdenny": {
-      "status": "not_updated",
-      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
     },
     "lviv": {
       "status": "not_updated",
@@ -81,6 +81,12 @@
       ],
       "reason": "no_unambiguous_rates"
     },
+    "radabank": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
@@ -93,11 +99,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
+    "avangard": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "bizbank": {
       "status": "not_updated",
@@ -111,21 +117,21 @@
       ],
       "reason": "error"
     },
-    "avangard": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "family": {
+      "status": "not_updated",
+      "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
     "trust-capital": {
       "status": "not_updated",
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -143,5 +149,5 @@
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 20
 }
