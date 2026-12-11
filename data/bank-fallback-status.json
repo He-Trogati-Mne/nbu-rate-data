@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-11T16:18:40.410Z",
-  "runId": "48822987539",
+  "checkedAt": "2026-12-11T16:36:56.892Z",
+  "runId": "48826436125",
   "banks": {
-    "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "raif": {
+      "status": "not_updated",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -44,6 +44,12 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
+    "alliance": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "industrial": {
       "status": "not_updated",
       "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
@@ -70,7 +76,7 @@
     },
     "asvio": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "primaryReason": "https://www.asviobank.ua/: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://www.asviobank.ua/\", waiting until \"domcontentloaded\"\n",
       "attempts": [
         {
           "url": "https://www.asviobank.ua/",
@@ -93,20 +99,14 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "avangard": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "bizbank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
       "attempts": [
         {
-          "url": "https://www.bisbank.com.ua/",
+          "url": "https://cib.com.ua/uk",
           "status": "error",
-          "reason": "fetch failed"
+          "reason": "The operation was aborted due to timeout"
         }
       ],
       "reason": "error"
@@ -116,6 +116,12 @@
       "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
+    },
+    "avangard": {
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "not_updated",
@@ -128,18 +134,6 @@
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
     }
   },
   "updated": 1,
