@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-11T02:54:30.636Z",
-  "runId": "48701414094",
+  "checkedAt": "2026-12-11T04:23:46.774Z",
+  "runId": "48712673315",
   "banks": {
-    "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "pumb": {
+      "status": "not_updated",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -93,6 +93,19 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "agroprosperis": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [
+        {
+          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
+          "http": 200,
+          "tables": 1,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
@@ -123,6 +136,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "trust-capital": {
+      "status": "not_updated",
+      "primaryReason": "https://www.tc-bank.com/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
@@ -135,13 +154,13 @@
       ],
       "reason": "error"
     },
-    "trust-capital": {
+    "sky": {
       "status": "not_updated",
-      "primaryReason": "https://www.tc-bank.com/: HTTP 403",
+      "primaryReason": "fetch failed",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 21
 }
