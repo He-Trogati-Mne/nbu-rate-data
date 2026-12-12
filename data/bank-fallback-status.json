@@ -1,7 +1,20 @@
 {
-  "checkedAt": "2026-12-12T11:32:41.278Z",
-  "runId": "48968860558",
+  "checkedAt": "2026-12-12T19:34:05.800Z",
+  "runId": "49016561938",
   "banks": {
+    "ukrsib": {
+      "status": "not_updated",
+      "primaryReason": "https://ukrsibbank.com/currency-cash/: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://ukrsibbank.com/currency-cash/\", waiting until \"domcontentloaded\"\n",
+      "attempts": [
+        {
+          "url": "https://ukrsibbank.com/currency-cash/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
@@ -56,6 +69,19 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -74,18 +100,11 @@
         "GBP"
       ]
     },
-    "asvio": {
+    "globus": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
+      "primaryReason": "https://globusbank.com.ua/: The operation was aborted due to timeout",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "altbank": {
       "status": "not_updated",
@@ -98,12 +117,6 @@
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "agroprosperis": {
       "status": "not_updated",
@@ -136,6 +149,12 @@
       ],
       "reason": "error"
     },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
@@ -162,5 +181,5 @@
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 23
 }
