@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-12T04:25:05.134Z",
-  "runId": "48930352911",
+  "checkedAt": "2026-12-12T04:51:56.056Z",
+  "runId": "48932821033",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -14,17 +14,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "pivdenny": {
-      "status": "not_updated",
-      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "ukrgas": {
       "status": "not_updated",
       "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
+    },
+    "pivdenny": {
+      "status": "not_updated",
+      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "lviv": {
       "status": "not_updated",
