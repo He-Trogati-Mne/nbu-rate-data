@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-12T22:39:02.424Z",
-  "runId": "49035273530",
+  "checkedAt": "2026-12-12T23:55:26.456Z",
+  "runId": "49042555748",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -29,12 +29,6 @@
     "lviv": {
       "status": "not_updated",
       "primaryReason": "robots.txt: Disallow: / (banklviv.com)",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "a-bank": {
-      "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -148,18 +142,6 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "trust-capital": {
-      "status": "not_updated",
-      "primaryReason": "https://www.tc-bank.com/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
@@ -172,13 +154,19 @@
       ],
       "reason": "error"
     },
-    "sky": {
+    "family": {
       "status": "not_updated",
-      "primaryReason": "fetch failed",
+      "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
+    },
+    "trust-capital": {
+      "status": "not_updated",
+      "primaryReason": "https://www.tc-bank.com/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     }
   },
   "updated": 1,
-  "total": 24
+  "total": 22
 }
