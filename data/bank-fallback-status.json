@@ -1,22 +1,22 @@
 {
-  "checkedAt": "2026-12-12T07:03:29.881Z",
-  "runId": "48944618333",
+  "checkedAt": "2026-12-12T11:32:41.278Z",
+  "runId": "48968860558",
   "banks": {
-    "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "ukrgas": {
+    "raif": {
       "status": "not_updated",
-      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "oschad": {
+      "status": "not_updated",
+      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
     },
@@ -25,6 +25,12 @@
       "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "lviv": {
       "status": "not_updated",
@@ -81,12 +87,6 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "radabank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.radabank.com.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "altbank": {
       "status": "not_updated",
       "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
@@ -98,6 +98,12 @@
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "agroprosperis": {
       "status": "not_updated",
@@ -129,12 +135,6 @@
         }
       ],
       "reason": "error"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
