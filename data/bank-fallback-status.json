@@ -1,37 +1,18 @@
 {
-  "checkedAt": "2026-12-12T19:34:05.800Z",
-  "runId": "49016561938",
+  "checkedAt": "2026-12-12T20:13:18.997Z",
+  "runId": "49020614219",
   "banks": {
-    "ukrsib": {
-      "status": "not_updated",
-      "primaryReason": "https://ukrsibbank.com/currency-cash/: page.goto: Timeout 22000ms exceeded.\nCall log:\n  - navigating to \"https://ukrsibbank.com/currency-cash/\", waiting until \"domcontentloaded\"\n",
-      "attempts": [
-        {
-          "url": "https://ukrsibbank.com/currency-cash/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
-    "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "raif": {
       "status": "not_updated",
       "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "oschad": {
+    "pumb": {
       "status": "not_updated",
-      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
+      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -56,12 +37,6 @@
       "primaryReason": "https://ideabank.ua/uk: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "poltava": {
-      "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "industrial": {
       "status": "not_updated",
@@ -100,9 +75,27 @@
         "GBP"
       ]
     },
-    "globus": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: The operation was aborted due to timeout",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
+    },
+    "radabank": {
+      "status": "not_updated",
+      "primaryReason": "https://www.radabank.com.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "poltava": {
+      "status": "not_updated",
+      "primaryReason": "https://poltavabank.com/: The operation was aborted due to timeout",
       "attempts": [],
       "reason": "No fallback configured"
     },
@@ -137,6 +130,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "bizbank": {
       "status": "not_updated",
       "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
@@ -145,24 +144,6 @@
           "url": "https://www.bisbank.com.ua/",
           "status": "error",
           "reason": "fetch failed"
-        }
-      ],
-      "reason": "error"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
         }
       ],
       "reason": "error"
@@ -181,5 +162,5 @@
     }
   },
   "updated": 1,
-  "total": 23
+  "total": 21
 }
