@@ -1,0 +1,72 @@
+name: Затримка оновлення даних
+description: Застарілі дані або пропущені планові оновлення.
+title: '[UPDATE] '
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Дякуємо за допомогу в розвитку **NBU Rate Data**. Пишіть українською або англійською. Не публікуйте токени, паролі, персональні дані чи приватні логи.
+- type: markdown
+  attributes:
+    value: |-
+      Планове оновлення налаштовано кожні 30 хвилин. GitHub Actions може запускатися із затримкою. Перевірте [стан запусків](https://github.com/He-Trogati-Mne/nbu-rate-data/actions).
+- type: dropdown
+  id: dataset
+  attributes:
+    label: Набір даних
+    description: Оберіть розділ, якого стосується проблема.
+    options:
+    - Курси НБУ
+    - Історія курсів НБУ
+    - Курси банків
+    - Обмінники та міста
+    - Криптовалюти
+    - Акції
+    - Діагностика та статуси
+    - Інше
+  validations:
+    required: true
+- type: input
+  id: url
+  attributes:
+    label: Посилання на JSON або джерело
+    description: Вкажіть конкретний файл, URL чи офіційне джерело.
+    placeholder: https://…
+  validations:
+    required: false
+- type: input
+  id: last_update
+  attributes:
+    label: Останнє відоме оновлення
+    description: Дата й час із JSON, якщо доступні.
+  validations:
+    required: true
+- type: input
+  id: observed_at
+  attributes:
+    label: Дата й час спостереження
+    description: Вкажіть дату, час та часовий пояс.
+    placeholder: 2026-12-13 07:00 Europe/Kyiv
+  validations:
+    required: false
+- type: textarea
+  id: description
+  attributes:
+    label: Опис затримки
+    description: Які дані не оновилися та як довго?
+  validations:
+    required: true
+- type: input
+  id: run
+  attributes:
+    label: Посилання на запуск GitHub Actions
+    description: Якщо відомо, додайте URL відповідного запуску.
+  validations:
+    required: false
+- type: checkboxes
+  id: checks
+  attributes:
+    label: Перед надсиланням
+    options:
+    - label: Я перевірив(-ла), що аналогічної відкритої проблеми ще немає.
+      required: true

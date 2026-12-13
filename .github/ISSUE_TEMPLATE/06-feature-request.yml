@@ -1,0 +1,57 @@
+name: Пропозиція покращення
+description: Нові можливості, формати, оптимізація або документація.
+title: '[FEATURE] '
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Дякуємо за допомогу в розвитку **NBU Rate Data**. Пишіть українською або англійською. Не публікуйте токени, паролі, персональні дані чи приватні логи.
+- type: dropdown
+  id: area
+  attributes:
+    label: Напрям покращення
+    description: Що потрібно вдосконалити?
+    options:
+    - Набори даних
+    - API / JSON
+    - Оновлення та автоматизація
+    - Продуктивність
+    - Документація
+    - Інше
+  validations:
+    required: true
+- type: textarea
+  id: problem
+  attributes:
+    label: Поточна проблема або потреба
+    description: Опишіть, чого не вистачає.
+  validations:
+    required: true
+- type: textarea
+  id: proposal
+  attributes:
+    label: Запропоноване рішення
+    description: Що саме ви пропонуєте змінити?
+  validations:
+    required: true
+- type: textarea
+  id: benefit
+  attributes:
+    label: Очікувана користь
+    description: Як це допоможе користувачам чи розробникам?
+  validations:
+    required: true
+- type: textarea
+  id: alternatives
+  attributes:
+    label: Альтернативи та приклади
+    description: Додаткові ідеї, посилання або приклади інтеграції.
+  validations:
+    required: false
+- type: checkboxes
+  id: checks
+  attributes:
+    label: Перед надсиланням
+    options:
+    - label: Я перевірив(-ла), що аналогічної відкритої проблеми ще немає.
+      required: true

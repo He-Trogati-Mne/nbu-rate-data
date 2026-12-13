@@ -1,0 +1,75 @@
+name: Помилка у фінансових даних
+description: Некоректний курс, відсутні записи або помилки в історії.
+title: '[DATA] '
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Дякуємо за допомогу в розвитку **NBU Rate Data**. Пишіть українською або англійською. Не публікуйте токени, паролі, персональні дані чи приватні логи.
+- type: dropdown
+  id: dataset
+  attributes:
+    label: Набір даних
+    description: Оберіть розділ, якого стосується проблема.
+    options:
+    - Курси НБУ
+    - Історія курсів НБУ
+    - Курси банків
+    - Обмінники та міста
+    - Криптовалюти
+    - Акції
+    - Діагностика та статуси
+    - Інше
+  validations:
+    required: true
+- type: input
+  id: url
+  attributes:
+    label: Посилання на JSON або джерело
+    description: Вкажіть конкретний файл, URL чи офіційне джерело.
+    placeholder: https://…
+  validations:
+    required: false
+- type: input
+  id: entity
+  attributes:
+    label: Валюта, банк, місто або актив
+    description: Наприклад, USD, PLN, monobank, Полтава чи BTC.
+  validations:
+    required: true
+- type: input
+  id: observed_at
+  attributes:
+    label: Дата й час спостереження
+    description: Вкажіть дату, час та часовий пояс.
+    placeholder: 2026-12-13 07:00 Europe/Kyiv
+  validations:
+    required: false
+- type: textarea
+  id: actual
+  attributes:
+    label: Що відображається зараз?
+    description: Опишіть неправильні або відсутні дані. Додайте приклад.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Які дані очікуються?
+    description: Наведіть правильне значення, дату та посилання на офіційне джерело.
+  validations:
+    required: true
+- type: textarea
+  id: extra
+  attributes:
+    label: Додаткова інформація
+    description: Скриншоти, фрагменти JSON або інші подробиці.
+  validations:
+    required: false
+- type: checkboxes
+  id: checks
+  attributes:
+    label: Перед надсиланням
+    options:
+    - label: Я перевірив(-ла), що аналогічної відкритої проблеми ще немає.
+      required: true
