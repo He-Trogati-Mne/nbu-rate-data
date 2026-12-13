@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-13T06:52:07.978Z",
-  "runId": "49078581509",
+  "checkedAt": "2026-12-13T07:18:19.602Z",
+  "runId": "49080870079",
   "banks": {
-    "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "raif": {
+      "status": "not_updated",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -38,23 +38,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "poltava": {
+      "status": "not_updated",
+      "primaryReason": "https://poltavabank.com/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "industrial": {
       "status": "not_updated",
       "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
     },
     "vostok": {
       "status": "not_updated",
@@ -86,12 +80,6 @@
         }
       ],
       "reason": "no_unambiguous_rates"
-    },
-    "poltava": {
-      "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: The operation was aborted due to timeout",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "radabank": {
       "status": "not_updated",
@@ -160,13 +148,19 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "sky": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
     }
   },
   "updated": 1,
-  "total": 22
+  "total": 21
 }
