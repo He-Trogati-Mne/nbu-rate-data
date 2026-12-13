@@ -307,4 +307,4 @@ Data is provided for informational purposes only, not as financial advice. Accur
 <p><a href="https://github.com/He-Trogati-Mne/NBU-Rate">NBU Rate</a> &nbsp;
 
 </div>
-і
+
