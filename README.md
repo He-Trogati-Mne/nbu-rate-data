@@ -303,8 +303,7 @@ Data is provided for informational purposes only, not as financial advice. Accur
 
 <a href="https://nbu-rate.info/"><img src="https://raw.githubusercontent.com/He-Trogati-Mne/NBU-Rate-icons/main/svg/web.svg" width="18" height="18" alt=""> Вебсайт</a> &nbsp;·&nbsp; <a href="https://t.me/NBURateInfoBot"><img src="https://raw.githubusercontent.com/He-Trogati-Mne/NBU-Rate-icons/main/svg/telegram.svg" width="18" height="18" alt=""> Telegram</a> &nbsp;·&nbsp; <a href="https://github.com/He-Trogati-Mne/nbu-rate-data/actions"><img src="https://raw.githubusercontent.com/He-Trogati-Mne/NBU-Rate-icons/main/svg/automation.svg" width="18" height="18" alt=""> GitHub Actions</a>
 
-<p><sub>Розробник — <a href="https://github.com/He-Trogati-Mne">He_Trogati_Mne</a></sub></p>
 
-<p><a href="https://github.com/He-Trogati-Mne/NBU-Rate">NBU Rate</a> &nbsp;·&nbsp; <a href="https://github.com/He-Trogati-Mne/NBU-Rate-icons"><img src="https://raw.githubusercontent.com/He-Trogati-Mne/NBU-Rate-icons/main/svg/tools.svg" width="18" height="18" alt=""> NBU Rate Icons</a></p>
+<p><a href="https://github.com/He-Trogati-Mne/NBU-Rate">NBU Rate</a> &nbsp;
 
 </div>
