@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-13T02:43:16.916Z",
-  "runId": "49057583172",
+  "checkedAt": "2026-12-13T03:12:25.028Z",
+  "runId": "49060052686",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -44,18 +44,11 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "asvio": {
+    "industrial": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
+      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "vostok": {
       "status": "not_updated",
@@ -75,11 +68,18 @@
         "GBP"
       ]
     },
-    "industrial": {
+    "asvio": {
       "status": "not_updated",
-      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
     },
     "radabank": {
       "status": "not_updated",
@@ -136,18 +136,6 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "trust-capital": {
-      "status": "not_updated",
-      "primaryReason": "https://www.tc-bank.com/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
@@ -159,6 +147,18 @@
         }
       ],
       "reason": "error"
+    },
+    "family": {
+      "status": "not_updated",
+      "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "trust-capital": {
+      "status": "not_updated",
+      "primaryReason": "https://www.tc-bank.com/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     }
   },
   "updated": 1,
