@@ -1,16 +1,16 @@
 {
-  "checkedAt": "2026-12-13T01:47:00.935Z",
-  "runId": "49052670000",
+  "checkedAt": "2026-12-13T02:09:14.455Z",
+  "runId": "49054595909",
   "banks": {
-    "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "raif": {
+      "status": "not_updated",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -89,21 +89,15 @@
     },
     "altbank": {
       "status": "not_updated",
-      "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
+      "primaryReason": "https://altbank.ua/en: The operation was aborted due to timeout",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "universal": {
       "status": "not_updated",
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "agroprosperis": {
       "status": "not_updated",
@@ -118,6 +112,12 @@
       ],
       "reason": "no_unambiguous_rates"
     },
+    "avangard": {
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "bizbank": {
       "status": "not_updated",
       "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
@@ -130,11 +130,11 @@
       ],
       "reason": "error"
     },
-    "avangard": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
@@ -159,14 +159,8 @@
       "primaryReason": "https://www.tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 22
+  "total": 21
 }
