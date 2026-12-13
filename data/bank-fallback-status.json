@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-13T09:38:56.831Z",
-  "runId": "49093549731",
+  "checkedAt": "2026-12-13T10:28:23.660Z",
+  "runId": "49098122902",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -50,6 +50,19 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -68,18 +81,17 @@
         "GBP"
       ]
     },
-    "asvio": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
       "attempts": [
         {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
         }
       ],
-      "reason": "no_unambiguous_rates"
+      "reason": "error"
     },
     "radabank": {
       "status": "not_updated",
@@ -89,15 +101,21 @@
     },
     "altbank": {
       "status": "not_updated",
-      "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
+      "primaryReason": "https://altbank.ua/en: The operation was aborted due to timeout",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "universal": {
       "status": "not_updated",
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "agroprosperis": {
       "status": "not_updated",
@@ -124,17 +142,12 @@
       "attempts": [
         {
           "url": "https://www.bisbank.com.ua/",
-          "status": "error",
-          "reason": "fetch failed"
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
         }
       ],
-      "reason": "error"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "no_unambiguous_rates"
     },
     "family": {
       "status": "not_updated",
@@ -148,19 +161,13 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
+    "kredo": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: fetch failed",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
+      "primaryReason": "https://kredobank.com.ua/info/kursy-valyut: page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://kredobank.com.ua/info/kursy-valyut\nCall log:\n  - navigating to \"https://kredobank.com.ua/info/kursy-valyut\", waiting until \"domcontentloaded\"\n",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 22
 }
