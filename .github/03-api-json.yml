@@ -1,0 +1,78 @@
+name: Проблема API / JSON
+description: HTTP-помилка, недоступний файл, CORS або структура JSON.
+title: '[API] '
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Дякуємо за допомогу в розвитку **NBU Rate Data**. Пишіть українською або англійською. Не публікуйте токени, паролі, персональні дані чи приватні логи.
+- type: dropdown
+  id: channel
+  attributes:
+    label: Спосіб доступу
+    description: Звідки ви отримуєте дані?
+    options:
+    - GitHub Raw
+    - jsDelivr CDN
+    - GitHub REST API
+    - Інший спосіб
+  validations:
+    required: true
+- type: input
+  id: url
+  attributes:
+    label: Посилання на JSON або джерело
+    description: Вкажіть конкретний файл, URL чи офіційне джерело.
+    placeholder: https://…
+  validations:
+    required: true
+- type: dropdown
+  id: problem
+  attributes:
+    label: Тип проблеми
+    description: Оберіть найближчий варіант.
+    options:
+    - HTTP 404 / файл не знайдено
+    - HTTP 403 / 429 або обмеження запитів
+    - HTTP 5xx / мережевий збій
+    - CORS
+    - Некоректний JSON або зміна структури
+    - Інше
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Як відтворити проблему?
+    description: Додайте мінімальний приклад запиту (без секретів) та кроки відтворення.
+  validations:
+    required: true
+- type: textarea
+  id: actual
+  attributes:
+    label: Фактичний результат
+    description: HTTP-статус, повідомлення про помилку або фрагмент відповіді.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: Очікуваний результат
+    description: Що має повертатися?
+  validations:
+    required: true
+- type: input
+  id: observed_at
+  attributes:
+    label: Дата й час спостереження
+    description: Вкажіть дату, час та часовий пояс.
+    placeholder: 2026-12-13 07:00 Europe/Kyiv
+  validations:
+    required: false
+- type: checkboxes
+  id: checks
+  attributes:
+    label: Перед надсиланням
+    options:
+    - label: Я перевірив(-ла), що аналогічної відкритої проблеми ще немає.
+      required: true

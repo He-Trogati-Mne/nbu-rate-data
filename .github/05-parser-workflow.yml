@@ -1,0 +1,75 @@
+name: Помилка парсера або автоматизації
+description: Збій збору даних, GitHub Actions або синхронізації.
+title: '[PARSER] '
+body:
+- type: markdown
+  attributes:
+    value: |-
+      Дякуємо за допомогу в розвитку **NBU Rate Data**. Пишіть українською або англійською. Не публікуйте токени, паролі, персональні дані чи приватні логи.
+- type: dropdown
+  id: dataset
+  attributes:
+    label: Набір даних
+    description: Оберіть розділ, якого стосується проблема.
+    options:
+    - Курси НБУ
+    - Історія курсів НБУ
+    - Курси банків
+    - Обмінники та міста
+    - Криптовалюти
+    - Акції
+    - Діагностика та статуси
+    - Інше
+  validations:
+    required: true
+- type: input
+  id: component
+  attributes:
+    label: Компонент або джерело
+    description: Назва парсера, банку, workflow чи скрипту.
+  validations:
+    required: true
+- type: input
+  id: run
+  attributes:
+    label: Посилання на GitHub Actions
+    description: URL запуску, якщо доступний.
+  validations:
+    required: false
+- type: textarea
+  id: steps
+  attributes:
+    label: Опис і кроки відтворення
+    description: Що сталося та за яких умов?
+  validations:
+    required: true
+- type: textarea
+  id: logs
+  attributes:
+    label: Фрагмент журналу
+    description: Видаліть секрети, токени, приватні URL та персональні дані перед публікацією.
+    render: text
+  validations:
+    required: false
+- type: textarea
+  id: expected
+  attributes:
+    label: Очікувана поведінка
+    description: Що має відбуватися під час збору чи синхронізації?
+  validations:
+    required: true
+- type: input
+  id: observed_at
+  attributes:
+    label: Дата й час спостереження
+    description: Вкажіть дату, час та часовий пояс.
+    placeholder: 2026-12-13 07:00 Europe/Kyiv
+  validations:
+    required: false
+- type: checkboxes
+  id: checks
+  attributes:
+    label: Перед надсиланням
+    options:
+    - label: Я перевірив(-ла), що аналогічної відкритої проблеми ще немає.
+      required: true
