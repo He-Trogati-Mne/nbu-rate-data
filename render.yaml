@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nbu-rate-reserve
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: RESERVE_API_KEY
+        sync: false
