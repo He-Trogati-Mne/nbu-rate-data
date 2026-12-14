@@ -1,7 +1,13 @@
 {
-  "checkedAt": "2026-12-14T08:00:50.313Z",
-  "runId": "49239766052",
+  "checkedAt": "2026-12-14T08:18:50.625Z",
+  "runId": "49242547799",
   "banks": {
+    "sense": {
+      "status": "not_updated",
+      "primaryReason": "https://sensebank.ua/currency-exchange: HTTP 502",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
@@ -50,19 +56,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -80,6 +73,19 @@
         "EUR",
         "GBP"
       ]
+    },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
     },
     "radabank": {
       "status": "not_updated",
@@ -149,5 +155,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 21
 }
