@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T05:52:25.805Z",
+  "updatedAt": "2026-12-14T07:39:16.589Z",
   "source": "https://minfin.com.ua/ua/currency/auction/",
   "note": "Адреси з оголошень; не підтвердження ліцензії, наявності валют або актуального курсу.",
   "data": [
@@ -88,19 +88,19 @@
       "settlement": "Київ",
       "katottg": "UA80000000000093317",
       "address": "вул. Гетьмана Павла Скоропадського 6А (вул. Льва Толстого 6А)",
-      "currencies": [
-        "EUR",
-        "PLN",
-        "USD"
-      ],
       "sources": [
         "https://minfin.com.ua/ua/currency/auction/exchanger/eur/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/pln/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/usd/buy/all/"
       ],
-      "lastSeenAt": "2026-12-14T01:50:00+02:00",
+      "currencies": [
+        "EUR",
+        "PLN",
+        "USD"
+      ],
+      "lastSeenAt": "2026-12-14T07:39:16.589Z",
       "id": "855e470cb6d15ea360f6bacb",
-      "provider": "minfin",
+      "provider": "minfin.com.ua",
       "kind": "exchange",
       "firstSeenAt": "2026-12-14T01:50:00+02:00"
     },
@@ -147,7 +147,7 @@
         "TRY",
         "USD"
       ],
-      "lastSeenAt": "2026-12-14T05:52:25.805Z",
+      "lastSeenAt": "2026-12-14T07:39:16.589Z",
       "id": "74b5592b297fb30b5e544066",
       "provider": "minfin.com.ua",
       "kind": "exchange",
@@ -157,18 +157,60 @@
       "city": "kyiv",
       "settlement": "Київ",
       "katottg": "UA80000000000093317",
-      "address": "просп. Голосіївський (40-річчя Жовтня) 27",
+      "address": "вул. Ярославів Вал 38",
       "sources": [
-        "https://minfin.com.ua/ua/currency/auction/exchanger/cny/buy/all/"
+        "https://minfin.com.ua/ua/currency/auction/exchanger/jpy/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/sek/buy/all/"
       ],
       "currencies": [
-        "CNY"
+        "JPY",
+        "SEK"
       ],
-      "lastSeenAt": "2026-12-14T05:52:25.805Z",
+      "lastSeenAt": "2026-12-14T07:39:16.589Z",
+      "id": "ee4355b351f8da46635257f2",
+      "provider": "minfin.com.ua",
+      "kind": "exchange",
+      "firstSeenAt": "2026-12-14T07:39:16.589Z"
+    },
+    {
+      "city": "kyiv",
+      "settlement": "Київ",
+      "katottg": "UA80000000000093317",
+      "address": "просп. Голосіївський (40-річчя Жовтня) 27",
+      "sources": [
+        "https://minfin.com.ua/ua/currency/auction/exchanger/cny/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/czk/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/dkk/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/nok/buy/all/"
+      ],
+      "currencies": [
+        "CNY",
+        "CZK",
+        "DKK",
+        "NOK"
+      ],
+      "lastSeenAt": "2026-12-14T07:39:16.589Z",
       "id": "6944dd17472470862e3608ed",
       "provider": "minfin.com.ua",
       "kind": "exchange",
       "firstSeenAt": "2026-12-14T00:56:08.370Z"
+    },
+    {
+      "city": "lviv",
+      "settlement": "Львів",
+      "katottg": "UA46060250010015970",
+      "address": "вул. Василя Стефаника 15",
+      "sources": [
+        "https://minfin.com.ua/ua/currency/auction/exchanger/jpy/buy/all/"
+      ],
+      "currencies": [
+        "JPY"
+      ],
+      "lastSeenAt": "2026-12-14T07:39:16.589Z",
+      "id": "83c5f22d7dd21eb55a82e641",
+      "provider": "minfin.com.ua",
+      "kind": "exchange",
+      "firstSeenAt": "2026-12-14T07:39:16.589Z"
     },
     {
       "city": "lviv",
@@ -217,9 +259,12 @@
       "address": "вул. Велика Арнаутська 69",
       "sources": [
         "https://minfin.com.ua/ua/currency/auction/exchanger/aud/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/cad/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/chf/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/cny/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/czk/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/eur/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/gbp/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/huf/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/mdl/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/pln/buy/all/",
@@ -230,9 +275,12 @@
       ],
       "currencies": [
         "AUD",
+        "CAD",
+        "CHF",
         "CNY",
         "CZK",
         "EUR",
+        "GBP",
         "HUF",
         "MDL",
         "PLN",
@@ -241,7 +289,7 @@
         "TRY",
         "USD"
       ],
-      "lastSeenAt": "2026-12-14T05:52:25.805Z",
+      "lastSeenAt": "2026-12-14T07:39:16.589Z",
       "id": "edcecc26ef78f18c1a1663df",
       "provider": "minfin.com.ua",
       "kind": "exchange",
