@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T01:17:42.267Z",
-  "runId": "49190409658",
+  "checkedAt": "2026-12-14T03:04:14.973Z",
+  "runId": "49202428466",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -50,6 +50,19 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -68,18 +81,11 @@
         "GBP"
       ]
     },
-    "asvio": {
+    "ukrexim": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
+      "primaryReason": "https://www.eximb.com/ua/: The operation was aborted due to timeout",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "radabank": {
       "status": "not_updated",
@@ -162,5 +168,5 @@
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 22
 }

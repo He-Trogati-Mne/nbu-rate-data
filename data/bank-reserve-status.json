@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T01:17:59.988Z",
-  "runId": "49190409658",
+  "checkedAt": "2026-12-14T03:04:32.287Z",
+  "runId": "49202428466",
   "updated": 1,
   "banks": {
     "pumb": {
@@ -35,13 +35,17 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "asvio": {
+      "status": "not_updated",
+      "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
+    },
     "vostok": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "asvio": {
+    "ukrexim": {
       "status": "not_updated",
-      "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
+      "reason": "https://www.eximb.com/ua/: The operation was aborted due to timeout"
     },
     "radabank": {
       "status": "skipped",
