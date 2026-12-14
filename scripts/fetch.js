@@ -178,7 +178,6 @@ function normalizeRateValue(val, ref) {
 }
 
 function extractCurrencyFromFragment(fragment, ref) {
-    // Убираем числа с пробелами-разделителями тысяч вроде "50 000" и даты вида 22.11.2026
     const clean = fragment
         .replace(/\b\d{1,2}\.\d{1,2}\.\d{4}\b/g, ' ')
         .replace(/\b\d{1,3}(?:\s+\d{3})+\b/g, ' ');
@@ -220,9 +219,6 @@ function parseSplitBuySell(plainText, anchors) {
     return out;
 }
 
-// Заголовки офіційних таблиць можуть мати колонки не в порядку USD, купівля, продаж.
-// Наприклад, Ощадбанк: «Валюта | Код | Кількість одиниць | Купівля | Продаж | Курс НБУ».
-// Читаємо тільки таблиці, де явно присутні заголовки купівлі і продажу.
 function parseBankTablesWithHeaders(html, anchors) {
     const out = {};
     const tables = String(html).match(/<table\b[^>]*>[\s\S]*?<\/table>/gi) || [];
@@ -271,9 +267,6 @@ function parseBankTablesWithHeaders(html, anchors) {
     return pairs.length ? out : null;
 }
 
-// Банківські дані отримуємо винятково з оприлюднених джерел самих банків.
-// Витягаємо пари курсів лише із компактних рядків із кодом валюти;
-// не виводимо курс банку з курсу НБУ або випадкових чисел на сторінці.
 function parseOfficialBankHtml(html, anchors, isPlain = false) {
     const currencies = BANK_CURRENCIES;
     const clean = isPlain ? html.replace(/\s+/g, ' ').trim() : stripHtmlTags(html);
@@ -301,7 +294,6 @@ function parseOfficialBankHtml(html, anchors, isPlain = false) {
             if ((sell - buy) / buy <= 0.12) { out[cc] = { buy, sell }; break; }
         }
         if (out[cc]) continue;
-        // Підтримка текстових блоків на кшталт «USD куп. 45.20 прод. 45.80».
         const pattern = new RegExp(`\\b${cc}\\b\\s*(?:куп(?:івля)?\\.?\\s*)?(\\d{1,3}(?:[.,]\\d{1,5}))\\s*(?:\\/\\s*|прод(?:аж)?\\.?\\s*|)(\\d{1,3}(?:[.,]\\d{1,5}))`, 'gi');
         let match;
         while ((match = pattern.exec(clean))) {
@@ -597,7 +589,6 @@ function parseBankPageAdapter(id, raw, anchors, now = new Date()) {
             if (p) putPair(data, cc, p[1], p[2], anchors);
         }
     } else if (id === 'mtb') {
-        // Public rate page: central Odesa branch; two consecutive currency blocks, then NBU.
         const sectionMatch = text.match(/Курси купівлі-продажу[\s\S]{0,500}?Центрального відділення[\s\S]{0,300}?Купівля\s+Продаж\s+([\s\S]{1,800}?)(?=Офіційний курс гривні)/i);
         if (!sectionMatch) return null;
         const rows = [...sectionMatch[1].matchAll(/\b(USD|EUR|GBP|PLN)\s+(\d{1,3}(?:[.,]\d{1,5})?)\s+UAH\b/gi)];
@@ -606,7 +597,6 @@ function parseBankPageAdapter(id, raw, anchors, now = new Date()) {
         for (let i=0;i<half;i++) putPair(data, rows[i][1], rows[i][2], rows[i+half][2], anchors);
         branch = 'Центральне відділення, Одеса';
     } else if (id === 'ukrsib') {
-        // Explicit order of the public five-column table: online buy, cash buy, online sell, cash sell, NBU.
         const first = text.match(/USD\s+Долар\s+США\s+Купівля online\s+(\d{1,3}[.,]\d{1,5})\s+Купівля готівкою\s+(\d{1,3}[.,]\d{1,5})\s+Продаж online\s+(\d{1,3}[.,]\d{1,5})\s+Продаж готівкою\s+(\d{1,3}[.,]\d{1,5})\s+НБУ\s+(\d{1,3}[.,]\d{1,5})/i);
         if (!first) return null;
         putPair(data,'USD',first[2],first[4],anchors);
@@ -676,7 +666,6 @@ async function saveOfficialBanks() {
     console.log(`banks   : перевіряємо ${selected.length} банків, тільки офіційні сайти`);
 
     const persist = async (bank, result, url, via, html, meta = {}) => {
-        // Для банків з датованими офіційними таблицями не робимо старий курс «новим».
         const rateDate = meta.rateDate ?? publishedBankDate(bank.id, html);
         if (rateDate) {
             const ageDays = Math.floor((Date.now() - new Date(rateDate + 'T00:00:00Z').getTime()) / 86400000);
@@ -687,7 +676,6 @@ async function saveOfficialBanks() {
                 return false;
             }
         }
-        // Наявні назви файлів та схема {updatedAt, source, data} збережені.
         const { rateDate: _date, ...extra } = meta;
         await writeJson(bank.id, result, { source: new URL(url).hostname, via, ...(rateDate ? { rateDate } : {}), ...extra });
         statuses[bank.id] = { status: 'updated', source: url, via, currencies: Object.keys(result), rateDate, ...(meta.rateType ? { rateType: meta.rateType } : {}), ...(meta.branch ? { branch: meta.branch } : {}) };
@@ -696,9 +684,7 @@ async function saveOfficialBanks() {
         return true;
     };
 
-    // Швидкі HTTP-запити виконуємо паралельно, але з обмеженням навантаження.
     await runParallel(selected, 4, async bank => {
-        // Known API sources take priority. Never replace a failed typed API with an ambiguous HTML rate.
         if (Object.hasOwn(BANK_API_URLS, bank.id)) {
             const url = BANK_API_URLS[bank.id];
             try {
@@ -707,7 +693,6 @@ async function saveOfficialBanks() {
             } catch (e) { statuses[bank.id] = { status: 'not_updated', reason: e.message, source: url }; }
             return;
         }
-        // These public pages were verified through ordinary Chromium navigation on GitHub.
         if (Object.hasOwn(BANK_PAGE_ADAPTERS, bank.id)) {
             pendingPlaywright.push({ ...bank, urls: [BANK_PAGE_ADAPTERS[bank.id]], dedicatedPage: true });
             statuses[bank.id] = { status: 'not_updated', reason: 'Очікується Chromium' };
@@ -824,7 +809,7 @@ const NBU_HISTORY_CURRENCIES = [
     'USD','EUR','GBP','PLN','CNY','CHF','JPY','CAD','AUD','TRY',
     'SEK','NOK','DKK','CZK','HUF','RON','ILS','KRW','SGD','HKD',
     'NZD','MXN','INR','TND','EGP','DZD','AED','SAR','AZN','GEL',
-    'KZT','MYR','THB','MDL','ZAR','RSD','XDR',
+    'KZT','MYR','THB','MDL','ZAR','RSD','BDT','IDR','LBP','VND','XDR',
     'XAU','XAG','XPT','XPD'
 ];
 
@@ -834,7 +819,7 @@ const HISTORY_FORMAT_VERSION = 2;
 function normalizeNBURate(code, rate, units) {
     if (rate == null) return null;
     const u = (Number.isFinite(Number(units)) && Number(units) > 0) ? Number(units) : 1;
-    return Math.round((rate / u) * 10000) / 10000;
+    return ['BDT','IDR','LBP','VND'].includes(code) ? rate / u : Math.round((rate / u) * 10000) / 10000;
 }
 
 async function rebuildHistory() {
