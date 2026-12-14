@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-14T14:10:34.450Z",
-  "runId": "49304938573",
+  "checkedAt": "2026-12-14T21:04:57.977Z",
+  "runId": "49391912891",
   "updated": 1,
   "banks": {
-    "pumb": {
+    "raif": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "raif": {
+    "pumb": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -47,11 +47,11 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "altbank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "unex": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених курсів після JavaScript"
     },
-    "universal": {
+    "altbank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -59,7 +59,7 @@
       "status": "not_updated",
       "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
-    "avangard": {
+    "universal": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -68,13 +68,17 @@
       "reason": null,
       "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    "avangard": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "family": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     },
     "trust-capital": {
       "status": "skipped",
