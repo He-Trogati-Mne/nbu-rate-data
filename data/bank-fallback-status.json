@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T07:36:29.530Z",
-  "runId": "49236273073",
+  "checkedAt": "2026-12-14T08:00:50.313Z",
+  "runId": "49239766052",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -50,6 +50,19 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -67,19 +80,6 @@
         "EUR",
         "GBP"
       ]
-    },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
     },
     "radabank": {
       "status": "not_updated",
