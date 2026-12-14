@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T08:01:04.318Z",
-  "runId": "49239766052",
+  "checkedAt": "2026-12-14T09:23:46.463Z",
+  "runId": "49253329525",
   "updated": 1,
   "banks": {
     "pumb": {
@@ -31,15 +31,11 @@
       "status": "not_updated",
       "reason": "https://poltavabank.com/: fetch failed"
     },
-    "industrial": {
+    "vostok": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "asvio": {
-      "status": "not_updated",
-      "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
-    },
-    "vostok": {
+    "industrial": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -47,13 +43,21 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "altbank": {
+    "asvio": {
       "status": "not_updated",
-      "reason": "https://altbank.ua/en: The operation was aborted due to timeout"
+      "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
+    },
+    "altbank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "universal": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
     "avangard": {
       "status": "skipped",
@@ -63,10 +67,6 @@
       "status": "updated",
       "reason": null,
       "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
-    },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
     "family": {
       "status": "skipped",
