@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {eligible,validate,read,save} from './reserve-common.mjs';
+const reportPath='data/bank-fetch-status.json';
+async function main(){
+ const original=await read(reportPath),nbu=await read('data/nbu.json');
+ const report={checkedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID||null,updated:0,banks:{}};
+ const url=process.env.RESERVE_API_URL,key=process.env.RESERVE_API_KEY;
+ if(!url||!key||key.length<32){report.status='not_configured';await save('data/bank-reserve-status.json',report);throw Error('Configure RESERVE_API_URL and RESERVE_API_KEY (at least 32 characters) in GitHub Actions');}
+ const endpoint=new URL(url);if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password||endpoint.search||endpoint.hash)throw Error('RESERVE_API_URL must be an HTTPS origin');
+ if(!Array.isArray(nbu.data)||!Number.isFinite(Date.parse(nbu.updatedAt))||Date.now()-Date.parse(nbu.updatedAt)>5*86400000)throw Error('NBU anchors are stale; run the primary update first');
+ const filter=(process.env.RESERVE_BANK_IDS||'').split(',').map(x=>x.trim()).filter(Boolean);
+ if(process.env.NBU_UPDATE_STARTED&&Date.parse(original.checkedAt)<Date.parse(process.env.NBU_UPDATE_STARTED))throw Error('Primary report is not current');
+ for(const [id,v] of Object.entries(original.banks)){
+  if(v.status==='updated'||filter.length&&!filter.includes(id))continue;
+  const entry=report.banks[id]={status:'skipped',reason:'restricted or no approved source'};if(!eligible(id,v))continue;
+  try{const r=await fetch(new URL('/v1/bank',endpoint),{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({id,nbu}),signal:AbortSignal.timeout(225000)});
+   if(!r.ok)throw Error('Reserve HTTP '+r.status);const result=await r.json();if(result.id!==id)throw Error('Unexpected bank ID');
+   const old=await read('data/'+id+'.json').catch(e=>{if(e.code==='ENOENT')return null;throw e;});const err=validate(id,result,old,nbu);if(err)throw Error(result.status?.status==='updated'?err:result.status?.reason||err);
+   await save('data/'+id+'.json',{...result.payload,sourceUrl:result.status.source,via:'reserve-render',parserVia:result.payload.via});
+   original.banks[id]={...result.status,via:'reserve-render',primaryReason:v.reason,localFallback:v.fallback||null};Object.assign(entry,{status:'updated',source:result.status.source,reason:null});report.updated++;
+  }catch(e){Object.assign(entry,{status:'not_updated',reason:String(e.message).slice(0,400)});original.banks[id].reserve={...entry,checkedAt:report.checkedAt};}
+  console.log('reserve:',id,entry.status,entry.reason||'');
+  original.updated=Object.values(original.banks).filter(x=>x.status==='updated').length;original.refreshed=original.updated;original.notUpdated=original.total-original.updated;original.reserveUpdated=report.updated;original.errors=Object.fromEntries(Object.entries(original.banks).filter(([,x])=>x.status!=='updated').map(([id,x])=>[id,x.reason]));await save(reportPath,original);await save('data/bank-reserve-status.json',report);
+ }
+ report.status='finished';await save('data/bank-reserve-status.json',report);
+}
+if(process.argv.includes('--self-test')){const nbu={data:[{cc:'USD',rate:45},{cc:'EUR',rate:50}]};const result={status:{status:'updated',source:'https://sky.bank/'},payload:{source:'sky.bank',updatedAt:new Date().toISOString(),data:{USD:{buy:44,sell:45},EUR:{buy:49,sell:50}}}};assert.equal(validate('sky',result,null,nbu),null);assert.ok(validate('sky',result,{data:{GBP:{}}},nbu));assert.ok(validate('sky',{...result,status:{...result.status,source:'https://example.com/'}},null,nbu));assert.equal(eligible('sky',{status:'not_updated',reason:'fetch failed'}),true);assert.equal(eligible('sky',{status:'not_updated',reason:'robots.txt HTTP 403'}),false);assert.equal(eligible('sky',{status:'not_updated',fallback:{attempts:[{http:429}]}}),false);console.log('Reserve merge tests passed');}else await main();
