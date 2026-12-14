@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T04:09:03.954Z",
-  "runId": "49209907291",
+  "checkedAt": "2026-12-14T04:39:50.911Z",
+  "runId": "49213573649",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -50,19 +50,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
     "vostok": {
       "status": "not_updated",
       "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
@@ -80,6 +67,19 @@
         "EUR",
         "GBP"
       ]
+    },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [
+        {
+          "url": "https://www.asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
     },
     "radabank": {
       "status": "not_updated",
@@ -112,11 +112,11 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "avangard": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "bizbank": {
       "status": "not_updated",
@@ -130,11 +130,11 @@
       ],
       "reason": "error"
     },
-    "mib": {
+    "avangard": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "not_updated",
@@ -159,14 +159,8 @@
         }
       ],
       "reason": "error"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 22
+  "total": 21
 }

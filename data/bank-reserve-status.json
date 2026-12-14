@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-14T04:09:21.864Z",
-  "runId": "49209907291",
-  "updated": 2,
+  "checkedAt": "2026-12-14T04:40:08.106Z",
+  "runId": "49213573649",
+  "updated": 1,
   "banks": {
     "pumb": {
       "status": "skipped",
@@ -35,13 +35,13 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "asvio": {
-      "status": "not_updated",
-      "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
-    },
     "vostok": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "asvio": {
+      "status": "not_updated",
+      "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
     },
     "radabank": {
       "status": "skipped",
@@ -59,18 +59,18 @@
       "status": "not_updated",
       "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці"
     },
-    "avangard": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
     "bizbank": {
       "status": "updated",
       "reason": null,
       "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
     },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/: fetch failed"
+    "avangard": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "family": {
       "status": "skipped",
@@ -83,11 +83,6 @@
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
-    },
-    "sky": {
-      "status": "updated",
-      "reason": null,
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"
