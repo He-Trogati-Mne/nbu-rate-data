@@ -33,7 +33,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 210
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,6 +54,8 @@ jobs:
           node scripts/bank-fallbacks.mjs --self-test
           python scripts/fetch-cities.py --self-test
           node scripts/city-unex.mjs --self-test
+          node scripts/reserve-merge.mjs --self-test
+          node scripts/exchanger-catalog.mjs --self-test
       - name: Встановлення Chromium
         timeout-minutes: 6
         continue-on-error: true
@@ -66,6 +68,12 @@ jobs:
           NBU_ARCHIVE_IMPORT: ${{ inputs.archive || 'none' }}
           NBU_STOCK_BACKFILL: ${{ inputs.stock_backfill && '1' || '0' }}
           NBU_REFRESH_DIRECTORY: ${{ inputs.refresh_directory && '1' || '0' }}
+          NBU_REMOTE_RESERVE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          NBU_EXCHANGER_CATALOG: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          EXCHANGER_CURRENCIES: ${{ vars.EXCHANGER_CURRENCIES }}
+          EXCHANGER_EXTRA_URLS: ${{ vars.EXCHANGER_EXTRA_URLS }}
+          RESERVE_API_URL: ${{ vars.RESERVE_API_URL }}
+          RESERVE_API_KEY: ${{ secrets.RESERVE_API_KEY }}
           CRYPTOCOMPARE_API_KEY: ${{ secrets.CRYPTOCOMPARE_API_KEY }}
         run: |
           if [[ "$HISTORY" == 1 ]]; then
@@ -81,10 +89,13 @@ jobs:
           path: |
             data/update-status.json
             data/bank-fallback-status.json
+            data/bank-reserve-status.json
             data/bank-fetch-status.json
             data/stocks-status.json
             data/cities-status.json
             data/city-branches.json
+            data/city-exchangers.json
+            data/exchanger-catalog-status.json
             data/bank-registry-status.json
             data/bank-files.json
             data/settlements/index.json
