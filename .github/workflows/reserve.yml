@@ -1,0 +1,88 @@
+name: NBU Rate — резервний парсер та обмінники
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Що оновити (банки — лише невдалі з останнього звіту)'
+        type: choice
+        options: [banks, cities, all]
+        default: all
+      bank_ids:
+        description: 'ID банків через кому; порожньо = усі невдалі дозволені'
+        type: string
+        default: ''
+      currencies:
+        description: 'Валюти обмінників через кому'
+        type: string
+        default: 'USD,EUR,PLN,GBP,CHF,CAD,AUD,CZK,JPY,SEK,NOK,DKK,HUF,RON,MDL,CNY,TRY'
+      extra_urls:
+        description: 'Додаткові публічні URL оголошень для міст (через пробіл)'
+        type: string
+        default: ''
+      publish:
+        description: 'Опублікувати результати в main'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: nbu-data-writer
+  cancel-in-progress: false
+jobs:
+  reserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Self-tests
+        run: |
+          node scripts/reserve-merge.mjs --self-test
+          node scripts/exchanger-catalog.mjs --self-test
+      - name: Резервний парсер банків
+        if: inputs.mode == 'banks' || inputs.mode == 'all'
+        env:
+          RESERVE_API_URL: ${{ vars.RESERVE_API_URL }}
+          RESERVE_API_KEY: ${{ secrets.RESERVE_API_KEY }}
+          RESERVE_BANK_IDS: ${{ inputs.bank_ids }}
+        run: |
+          node scripts/reserve-merge.mjs
+          node scripts/reserve-index.mjs
+          node scripts/bank-health.mjs
+      - name: Chromium для каталогу обмінників
+        if: inputs.mode == 'cities' || inputs.mode == 'all'
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Каталог обмінників
+        if: inputs.mode == 'cities' || inputs.mode == 'all'
+        env:
+          EXCHANGER_CURRENCIES: ${{ inputs.currencies }}
+          EXCHANGER_EXTRA_URLS: ${{ inputs.extra_urls }}
+        run: node scripts/exchanger-catalog.mjs
+        continue-on-error: true
+      - name: Звіти та результати
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reserve-report
+          path: |
+            data/bank-reserve-status.json
+            data/bank-fetch-status.json
+            data/bank-files.json
+            data/exchanger-catalog-status.json
+            data/city-exchangers.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Публікація JSON
+        if: success() && github.ref == 'refs/heads/main' && inputs.publish
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'data/*.json' 'data/**/*.json'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data: резервний парсер та обмінники $(date -u +%FT%TZ)"
+          git push origin HEAD:main
