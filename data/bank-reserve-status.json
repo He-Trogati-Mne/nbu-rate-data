@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-14T21:04:57.977Z",
-  "runId": "49391912891",
+  "checkedAt": "2026-12-14T23:20:55.636Z",
+  "runId": "49417848338",
   "updated": 1,
   "banks": {
-    "raif": {
+    "pumb": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "pumb": {
+    "raif": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -22,6 +22,10 @@
     "lviv": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці"
     },
     "idea": {
       "status": "skipped",
@@ -47,19 +51,15 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "unex": {
-      "status": "not_updated",
-      "reason": "Не знайдено перевірених курсів після JavaScript"
-    },
     "altbank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/: fetch failed"
-    },
     "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "avangard": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -68,17 +68,17 @@
       "reason": null,
       "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
     },
-    "avangard": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "family": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    },
+    "family": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "trust-capital": {
       "status": "skipped",
