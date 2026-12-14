@@ -111,7 +111,7 @@ function category(reason=''){
   return 'other_or_unknown';
 }
 async function collectReports(){
-  for(const id of ['core-status','bank-fetch-status','crypto-quotes-status','crypto-history-status','stocks-status','bank-health','bank-fallback-status','banks-registry','bank-registry-status','kuna-status','cities-status']){
+  for(const id of ['core-status','bank-fetch-status','crypto-quotes-status','crypto-history-status','stocks-status','bank-health','bank-fallback-status','bank-reserve-status','exchanger-catalog-status','banks-registry','bank-registry-status','kuna-status','cities-status']){
     const value=await maybe(`${root}/${id}.json`);
     if(!value){report.sources[id]={missing:true};continue;}
     const current=typeof value.checkedAt==='string'&&Date.parse(value.checkedAt)>=Date.parse(started)&&(!value.runId||value.runId===report.runId);
@@ -168,6 +168,11 @@ async function main(){
     await stage('core','fetch-core.mjs',{},3);
     await stage('banks','fetch.js',{NBU_FETCH_MODE:'banks'},9);
     if(report.stages.banks.status==='finished')await stage('bank_fallbacks','bank-fallbacks.mjs',{NBU_UPDATE_STARTED:started},8);
+    if(!diagnostic&&process.env.NBU_REMOTE_RESERVE==='1'){
+      if(report.stages.banks.status==='finished'&&report.stages.bank_fallbacks?.status==='finished')await stage('bank_reserve','reserve-merge.mjs',{NBU_UPDATE_STARTED:started},45);
+      else report.stages.bank_reserve={status:'skipped',reason:'Primary bank stages did not finish'};
+    }
+    if(!diagnostic&&process.env.NBU_EXCHANGER_CATALOG==='1')await stage('exchanger_catalog','exchanger-catalog.mjs',{},35);
     await stage('stocks','fetch-stocks.mjs',{NBU_STOCK_BACKFILL:process.env.NBU_STOCK_BACKFILL==='1'?'1':'0'},6);
     await stage('extras_and_nbu_history','fetch.js',{NBU_FETCH_MODE:'extras'},5);
     try{report.nbuRecentRepair=await repairNbuRecent();}catch(e){report.nbuRecentRepair={error:e.message};}
@@ -202,6 +207,10 @@ async function main(){
   lines.push('','### Резервні парсери');
   for(const [id,b] of Object.entries(report.sources['bank-fallback-status']?.value?.banks||{}))lines.push(`- ${id}: ${b.status} — ${b.attempts?.map(a=>`${a.url}: ${a.http??''} ${a.status}${a.reason?' '+a.reason:''}`).join('; ')||b.reason||''}`);
   const stocks=report.sources['stocks-status']?.value;if(stocks)lines.push('',`### Акції: нові ${stocks.updated}, без змін ${stocks.unchanged??0}, старі джерела ${stocks.older??0}, помилки ${Object.keys(stocks.errors||{}).length}`);
+  const reserve=report.sources['bank-reserve-status'];
+  if(report.stages.bank_reserve&&reserve?.current)lines.push('',`### Render: оновлено ${reserve.value.updated??0} банків`);
+  const exchangers=report.sources['exchanger-catalog-status'];
+  if(report.stages.exchanger_catalog&&exchangers?.current)lines.push('',`### Каталог обмінників: ${exchangers.value.discovered??0} спостережень, ${exchangers.value.saved??0} адрес`);
   const cityStatus=report.sources['cities-status']?.value;
   if(cityStatus){lines.push('',`### Міста: котирувань ${cityStatus.quoteRows??0}, населених пунктів ${cityStatus.settlements??0}, помилок джерел ${cityStatus.failed??0}`);for(const [id,s] of Object.entries(cityStatus.sources||{}))lines.push(`- ${id}: ${s.status}${s.reason?' — '+s.reason:''}${s.rows!=null?' · '+s.rows+' котирувань':''}`);}
   const directory=await maybe('data/settlements/index.json');
