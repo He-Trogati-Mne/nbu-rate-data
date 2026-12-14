@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-14T03:04:32.287Z",
-  "runId": "49202428466",
-  "updated": 1,
+  "checkedAt": "2026-12-14T04:09:21.864Z",
+  "runId": "49209907291",
+  "updated": 2,
   "banks": {
     "pumb": {
       "status": "skipped",
@@ -43,10 +43,6 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "ukrexim": {
-      "status": "not_updated",
-      "reason": "https://www.eximb.com/ua/: The operation was aborted due to timeout"
-    },
     "radabank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -76,10 +72,6 @@
       "status": "not_updated",
       "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
-    },
     "family": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -87,6 +79,15 @@
     "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    },
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"
