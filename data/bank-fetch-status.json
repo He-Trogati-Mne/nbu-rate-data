@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T00:52:49.709Z",
-  "runId": "49187583933",
+  "checkedAt": "2026-12-14T01:17:42.216Z",
+  "runId": "49190409658",
   "updated": 29,
   "refreshed": 29,
   "total": 48,
@@ -55,7 +55,7 @@
       "reserve": {
         "status": "not_updated",
         "reason": "https://www.ukrgasbank.com/: fetch failed",
-        "checkedAt": "2026-12-14T00:53:07.830Z"
+        "checkedAt": "2026-12-14T01:17:59.988Z"
       }
     },
     "ukrexim": {
@@ -84,6 +84,16 @@
       ],
       "rateDate": null
     },
+    "oschad": {
+      "status": "updated",
+      "source": "https://www.oschadbank.ua/msb/currency-rate",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": "2026-12-14"
+    },
     "a-bank": {
       "status": "updated",
       "source": "https://a-bank.com.ua/backend/api/v1/rates",
@@ -94,16 +104,6 @@
       ],
       "rateDate": "2026-12-14",
       "rateType": "cash"
-    },
-    "oschad": {
-      "status": "updated",
-      "source": "https://www.oschadbank.ua/msb/currency-rate",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": "2026-12-14"
     },
     "pravex": {
       "status": "updated",
@@ -130,17 +130,6 @@
       "rateDate": "2026-12-14",
       "rateType": "card"
     },
-    "globus": {
-      "status": "updated",
-      "source": "https://globusbank.com.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
-      ],
-      "rateDate": null
-    },
     "kredo": {
       "status": "updated",
       "source": "https://kredobank.com.ua/info/kursy-valyut/commercial",
@@ -152,13 +141,14 @@
       ],
       "rateDate": null
     },
-    "piraeus": {
+    "globus": {
       "status": "updated",
-      "source": "https://www.piraeusbank.ua/",
-      "via": "browser",
+      "source": "https://globusbank.com.ua/",
+      "via": "html",
       "currencies": [
         "USD",
-        "EUR"
+        "EUR",
+        "GBP"
       ],
       "rateDate": null
     },
@@ -178,6 +168,16 @@
       ],
       "rateDate": null
     },
+    "piraeus": {
+      "status": "updated",
+      "source": "https://www.piraeusbank.ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
+    },
     "poltava": {
       "status": "not_updated",
       "reason": "https://poltavabank.com/: fetch failed",
@@ -186,7 +186,7 @@
       "reserve": {
         "status": "not_updated",
         "reason": "https://poltavabank.com/: fetch failed",
-        "checkedAt": "2026-12-14T00:53:07.830Z"
+        "checkedAt": "2026-12-14T01:17:59.988Z"
       }
     },
     "polikom": {
@@ -233,6 +233,12 @@
       ],
       "rateDate": null
     },
+    "industrial": {
+      "status": "not_updated",
+      "reason": "https://industrialbank.ua/ua/: HTTP 403",
+      "previousUpdatedAt": "2026-11-24T22:38:50.101Z",
+      "previousSource": "industrialbank.ua"
+    },
     "grant": {
       "status": "updated",
       "source": "https://www.grant.ua/",
@@ -242,12 +248,6 @@
         "EUR"
       ],
       "rateDate": null
-    },
-    "industrial": {
-      "status": "not_updated",
-      "reason": "https://industrialbank.ua/ua/: HTTP 403",
-      "previousUpdatedAt": "2026-11-24T22:38:50.101Z",
-      "previousSource": "industrialbank.ua"
     },
     "vostok": {
       "status": "not_updated",
@@ -288,7 +288,7 @@
       "reserve": {
         "status": "not_updated",
         "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n",
-        "checkedAt": "2026-12-14T00:53:07.830Z"
+        "checkedAt": "2026-12-14T01:17:59.988Z"
       }
     },
     "radabank": {
@@ -338,7 +338,7 @@
       "reserve": {
         "status": "not_updated",
         "reason": "https://altbank.ua/en: The operation was aborted due to timeout",
-        "checkedAt": "2026-12-14T00:53:07.830Z"
+        "checkedAt": "2026-12-14T01:17:59.988Z"
       }
     },
     "universal": {
@@ -378,7 +378,7 @@
       "reserve": {
         "status": "not_updated",
         "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-        "checkedAt": "2026-12-14T00:53:07.830Z"
+        "checkedAt": "2026-12-14T01:17:59.988Z"
       }
     },
     "avangard": {
@@ -418,7 +418,7 @@
       "reserve": {
         "status": "not_updated",
         "reason": "https://www.ii-bank.com.ua/: fetch failed",
-        "checkedAt": "2026-12-14T00:53:07.830Z"
+        "checkedAt": "2026-12-14T01:17:59.988Z"
       }
     },
     "komin": {
@@ -441,7 +441,7 @@
       "reserve": {
         "status": "not_updated",
         "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-        "checkedAt": "2026-12-14T00:53:07.830Z"
+        "checkedAt": "2026-12-14T01:17:59.988Z"
       }
     },
     "family": {
@@ -450,11 +450,15 @@
       "previousUpdatedAt": "2026-11-24T22:36:55.923Z",
       "previousSource": "www.fbank.com.ua"
     },
-    "trust-capital": {
-      "status": "not_updated",
-      "reason": "https://www.tc-bank.com/: HTTP 403",
-      "previousUpdatedAt": null,
-      "previousSource": null
+    "oksi": {
+      "status": "updated",
+      "source": "https://oxibank.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
     },
     "clearing": {
       "status": "updated",
@@ -468,6 +472,12 @@
       "rateDate": "2026-12-11",
       "rateType": "cash",
       "branch": "Головний офіс, м. Київ, вул. Борисоглібська, 5-A"
+    },
+    "trust-capital": {
+      "status": "not_updated",
+      "reason": "https://www.tc-bank.com/: HTTP 403",
+      "previousUpdatedAt": null,
+      "previousSource": null
     },
     "metabank": {
       "status": "updated",
@@ -490,16 +500,6 @@
       "rateDate": null,
       "rateType": "cash",
       "branch": "Київське відділення №1"
-    },
-    "oksi": {
-      "status": "updated",
-      "source": "https://oxibank.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
     },
     "pinbank": {
       "status": "updated",
