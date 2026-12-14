@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-12-14T00:35:22.666Z",
+  "runId": "49185677778",
+  "updated": 1,
+  "banks": {
+    "pumb": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "raif": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "pivdenny": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "reason": "https://www.ukrgasbank.com/: fetch failed"
+    },
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "poltava": {
+      "status": "not_updated",
+      "reason": "https://poltavabank.com/: fetch failed"
+    },
+    "industrial": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "vostok": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "asvio": {
+      "status": "not_updated",
+      "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
+    },
+    "radabank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "altbank": {
+      "status": "not_updated",
+      "reason": "https://altbank.ua/en: The operation was aborted due to timeout"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "agroprosperis": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці"
+    },
+    "avangard": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "bizbank": {
+      "status": "updated",
+      "reason": null,
+      "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
+    },
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    },
+    "trust-capital": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "family": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    }
+  },
+  "status": "finished"
+}
