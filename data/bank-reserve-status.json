@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-15T15:35:29.678Z",
-  "runId": "49577188109",
-  "updated": 1,
+  "checkedAt": "2026-12-15T23:25:17.617Z",
+  "runId": "49673182698",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "skipped",
@@ -23,6 +23,10 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "pravex": {
+      "status": "not_updated",
+      "reason": "https://www.intesasanpaolobank.ua/kursy-valyut: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
+    },
     "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -35,11 +39,11 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "grant": {
-      "status": "not_updated",
-      "reason": "https://www.grant.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
-    },
     "vostok": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mtb": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -55,6 +59,19 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    },
+    "avangard": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "bizbank": {
+      "status": "updated",
+      "reason": null,
+      "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
+    },
     "universal": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -62,15 +79,6 @@
     "mib": {
       "status": "not_updated",
       "reason": "https://www.ii-bank.com.ua/: fetch failed"
-    },
-    "bizbank": {
-      "status": "updated",
-      "reason": null,
-      "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
-    },
-    "avangard": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
     },
     "family": {
       "status": "skipped",
@@ -80,9 +88,15 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    "krystal": {
+      "status": "updated",
+      "reason": null,
+      "source": "https://crystalbank.com.ua/"
+    },
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"
