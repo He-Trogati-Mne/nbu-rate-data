@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-15T08:42:17.257Z",
-  "runId": "49499508481",
+  "checkedAt": "2026-12-15T11:46:18.923Z",
+  "runId": "49532071796",
   "updated": 1,
   "banks": {
     "pumb": {
@@ -35,10 +35,6 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "grant": {
-      "status": "not_updated",
-      "reason": "https://www.grant.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
-    },
     "vostok": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -50,6 +46,10 @@
     "radabank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     },
     "altbank": {
       "status": "skipped",
@@ -79,10 +79,6 @@
     "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     }
   },
   "status": "finished"
