@@ -1,18 +1,24 @@
 {
-  "checkedAt": "2026-12-15T11:46:04.911Z",
-  "runId": "49532071796",
+  "checkedAt": "2026-12-15T12:37:36.280Z",
+  "runId": "49541103585",
   "banks": {
+    "raif": {
+      "status": "not_updated",
+      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "pumb": {
       "status": "not_updated",
       "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "raif": {
+    "oschad": {
       "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
+      "primaryReason": "https://www.oschadbank.ua/currency-rate: fetch failed",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "not_updated",
@@ -41,6 +47,12 @@
     "poltava": {
       "status": "not_updated",
       "primaryReason": "https://poltavabank.com/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": [],
       "reason": "No fallback configured"
     },
@@ -81,12 +93,6 @@
       ],
       "reason": "no_unambiguous_rates"
     },
-    "radabank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.radabank.com.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
@@ -105,15 +111,15 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "universal": {
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -149,5 +155,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 21
 }

@@ -1,15 +1,19 @@
 {
-  "checkedAt": "2026-12-15T11:46:18.923Z",
-  "runId": "49532071796",
+  "checkedAt": "2026-12-15T12:37:50.234Z",
+  "runId": "49541103585",
   "updated": 1,
   "banks": {
+    "raif": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "pumb": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "raif": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "oschad": {
+      "status": "not_updated",
+      "reason": "https://www.oschadbank.ua/currency-rate: fetch failed"
     },
     "pivdenny": {
       "status": "skipped",
@@ -31,6 +35,10 @@
       "status": "not_updated",
       "reason": "https://poltavabank.com/: fetch failed"
     },
+    "grant": {
+      "status": "not_updated",
+      "reason": "https://www.grant.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
+    },
     "industrial": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -43,10 +51,6 @@
       "status": "not_updated",
       "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
     },
-    "radabank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
@@ -55,11 +59,11 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "universal": {
+    "avangard": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "avangard": {
+    "universal": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
