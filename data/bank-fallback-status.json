@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-15T02:15:57.716Z",
-  "runId": "49444854481",
+  "checkedAt": "2026-12-15T02:42:57.728Z",
+  "runId": "49448713314",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -123,18 +123,6 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
     "family": {
       "status": "not_updated",
       "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
@@ -147,13 +135,19 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "sky": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: fetch failed",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 20
 }
