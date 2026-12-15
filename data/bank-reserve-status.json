@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-14T23:20:55.636Z",
-  "runId": "49417848338",
+  "checkedAt": "2026-12-15T00:37:58.286Z",
+  "runId": "49430376384",
   "updated": 1,
   "banks": {
-    "pumb": {
+    "raif": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "raif": {
+    "pumb": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -23,10 +23,6 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "pravex": {
-      "status": "not_updated",
-      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці"
-    },
     "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -34,6 +30,10 @@
     "poltava": {
       "status": "not_updated",
       "reason": "https://poltavabank.com/: fetch failed"
+    },
+    "grant": {
+      "status": "not_updated",
+      "reason": "https://www.grant.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
     },
     "industrial": {
       "status": "skipped",
@@ -52,8 +52,8 @@
       "reason": "restricted or no approved source"
     },
     "altbank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+      "status": "not_updated",
+      "reason": "https://altbank.ua/en: robots.txt HTTP 500"
     },
     "universal": {
       "status": "skipped",
@@ -63,18 +63,14 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "bizbank": {
-      "status": "updated",
-      "reason": null,
-      "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
-    },
     "mib": {
       "status": "not_updated",
       "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    "bizbank": {
+      "status": "updated",
+      "reason": null,
+      "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
     },
     "family": {
       "status": "skipped",
@@ -83,6 +79,10 @@
     "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     }
   },
   "status": "finished"
