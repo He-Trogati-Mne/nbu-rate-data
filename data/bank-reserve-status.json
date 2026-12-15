@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-15T04:30:24.217Z",
-  "runId": "49463164253",
+  "checkedAt": "2026-12-15T05:27:07.642Z",
+  "runId": "49470674791",
   "updated": 1,
   "banks": {
     "pumb": {
@@ -59,22 +59,18 @@
       "status": "not_updated",
       "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці"
     },
-    "avangard": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
     "bizbank": {
       "status": "updated",
       "reason": null,
       "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
     },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/: fetch failed"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    "avangard": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "family": {
       "status": "skipped",
@@ -83,6 +79,10 @@
     "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     }
   },
   "status": "finished"
