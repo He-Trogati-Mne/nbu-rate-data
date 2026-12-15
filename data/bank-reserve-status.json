@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2026-12-15T00:37:58.286Z",
-  "runId": "49430376384",
-  "updated": 1,
+  "checkedAt": "2026-12-15T02:16:11.798Z",
+  "runId": "49444854481",
+  "updated": 2,
   "banks": {
-    "raif": {
+    "pumb": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "pumb": {
+    "raif": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -31,10 +31,6 @@
       "status": "not_updated",
       "reason": "https://poltavabank.com/: fetch failed"
     },
-    "grant": {
-      "status": "not_updated",
-      "reason": "https://www.grant.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
-    },
     "industrial": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -52,8 +48,8 @@
       "reason": "restricted or no approved source"
     },
     "altbank": {
-      "status": "not_updated",
-      "reason": "https://altbank.ua/en: robots.txt HTTP 500"
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "universal": {
       "status": "skipped",
@@ -63,14 +59,18 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/: fetch failed"
-    },
     "bizbank": {
       "status": "updated",
       "reason": null,
       "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
+    },
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     },
     "family": {
       "status": "skipped",
@@ -80,9 +80,10 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"
