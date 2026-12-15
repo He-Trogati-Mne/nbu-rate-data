@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-15T02:43:11.833Z",
-  "runId": "49448713314",
+  "checkedAt": "2026-12-15T04:30:24.217Z",
+  "runId": "49463164253",
   "updated": 1,
   "banks": {
     "pumb": {
@@ -55,6 +55,10 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "agroprosperis": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці"
+    },
     "avangard": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -68,6 +72,10 @@
       "status": "not_updated",
       "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    },
     "family": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -75,10 +83,6 @@
     "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     }
   },
   "status": "finished"
