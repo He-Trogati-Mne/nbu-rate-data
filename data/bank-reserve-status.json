@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-16T09:50:48.223Z",
-  "runId": "49767684851",
-  "updated": 1,
+  "checkedAt": "2026-12-16T11:13:29.565Z",
+  "runId": "49782768096",
+  "updated": 0,
   "banks": {
     "pumb": {
       "status": "skipped",
@@ -11,17 +11,13 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "oschad": {
+    "ukrgas": {
       "status": "not_updated",
-      "reason": "https://www.oschadbank.ua/currency-rate: fetch failed"
+      "reason": "https://www.ukrgasbank.com/: fetch failed"
     },
     "pivdenny": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "ukrgas": {
-      "status": "not_updated",
-      "reason": "https://www.ukrgasbank.com/: fetch failed"
     },
     "lviv": {
       "status": "skipped",
@@ -39,10 +35,6 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "grant": {
-      "status": "not_updated",
-      "reason": "https://www.grant.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
-    },
     "vostok": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -50,6 +42,10 @@
     "asvio": {
       "status": "not_updated",
       "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
+    },
+    "radabank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "altbank": {
       "status": "skipped",
@@ -64,13 +60,16 @@
       "reason": "restricted or no approved source"
     },
     "bizbank": {
-      "status": "updated",
-      "reason": null,
-      "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
+      "status": "not_updated",
+      "reason": "https://www.bisbank.com.ua/: HTTP 503"
     },
     "mib": {
       "status": "not_updated",
       "reason": "https://www.ii-bank.com.ua/: fetch failed"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     },
     "family": {
       "status": "skipped",
@@ -79,10 +78,6 @@
     "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     }
   },
   "status": "finished"
