@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-16T12:19:28.547Z",
-  "runId": "49794317413",
+  "checkedAt": "2026-12-16T13:42:35.259Z",
+  "runId": "49810016051",
   "updated": 1,
   "banks": {
     "pumb": {
@@ -55,9 +55,9 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
     "avangard": {
       "status": "skipped",
@@ -68,9 +68,9 @@
       "reason": null,
       "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
     },
-    "mib": {
+    "komin": {
       "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/: fetch failed"
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     },
     "family": {
       "status": "skipped",
@@ -80,9 +80,9 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     }
   },
   "status": "finished"
