@@ -819,7 +819,7 @@ const HISTORY_FORMAT_VERSION = 2;
 function normalizeNBURate(code, rate, units) {
     if (rate == null) return null;
     const u = (Number.isFinite(Number(units)) && Number(units) > 0) ? Number(units) : 1;
-    return ['BDT','IDR','LBP','VND'].includes(code) ? rate / u : Math.round((rate / u) * 10000) / 10000;
+    return rate / u;
 }
 
 async function rebuildHistory() {
@@ -828,7 +828,7 @@ async function rebuildHistory() {
     const end = isoToday().replace(/-/g, '');
     let totalPts = 0;
 
-    for (const code of NBU_HISTORY_CURRENCIES) {
+    for (const code of [...new Set([...NBU_HISTORY_CURRENCIES,...((await readJson('nbu'))?.data||[]).map(x=>x.cc).filter(c=>/^[A-Z]{3}$/.test(c))])]) {
         const url = `https://bank.gov.ua/NBU_Exchange/exchange_site?start=${NBU_HISTORY_FIRST}&end=${end}&valcode=${code.toLowerCase()}&sort=exchangedate&order=asc&json`;
         try {
             const data = await fetchJson(url, { retries: 3, baseDelay: 5000 });
@@ -841,7 +841,7 @@ async function rebuildHistory() {
                 const [d, m, y] = item.exchangedate.split('.');
                 const iso = `${y}-${m}-${d}`;
                 if (!history[iso]) history[iso] = {};
-                const v = normalizeNBURate(code, item.rate, item.units);
+                const v = (Number.isFinite(item.rate_per_unit)&&item.rate_per_unit>0?item.rate_per_unit:normalizeNBURate(code, item.rate, item.units));
                 if (v != null) {
                     history[iso][code] = v;
                     count++;
@@ -883,7 +883,7 @@ async function appendHistory(history) {
     console.log(`nbuhist : appending ${start} → ${end} (have ${known.length} dates)`);
     let totalAdded = 0;
 
-    for (const code of NBU_HISTORY_CURRENCIES) {
+    for (const code of [...new Set([...NBU_HISTORY_CURRENCIES,...((await readJson('nbu'))?.data||[]).map(x=>x.cc).filter(c=>/^[A-Z]{3}$/.test(c))])]) {
         const url = `https://bank.gov.ua/NBU_Exchange/exchange_site?start=${start}&end=${end}&valcode=${code.toLowerCase()}&sort=exchangedate&order=asc&json`;
         try {
             const data = await fetchJson(url, { retries: 2, baseDelay: 5000 });
@@ -893,7 +893,7 @@ async function appendHistory(history) {
                 const [d, m, y] = item.exchangedate.split('.');
                 const iso = `${y}-${m}-${d}`;
                 if (!history[iso]) history[iso] = {};
-                const v = normalizeNBURate(code, item.rate, item.units);
+                const v = (Number.isFinite(item.rate_per_unit)&&item.rate_per_unit>0?item.rate_per_unit:normalizeNBURate(code, item.rate, item.units));
                 if (v != null) {
                     history[iso][code] = v;
                     count++;
