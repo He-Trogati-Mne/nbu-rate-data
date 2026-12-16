@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-16T06:14:34.942Z",
-  "runId": "49732695011",
+  "checkedAt": "2026-12-16T07:37:49.006Z",
+  "runId": "49745016534",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -14,17 +14,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "ukrgas": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "pivdenny": {
       "status": "not_updated",
       "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "lviv": {
       "status": "not_updated",
@@ -99,42 +99,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
-    },
-    "agroprosperis": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [
-        {
-          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-          "http": 200,
-          "tables": 1,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
     "avangard": {
       "status": "not_updated",
       "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "bizbank": {
       "status": "not_updated",
@@ -147,6 +116,24 @@
         }
       ],
       "reason": "error"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
+      "attempts": [
+        {
+          "url": "https://cib.com.ua/uk",
+          "status": "error",
+          "reason": "The operation was aborted due to timeout"
+        }
+      ],
+      "reason": "error"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "family": {
       "status": "not_updated",
@@ -162,5 +149,5 @@
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 20
 }

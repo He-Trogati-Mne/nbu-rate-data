@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-16T06:14:52.630Z",
-  "runId": "49732695011",
+  "checkedAt": "2026-12-16T07:38:03.069Z",
+  "runId": "49745016534",
   "updated": 1,
   "banks": {
     "pumb": {
@@ -11,13 +11,13 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "ukrgas": {
-      "status": "not_updated",
-      "reason": "https://www.ukrgasbank.com/: fetch failed"
-    },
     "pivdenny": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "reason": "https://www.ukrgasbank.com/: fetch failed"
     },
     "lviv": {
       "status": "skipped",
@@ -55,26 +55,22 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
-    },
-    "agroprosperis": {
-      "status": "not_updated",
-      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці"
-    },
     "avangard": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
     "bizbank": {
       "status": "updated",
       "reason": null,
       "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    },
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
     "family": {
       "status": "skipped",
