@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-16T11:56:19.158Z",
-  "runId": "49790304604",
+  "checkedAt": "2026-12-16T12:19:28.547Z",
+  "runId": "49794317413",
   "updated": 1,
   "banks": {
     "pumb": {
@@ -11,13 +11,13 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "ukrgas": {
-      "status": "not_updated",
-      "reason": "https://www.ukrgasbank.com/: fetch failed"
-    },
     "pivdenny": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "ukrgas": {
+      "status": "not_updated",
+      "reason": "https://www.ukrgasbank.com/: fetch failed"
     },
     "lviv": {
       "status": "skipped",
@@ -34,6 +34,10 @@
     "industrial": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "grant": {
+      "status": "not_updated",
+      "reason": "https://www.grant.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
     },
     "vostok": {
       "status": "skipped",
