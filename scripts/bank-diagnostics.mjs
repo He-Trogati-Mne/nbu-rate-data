@@ -10,14 +10,14 @@ const banks = {
   pravex: 'https://www.intesasanpaolobank.ua/kursy-valyut',
   tas: 'https://tascombank.ua/',
   idea: 'https://ideabank.ua/uk',
-  komin: 'https://cib.com.ua/uk',
-  industrial: 'https://industrialbank.ua/',
-  asvio: 'https://www.asviobank.ua/',
+  komin: 'https://cib.com.ua/uk/converter-valut',
+  industrial: 'https://industrialbank.ua/ua',
+  asvio: 'https://asviobank.ua/',
   vostok: 'https://vstbank.ua/',
   mtb: 'https://mtb.ua/currency',
   'credit-dnipro': 'https://creditdnepr.com.ua/currency',
   procredit: 'https://procreditbank.com.ua/kursi-valyut',
-  altbank: 'https://altbank.ua/en',
+  altbank: 'https://altbank.ua/',
   universal: 'https://www.universalbank.com.ua/',
   agroprosperis: 'https://ap-bank.com/page/kurs-valjut-na-sogodni',
   avangard: 'https://avgd.ua/',
@@ -38,18 +38,16 @@ const sampleSources = {
   pravex: ['https://www.intesasanpaolobank.ua/kursy-valyut', []],
   mtb: ['https://mtb.ua/currency', []],
   'credit-dnipro': ['https://creditdnepr.com.ua/currency', []],
-  altbank: ['https://altbank.ua/en', []],
+  altbank: ['https://altbank.ua/', []],
   agroprosperis: ['https://ap-bank.com/page/kurs-valjut-na-sogodni', []],
   clearing: ['https://www.clhs.com.ua/ua/kursi-valyut', ['https://clhs.com.ua/dates/json']],
   ukrsib: ['https://ukrsibbank.com/currency-cash/', []],
-  asvio: ['https://www.asviobank.ua/', []],
+  asvio: ['https://asviobank.ua/', ['https://asviobank.ua/api/exchange-rate']],
 };
-// Keep diagnostics aligned with the unchanged primary collector.
 const collector=await readFile(new URL('./fetch.js',import.meta.url),'utf8');
 const declaration=collector.match(/const OFFICIAL_BANK_SOURCES = \[([\s\S]*?)\n\];/)?.[1]||'';
 for(const m of declaration.matchAll(/\{\s*id:\s*'([^']+)',\s*urls:\s*\[\s*'([^']+)'/g))if(!banks[m[1]])banks[m[1]]=m[2];
 Object.assign(banks,{lviv:'https://banklviv.ua/exchages?info_0=0',idea:'https://ideabank.ua/ru','trust-capital':'https://tc-bank.com/',pivdenny:'https://bank.com.ua/en/currency-metals-rates',bizbank:'https://www.bisbank.com.ua/'});
-// Empty input, all, or * selects all configured diagnostic banks.
 const raw = (process.env.BANK_IDS ?? '').trim();
 const tokens = [...new Set(raw.toLowerCase().split(/[,;\s]+/u)
   .map(id => id.replace(/[\u2010-\u2015\u2212]/g, '-'))
@@ -115,7 +113,6 @@ try {
         seenMetadata.add(metadataKey);
         entry.endpoints.push({url:endpoint,method:req.method(),status:res.status(),type,queryKeys:[...new Set(u.searchParams.keys())].filter(k=>!privateKey.test(k)),currencyHint:currency.test(u.pathname),rateHint:rates.test(u.pathname)});
       }
-      // Capture JSON samples only from the previously observed currency endpoints.
       if (!known) return;
       const task = (async () => {
         const query = requestParams(Object.fromEntries(u.searchParams));
