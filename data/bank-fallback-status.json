@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-16T13:42:21.212Z",
-  "runId": "49810016051",
+  "checkedAt": "2026-12-16T14:17:39.647Z",
+  "runId": "49817015373",
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -20,15 +20,9 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "ukrgas": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ukrgasbank.com/: fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "lviv": {
       "status": "not_updated",
-      "primaryReason": "robots.txt: Disallow: / (banklviv.com)",
+      "primaryReason": "https://banklviv.ua/exchages?info_0=0: robots.txt HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -40,27 +34,15 @@
     },
     "poltava": {
       "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: fetch failed",
+      "primaryReason": "https://poltavabank.com/: немає повної перевіреної пари купівлі та продажу USD/EUR",
       "attempts": [],
       "reason": "No fallback configured"
     },
     "industrial": {
       "status": "not_updated",
-      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
+      "primaryReason": "https://industrialbank.ua/ua: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "grant": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "vostok": {
-      "status": "not_updated",
-      "primaryReason": "Знайдено лише курс НБУ, не банківський курс купівлі/продажу",
-      "attempts": [],
-      "reason": "No independently verified bank buy/sell source configured"
     },
     "mtb": {
       "status": "updated",
@@ -72,20 +54,16 @@
         "USD",
         "EUR",
         "GBP"
-      ]
-    },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [
-        {
-          "url": "https://www.asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
       ],
-      "reason": "no_unambiguous_rates"
+      "branch": "Центральне відділення, Одеса",
+      "rateType": "cash",
+      "rateDate": null
+    },
+    "vostok": {
+      "status": "not_updated",
+      "primaryReason": "https://vstbank.ua/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+      "attempts": [],
+      "reason": "No independently verified bank buy/sell source configured"
     },
     "radabank": {
       "status": "not_updated",
@@ -93,17 +71,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "altbank": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://altbank.ua/en: robots.txt HTTP 500",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
+    "universal": {
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
+    "altbank": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/: fetch failed",
+      "primaryReason": "https://altbank.ua/: robots.txt HTTP 500",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Could not verify robots.txt"
     },
     "avangard": {
       "status": "not_updated",
@@ -111,29 +95,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "bizbank": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://www.bisbank.com.ua/: fetch failed",
-      "attempts": [
-        {
-          "url": "https://www.bisbank.com.ua/",
-          "status": "error",
-          "reason": "fetch failed"
-        }
-      ],
-      "reason": "error"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout",
-      "attempts": [
-        {
-          "url": "https://cib.com.ua/uk",
-          "status": "error",
-          "reason": "The operation was aborted due to timeout"
-        }
-      ],
-      "reason": "error"
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "not_updated",
@@ -143,17 +109,11 @@
     },
     "trust-capital": {
       "status": "not_updated",
-      "primaryReason": "https://www.tc-bank.com/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
+      "primaryReason": "https://tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     }
   },
   "updated": 1,
-  "total": 21
+  "total": 17
 }
