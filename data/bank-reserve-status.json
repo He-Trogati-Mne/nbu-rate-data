@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-12-16T03:05:39.099Z",
-  "runId": "49706611392",
+  "checkedAt": "2026-12-16T04:31:48.238Z",
+  "runId": "49718547799",
   "updated": 1,
   "banks": {
+    "raif": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "pumb": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "pivdenny": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
     "ukrgas": {
       "status": "not_updated",
       "reason": "https://www.ukrgasbank.com/: fetch failed"
-    },
-    "pivdenny": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "raif": {
-      "status": "not_updated",
-      "reason": "https://raiffeisen.ua/en/currency?show=1: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
     },
     "lviv": {
       "status": "skipped",
@@ -55,6 +55,10 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "agroprosperis": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці"
+    },
     "avangard": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -68,6 +72,10 @@
       "status": "not_updated",
       "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
+    },
     "family": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -75,10 +83,6 @@
     "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/about/page/informaciya-pro-bank: The operation was aborted due to timeout"
     }
   },
   "status": "finished"
