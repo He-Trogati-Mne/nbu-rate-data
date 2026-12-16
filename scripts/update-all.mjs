@@ -1,3 +1,5 @@
+import {REQUESTED_CODES} from './nbu-codes.mjs';
+import {writeServiceStatus} from './service-status.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -122,12 +124,11 @@ async function collectReports(){
 async function repairNbuRecent(){
   const file='data/nbu-history.json', h=await read(file), nbu=await read('data/nbu.json');
   if(h.formatVersion!==2||!obj(h.data)||!Array.isArray(nbu.data))throw Error('Unexpected NBU history schema');
-  const supported=new Set(Object.keys(h.data).sort().slice(-30).flatMap(d=>Object.keys(h.data[d])));
-  const codes=nbu.data.filter(v=>(supported.has(v.cc)||['BDT','IDR','LBP','VND'].includes(v.cc))&&valid(v.rate)).map(v=>v.cc);
+  const codes=nbu.data.filter(v=>/^[A-Z]{3}$/.test(v.cc)&&valid(v.rate)).map(v=>v.cc);
   const end=new Date(today+'T00:00:00Z');let added=0;const failures=[];
   for(let i=0;i<7;i++){
     const d=new Date(+end-i*86400000).toISOString().slice(0,10);if(codes.every(c=>valid(h.data[d]?.[c])))continue;
-    try{const u='https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date='+d.replaceAll('-','')+'&json';const r=await fetch(u,{signal:AbortSignal.timeout(12000),headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);const rows=await r.json();if(!Array.isArray(rows))throw Error('Expected NBU list');const label=d.split('-').reverse().join('.');for(const v of rows){if(v.exchangedate!==label||!codes.includes(v.cc)||!valid(v.rate)||valid(h.data[d]?.[v.cc]))continue;const val=['BDT','IDR','LBP','VND'].includes(v.cc)?v.rate:Math.round(v.rate*10000)/10000;if(!valid(val))continue;(h.data[d]??={})[v.cc]=val;added++;}}
+    try{const u='https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date='+d.replaceAll('-','')+'&json';const r=await fetch(u,{signal:AbortSignal.timeout(12000),headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);const rows=await r.json();if(!Array.isArray(rows))throw Error('Expected NBU list');const label=d.split('-').reverse().join('.');for(const v of rows){if(v.exchangedate!==label||!codes.includes(v.cc)||!valid(v.rate)||valid(h.data[d]?.[v.cc]))continue;const val=v.rate;if(!valid(val))continue;(h.data[d]??={})[v.cc]=val;added++;}}
     catch(e){failures.push({date:d,error:e.message});}
   }
   if(added){h.updatedAt=new Date().toISOString();await save(file,h);}
@@ -176,10 +177,12 @@ async function main(){
     await stage('stocks','fetch-stocks.mjs',{NBU_STOCK_BACKFILL:process.env.NBU_STOCK_BACKFILL==='1'?'1':'0'},6);
     await stage('extras_and_nbu_history','fetch.js',{NBU_FETCH_MODE:'extras'},5);
     try{report.nbuRecentRepair=await repairNbuRecent();}catch(e){report.nbuRecentRepair={error:e.message};}
-    if(!diagnostic&&process.env.NBU_REMOTE_RESERVE==='1'){
+    if(!diagnostic&&(forceHistory||process.env.NBU_REMOTE_RESERVE==='1'||report.dailyAttempts.nbuCurrency!==today)){
       const status=await maybe('data/nbu-currency-history-status.json');
       const h=await maybe('data/nbu-history.json');
-      const missing=['BDT','IDR','LBP','VND'].filter(c=>status?.results?.[c]?.status!=='ok'||!Object.values(h?.data||{}).some(v=>valid(v[c])));
+      const known=new Set(Object.values(h?.data||{}).flatMap(v=>Object.keys(v)));
+      const missing=REQUESTED_CODES.filter(c=>{const r=status?.results?.[c];return forceHistory || !(r?.status==='ok'&&known.has(c)) && !(r?.status==='no_data'&&Date.now()-Date.parse(r.checkedAt||status.checkedAt)<30*86400000);});
+      report.dailyAttempts.nbuCurrency=today;
       if(missing.length)await stage('nbu_currency_backfill','backfill-missing-nbu.mjs',{NBU_MISSING_CODES:missing.join(',')},9);
       else report.stages.nbu_currency_backfill={status:'already_completed'};
     }
@@ -204,7 +207,7 @@ async function main(){
   await save('data/bank-files.json',{schemaVersion:1,checkedAt:new Date().toISOString(),files:available.sort(),known:Object.fromEntries(bankIds.map(id=>[id,true]))});
   await collectReports();
   if(diagnostic){await stage('bank_browser_diagnostics','bank-diagnostics.mjs',{BANK_IDS:process.env.BANK_IDS||'all'},48);await save('diagnostics/update-report.json',report);}
-  else await save(reportFile,report);
+  else {await save(reportFile,report);await writeServiceStatus(report);}
   const lines=['## NBU Rate — звіт',`- Режим: ${report.mode}`, ...Object.entries(report.stages).map(([k,v])=>`- ${k}: ${v.status}${v.seconds===undefined?'':` (${v.seconds}s)`}`),'','### Джерела'];
   for(const [id,r] of Object.entries(report.sources)){
     if(r.missing){lines.push(`- ${id}: відсутній звіт`);continue;}
