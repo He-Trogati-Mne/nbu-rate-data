@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
-const allowed=['BDT','IDR','LBP','VND'];
+import {REQUESTED_CODES} from './nbu-codes.mjs';
+const allowed=REQUESTED_CODES;
 const codes=process.env.NBU_MISSING_CODES?allowed.filter(c=>process.env.NBU_MISSING_CODES.split(',').includes(c)):allowed;
 const file='data/nbu-history.json';
 const valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>0;
@@ -23,12 +24,13 @@ if(process.argv.includes('--self-test')){
  const h=JSON.parse(await fs.readFile(file,'utf8'));if(h.formatVersion!==2||!h.data||Array.isArray(h.data)||typeof h.data!=='object')throw Error('Unexpected history format');
  const end=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  let added=0;const results={};try{Object.assign(results,JSON.parse(await fs.readFile('data/nbu-currency-history-status.json','utf8')).results||{});}catch{}
- for(const code of codes){try{
+ async function load(code){try{
   const url=new URL('https://bank.gov.ua/NBU_Exchange/exchange_site');for(const [k,v] of Object.entries({start:'20030101',end:end.replaceAll('-',''),valcode:code.toLowerCase(),sort:'exchangedate',order:'asc'}))url.searchParams.set(k,v);url.search+='&json';
-  const r=await fetch(url,{signal:AbortSignal.timeout(90000),headers:{Accept:'application/json','User-Agent':'NBU-Rate-Dataset/1.0'}});if(!r.ok)throw Error('HTTP '+r.status);
-  const result=merge(h.data,code,await r.json(),end);added+=result.added;results[code]={...result,status:result.accepted?'ok':'no_data'};
- }catch(e){results[code]={status:'error',reason:e.message};}console.log(code,results[code]);await new Promise(r=>setTimeout(r,750));}
+  const r=await fetch(url,{signal:AbortSignal.timeout(30000),headers:{Accept:'application/json','User-Agent':'NBU-Rate-Dataset/1.0'}});if(!r.ok)throw Error('HTTP '+r.status);
+  const result=merge(h.data,code,await r.json(),end);added+=result.added;results[code]={...result,status:result.accepted?'ok':'no_data',checkedAt:new Date().toISOString()};
+ }catch(e){results[code]={status:'error',reason:e.message,checkedAt:new Date().toISOString()};}console.log(code,results[code]);}
+ for(let i=0;i<codes.length;i+=4){await Promise.all(codes.slice(i,i+4).map(load));await new Promise(r=>setTimeout(r,750));}
  if(added){h.updatedAt=new Date().toISOString();await fs.writeFile(file+'.tmp',JSON.stringify(h));await fs.rename(file+'.tmp',file);}
  await fs.writeFile('data/nbu-currency-history-status.json',JSON.stringify({checkedAt:new Date().toISOString(),added,results},null,2));
- if(codes.some(c=>results[c]?.status!=='ok'))process.exitCode=1;
+ if(codes.some(c=>results[c]?.status==='error'))process.exitCode=1;
 }
