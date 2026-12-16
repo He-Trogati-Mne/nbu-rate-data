@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-16T00:51:17.482Z",
-  "runId": "49686833230",
+  "checkedAt": "2026-12-16T01:43:33.674Z",
+  "runId": "49694799084",
   "updated": 1,
   "banks": {
     "pumb": {
@@ -59,6 +59,10 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/: fetch failed"
+    },
     "avangard": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -67,10 +71,6 @@
       "status": "updated",
       "reason": null,
       "source": "https://www.bisbank.com.ua/kurs-valyut/kyyiv/"
-    },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/: fetch failed"
     },
     "komin": {
       "status": "not_updated",
