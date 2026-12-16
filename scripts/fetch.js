@@ -1,3 +1,7 @@
+import {
+    BANK_CURRENCIES, stripHtmlTags, strictNumber, validDate, pageDate, sourceDate,
+    isFreshDate, usableRates, putPair, parseBankWidget, widgetBanks
+} from './bank-widgets.mjs';
 import {checkRobots,BOT} from './robots-policy.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -23,7 +27,9 @@ async function readJson(name) {
 
 async function writeJson(name, data, extra = {}) {
     const payload = { updatedAt: new Date().toISOString(), ...extra, data };
-    await fs.writeFile(path.join(DATA_DIR, name + '.json'), JSON.stringify(payload));
+    const target = path.join(DATA_DIR, name + '.json');
+    await fs.writeFile(target + '.tmp', JSON.stringify(payload));
+    await fs.rename(target + '.tmp', target);
 }
 
 async function fetchJson(url, { retries = 4, baseDelay = 4000 } = {}) {
@@ -92,20 +98,18 @@ async function saveMono() {
 
 /* ─────────────── Official Bank APIs and Websites ─────────────── */
 
-const BANK_CURRENCIES = ['USD', 'EUR', 'GBP', 'PLN'];
-
 const OFFICIAL_BANK_SOURCES = [
     { id: 'oschad',          urls: ['https://www.oschadbank.ua/msb/currency-rate', 'https://www.oschadbank.ua/currency-rate'] },
     { id: 'pumb',            urls: ['https://about.pumb.ua/', 'https://about.pumb.ua/info/currency_converter', 'https://www.pumb.ua/purchase_currency'] },
     { id: 'raif',            urls: ['https://raiffeisen.ua/currency', 'https://raiffeisen.ua/en/currency?show=1'] },
     { id: 'ukrsib',          urls: ['https://ukrsibbank.com/currency-cash/', 'https://ukrsibbank.com/'] },
     { id: 'sense',           urls: ['https://sensebank.ua/currency-exchange', 'https://sensebank.ua/'] },
-    { id: 'ukrgas',          urls: ['https://www.ukrgasbank.com/'] },
+    { id: 'ukrgas',          urls: ['https://ugb.ua/'] },
     { id: 'ukrexim',         urls: ['https://www.eximb.com/ua/business/pryvatnym-klientam/pryvatnym-klientam-inshi-poslugy/obmin-valyut/kursy-valyut/', 'https://www.eximb.com/ua/'] },
     { id: 'pivdenny',        urls: ['https://bank.com.ua/currency-metals-rates', 'https://front.bank.com.ua/currency-metals-rates', 'https://front.bank.com.ua/', 'https://bank.com.ua/'] },
     { id: 'credit-agricole', urls: ['https://credit-agricole.ua/kurs-valyut', 'https://credit-agricole.ua/'] },
     { id: 'globus',          urls: ['https://globusbank.com.ua/ua/kurs-valyut.html', 'https://globusbank.com.ua/'] },
-    { id: 'lviv',            urls: [] },
+    { id: 'lviv',            urls: ['https://banklviv.ua/exchages?info_0=0'] },
     { id: 'a-bank',          urls: ['https://a-bank.com.ua/', 'https://a-bank.com.ua/?action=noAction'] },
     { id: 'kredo',           urls: ['https://kredobank.com.ua/info/kursy-valyut/commercial', 'https://kredobank.com.ua/info/kursy-valyut/cards', 'https://kredobank.com.ua/info/kursy-valyut'] },
     { id: 'otp',             urls: ['https://www.otpbank.com.ua/privateclients/pay-cards/currency-converter-cards.php', 'https://www.otpbank.com.ua/'] },
@@ -113,48 +117,37 @@ const OFFICIAL_BANK_SOURCES = [
     { id: 'tas',             urls: ['https://tascombank.ua/'] },
     { id: 'piraeus',         urls: ['https://www.piraeusbank.ua/', 'https://www.piraeusbank.ua/ua/kursy-valyut-dlya-operatsiy-iz-platizhnymy-kartkamy'] },
     { id: 'idea',            urls: ['https://ideabank.ua/uk', 'https://ideabank.ua/'] },
-    { id: 'komin',           urls: ['https://cib.com.ua/uk', 'https://cib.com.ua/uk/private', 'https://cib.com.ua/uk/about/page/informaciya-pro-bank'] },
+    { id: 'komin',           urls: ['https://cib.com.ua/uk/converter-valut'] },
     { id: 'alliance',        urls: ['https://www.alb.ua/', 'https://alb.ua/uk', 'https://alb.ua/currency'] },
     { id: 'poltava',         urls: ['https://poltavabank.com/'] },
     { id: 'polikom',         urls: ['https://www.policombank.com/kurs-valjut', 'https://www.policombank.com/'] },
     { id: 'ukrcapital',      urls: ['https://www.ukrcapital.com.ua/'] },
     { id: 'krystal',         urls: ['https://crystalbank.com.ua/', 'https://crystalbank.com.ua/currency'] },
     { id: 'bank34',          urls: ['https://bank34.ua/'] },
-    { id: 'grant',           urls: ['https://www.grant.ua/'] },
-    { id: 'industrial',      urls: ['https://industrialbank.ua/ua/', 'https://industrialbank.ua/'] },
-    { id: 'asvio',           urls: ['https://www.asviobank.ua/'] },
-    { id: 'vostok',          urls: ['https://bankvostok.com.ua/'] },
+    { id: 'grant',           urls: ['https://www.grant.ua/', 'https://www.grant.ua/ua/private/currency/'] },
+    { id: 'industrial',      urls: ['https://industrialbank.ua/ua'] },
+    { id: 'asvio',           urls: ['https://asviobank.ua/api/exchange-rate', 'https://asviobank.ua/'] },
+    { id: 'vostok',          urls: ['https://vstbank.ua/'] },
     { id: 'mtb',             urls: ['https://mtb.ua/currency', 'https://mtb.ua/'] },
     { id: 'accord',          urls: ['https://accordbank.com.ua/'] },
     { id: 'radabank',        urls: ['https://www.radabank.com.ua/'] },
     { id: 'credit-dnipro',   urls: ['https://creditdnepr.com.ua/'] },
     { id: 'procredit',       urls: ['https://www.procreditbank.com.ua/'] },
     { id: 'unex',            urls: ['https://unexbank.ua/'] },
-    { id: 'altbank',         urls: ['https://altbank.ua/'] },
+    { id: 'altbank',         urls: ['https://altbank.ua/', 'https://altbank.ua/en'] },
     { id: 'universal',       urls: ['https://www.universalbank.com.ua/'] },
-    { id: 'mib',             urls: ['https://ii-bank.com.ua/uk/private-clients/rates', 'https://www.ii-bank.com.ua/'] },
+    { id: 'mib',             urls: ['https://www.ii-bank.com.ua/uk/corporate-clients', 'https://ii-bank.com.ua/uk/private-clients/rates'] },
     { id: 'agroprosperis',   urls: ['https://ap-bank.com/'] },
     { id: 'avangard',        urls: ['https://avgd.ua/'] },
     { id: 'bizbank',         urls: ['https://www.bisbank.com.ua/kurs-valyut/kyyiv/', 'https://www.bisbank.com.ua/'] },
     { id: 'metabank',        urls: ['https://www.mbank.com.ua/'] },
     { id: 'oksi',            urls: ['https://oxibank.ua/', 'https://www.oxibank.ua/'] },
     { id: 'family',          urls: ['https://www.fbank.com.ua/'] },
-    { id: 'trust-capital',   urls: ['https://www.tc-bank.com/'] },
+    { id: 'trust-capital',   urls: ['https://tc-bank.com/'] },
     { id: 'clearing',        urls: ['https://www.clhs.com.ua/'] },
     { id: 'pinbank',         urls: ['https://www.pinbank.ua/'] },
     { id: 'sky',             urls: ['https://sky.bank/'] }
 ];
-
-function stripHtmlTags(html) {
-    return html
-        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-        .replace(/<[^>]+>/g, ' ')
-        .replace(/&nbsp;/gi, ' ')
-        .replace(/&amp;/gi, '&')
-        .replace(/\s+/g, ' ')
-        .trim();
-}
 
 async function getNbuAnchors() {
     const anchors = { USD: 41.5, EUR: 44.5, GBP: 53.0, PLN: 10.3 };
@@ -312,18 +305,11 @@ function parseOfficialBankHtml(html, anchors, isPlain = false) {
     return Object.keys(out).length > 0 ? out : null;
 }
 function parseDedicatedBankHtml(id, html, anchors, isPlain = false) {
-    if (id !== 'polikom' && id !== 'komin') return null;
+    if (id !== 'polikom') return null;
     const plain = isPlain ? html.replace(/\s+/g, ' ').trim() : stripHtmlTags(html);
-    let section = '';
-    if (id === 'polikom') {
-        const pos = plain.search(/Курс\s+валют\s+для\s+готівкових\s+операцій/i);
-        if (pos < 0) return null;
-        section = plain.slice(pos, pos + 1200).split(/Курс\s+валют\s+для\s+карткових\s+операцій/i)[0];
-    } else {
-        const pos = plain.search(/Курси\s+купівлі[-–]?продажу\s+готівкової\s+іноземної\s+валюти/i);
-        if (pos < 0) return null;
-        section = plain.slice(pos, pos + 1250).split(/Валютообмін\s+On[- ]?line/i)[0];
-    }
+    const pos = plain.search(/Курс\s+валют\s+для\s+готівкових\s+операцій/i);
+    if (pos < 0) return null;
+    const section = plain.slice(pos, pos + 1200).split(/Курс\s+валют\s+для\s+карткових\s+операцій/i)[0];
     const out = {};
     const re = /(?:^|\s)(USD|EUR|EURO|GBP|PLN)\s+(\d{1,3}(?:[.,]\d{1,5})?)\s*(?:\/\s*|\s+)(\d{1,3}(?:[.,]\d{1,5})?)(?=\s|$)/gi;
     let match;
@@ -418,9 +404,11 @@ function bankPageRates(id, html, anchors, isPlain = false) {
     const dedicated = parseDedicatedBankHtml(id, html, anchors, isPlain);
     if (dedicated) return dedicated;
     const officialText = parseOfficialTextVariants(id, html, anchors, isPlain);
+    if (id === 'pivdenny') return usableRates(officialText) &&
+        Object.entries(officialText).every(([cc,r])=>r.buy<r.sell && anchors[cc]>0) ? officialText : null;
     if (officialText) return officialText;
     const table = isPlain ? null : parseBankTablesWithHeaders(html, anchors);
-    if (['oschad','pumb','ukrsib','mtb','asvio'].includes(id)) return table;
+    if (['oschad','ukrsib','mtb'].includes(id)) return table;
     return table || parseOfficialBankHtml(html, anchors, isPlain);
 }
 
@@ -433,7 +421,6 @@ const BANK_API_URLS = {
 const BANK_PAGE_ADAPTERS = {
     sense: 'https://sensebank.ua/currency-exchange',
     pravex: 'https://www.intesasanpaolobank.ua/kursy-valyut',
-    altbank: 'https://altbank.ua/en',
     ukrsib: 'https://ukrsibbank.com/currency-cash/',
     mtb: 'https://mtb.ua/currency',
     agroprosperis: 'https://ap-bank.com/page/kurs-valjut-na-sogodni',
@@ -442,51 +429,6 @@ const BANK_PAGE_ADAPTERS = {
 };
 const SKY_CARD_URL = 'https://api.sky.bank/currency/get-card-currency-rates';
 
-function kyivDate(date = new Date()) {
-    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
-}
-function validDate(s) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s ?? ''));
-    if (!m) return null;
-    const d = new Date(s + 'T00:00:00Z');
-    return Number.isFinite(+d) && d.toISOString().slice(0, 10) === s ? s : null;
-}
-function sourceDate(value, utc = false) {
-    if (typeof value !== 'string') return null;
-    if (utc) {
-        const d = new Date(value);
-        return Number.isFinite(+d) ? validDate(kyivDate(d)) : null;
-    }
-    return validDate(value.slice(0, 10));
-}
-function pageDate(text) {
-    const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(text);
-    return m ? validDate(`${m[3]}-${m[2]}-${m[1]}`) : null;
-}
-function isFreshDate(date, now = new Date()) {
-    if (!validDate(date)) return false;
-    const age = (Date.parse(kyivDate(now)) - Date.parse(date)) / 86400000;
-    return age >= 0 && age <= 4;
-}
-function strictNumber(v) {
-    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
-    if (typeof v !== 'string' || !/^\d+(?:[.,]\d+)?$/.test(v.trim())) return null;
-    const n = Number(v.trim().replace(',', '.'));
-    return Number.isFinite(n) ? n : null;
-}
-function exactPair(cc, buyValue, sellValue, anchors) {
-    if (!BANK_CURRENCIES.includes(cc)) return null;
-    const buy = strictNumber(buyValue), sell = strictNumber(sellValue), ref = anchors[cc];
-    if (buy == null || sell == null || !(ref > 0) || buy <= 0 || sell <= buy || buy < ref * .80 || sell > ref * 1.32 || (sell - buy) / buy > .12) return null;
-    return { buy: Math.round(buy * 10000) / 10000, sell: Math.round(sell * 10000) / 10000 };
-}
-function putPair(out, cc, b, s, anchors) {
-    const pair = exactPair(cc, b, s, anchors);
-    if (pair && !out[cc]) out[cc] = pair;
-}
-function usableRates(data) {
-    return !!(data?.USD && data?.EUR) && new Set(Object.values(data).map(x => `${x.buy}/${x.sell}`)).size === Object.keys(data).length;
-}
 function aBankRates(rows, anchors) {
     const pairs = {}, out = {};
     if (!Array.isArray(rows)) return out;
@@ -610,13 +552,6 @@ function parseBankPageAdapter(id, raw, anchors, now = new Date()) {
         m = text.match(/Дата:\s*(\d{2}\.\d{2}\.\d{4})\s+Готівка\s+НБУ\s+Картки[\s\S]{0,180}?Валюта\s+Купівля\s+Продаж\s+([\s\S]{1,650}?)(?=Вигідно|$)/i);
         if (!m) return null;
         rateDate = pageDate(m[1]); namedRows(m[2]);
-    } else if (id === 'altbank') {
-        m = text.match(/Відділення\s+Операції онлайн\s+Купівля для депозиту\s+Для карток\s+([\s\S]{1,400})/i);
-        if (!m) return null;
-        for (const cc of BANK_CURRENCIES) {
-            const p = m[1].match(new RegExp(`\\b${cc}\\s*\\/\\s*UAH\\s+Purchase\\s+${amount}\\s+Sale\\s+${amount}(?=\\s|$)`, 'i'));
-            if (p) putPair(data, cc, p[1], p[2], anchors);
-        }
     } else if (id === 'agroprosperis') {
         m = text.match(/на сьогодні,?\s*(\d{2}\.\d{2}\.\d{4})[\s\S]{0,400}?Курс валют для готівкових операцій[\s\S]{0,250}?Валюта\s+Код\s+купівля\s+продаж\s+([\s\S]{1,300}?)(?=Відділення банку|$)/i);
         if (!m) return null;
@@ -638,7 +573,7 @@ function parseBankPageAdapter(id, raw, anchors, now = new Date()) {
             if (p) putPair(data, cc, p[1], p[2], anchors);
         }
     } else return null;
-    if (!['altbank','mtb','ukrsib'].includes(id) && !isFreshDate(rateDate, now)) return null;
+    if (!['mtb','ukrsib'].includes(id) && !isFreshDate(rateDate, now)) return null;
     if (!usableRates(data)) return null;
     return { data, rateType, rateDate, ...(branch ? { branch } : {}) };
 }
@@ -658,7 +593,8 @@ async function saveOfficialBanks() {
     const anchors = await getNbuAnchors();
     const pendingPlaywright = [];
     const statuses = {};
-    const restrictedUrls = new Map();
+    const errorText = e => [e.message, e.cause?.code || e.cause?.message].filter(Boolean).join(' · ').split('\n')[0];
+    const apiPath = 'https://asviobank.ua/api/exchange-rate';
     let saved = 0;
     const filter = (process.env.NBU_BANK_IDS || '').split(',').map(x => x.trim()).filter(Boolean);
     const selected = filter.length ? OFFICIAL_BANK_SOURCES.filter(b => filter.includes(b.id)) : OFFICIAL_BANK_SOURCES;
@@ -675,6 +611,16 @@ async function saveOfficialBanks() {
                 console.log(`bank    : ${bank.id} → ${reason}; старий JSON збережено`);
                 return false;
             }
+        }
+        if (widgetBanks.has(bank.id)) {
+            const old = await readJson(bank.id);
+            const lost = Object.keys(old?.data || {}).filter(c => BANK_CURRENCIES.includes(c) && !result[c]);
+            if (lost.length || (old?.rateDate && (!rateDate || rateDate < old.rateDate))) {
+                const reason = lost.length ? 'Неповні дані: ' + lost.join(', ') : 'Старіша або відсутня дата курсу';
+                statuses[bank.id] = { status: 'not_updated', reason, source: url };
+                return false;
+            }
+            meta.sourceUrl = url;
         }
         const { rateDate: _date, ...extra } = meta;
         await writeJson(bank.id, result, { source: new URL(url).hostname, via, ...(rateDate ? { rateDate } : {}), ...extra });
@@ -698,11 +644,6 @@ async function saveOfficialBanks() {
             statuses[bank.id] = { status: 'not_updated', reason: 'Очікується Chromium' };
             return;
         }
-        if(bank.id==='lviv'){statuses[bank.id]={status:'not_updated',reason:'robots.txt: Disallow: / (banklviv.com)'};return;}
-        if (bank.id === 'vostok') {
-            statuses[bank.id] = { status: 'not_updated', reason: 'Знайдено лише курс НБУ, не банківський курс купівлі/продажу' };
-            return;
-        }
         let error = 'Не знайдено перевірених курсів у HTML';
         let hadAccessiblePage = false;
         let hadForbiddenPage = false;
@@ -710,23 +651,29 @@ async function saveOfficialBanks() {
         for (const url of bank.urls) {
             try {
                 await checkRobots(url);
-                const html = await fetchText(url, 12000);
+                const html = await fetchText(url, bank.id === 'komin' ? 30000 : 15000);
                 hadAccessiblePage = true;
+                if (widgetBanks.has(bank.id)) {
+                    const parsed = parseBankWidget(bank.id, html, anchors);
+                    if (parsed) {
+                        const {data, ...meta} = parsed;
+                        if (await persist(bank, data, url, url === apiPath ? 'api' : 'html', html, meta)) return;
+                    }
+                    continue;
+                }
                 const parsed = bankPageRates(bank.id, html, anchors);
                 if (parsed && await persist(bank, parsed, url, 'html', html)) return;
             } catch (e) {
-                pageErrors.push(`${url}: ${e.message}`);
-                if (/HTTP (?:403|401|429)|robots\.txt/.test(e.message)) {
+                pageErrors.push(url + ": " + errorText(e));
+                if (/HTTP (?:403|401|429)|robots\.txt (?:HTTP|disallows|unexpected)/i.test(e.message)) {
                     hadForbiddenPage = true;
-                    if (!restrictedUrls.has(bank.id)) restrictedUrls.set(bank.id, new Set());
-                    restrictedUrls.get(bank.id).add(url);
                     break;
                 }
             }
         }
-        error = hadAccessiblePage ? 'Сторінку завантажено, але курси не розпізнані' : (pageErrors.join('; ') || error);
+        error = hadForbiddenPage ? pageErrors.at(-1) : hadAccessiblePage ? 'Сторінку завантажено, але курси не розпізнані' : (pageErrors.join('; ') || error);
         statuses[bank.id] = { status: 'not_updated', reason: statuses[bank.id]?.reason || error };
-        if (!hadForbiddenPage) pendingPlaywright.push(bank);
+        if (!hadForbiddenPage) pendingPlaywright.push({ ...bank, urls: bank.urls.filter(u => u !== apiPath) });
         else console.log(`bank    : ${bank.id} → ${error}, старий JSON збережено`);
     });
 
@@ -745,16 +692,37 @@ async function saveOfficialBanks() {
                     let error = 'Не знайдено перевірених курсів після JavaScript';
                     try {
                         for (const url of bank.urls) {
-                            if (restrictedUrls.get(bank.id)?.has(url)) continue;
                             try {
-                                await checkRobots(url);
+                                await checkRobots(url, page);
                                 const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: ['altbank','komin'].includes(bank.id) ? 35000 : 22000 });
                                 if (!response || response.status() >= 400) {
                                     error = `${url}: HTTP ${response?.status() ?? 'unknown'}`;
                                     if([401,403,429].includes(response?.status()))break;
                                     continue;
                                 }
-                                await page.waitForTimeout(bank.dedicatedPage || ['ukrsib','asvio','mtb','komin'].includes(bank.id) ? 5500 : 1500);
+                                if (widgetBanks.has(bank.id)) {
+                                    const final = new URL(page.url());
+                                    if (final.protocol !== 'https:' || final.hostname.replace(/^www\./,'') !== new URL(url).hostname.replace(/^www\./,'')) {
+                                        error = 'Неочікуване перенаправлення';
+                                        continue;
+                                    }
+                                    if (final.href !== url) await checkRobots(final.href, page);
+                                    const deadline = Date.now() + 8500;
+                                    error = url + ': немає повної перевіреної пари купівлі та продажу USD/EUR';
+                                    do {
+                                        const html = await page.content();
+                                        const parsed = parseBankWidget(bank.id, html, anchors);
+                                        if (parsed) {
+                                            const {data, ...meta} = parsed;
+                                            if (await persist(bank, data, url, 'browser', html, meta)) return;
+                                            error = statuses[bank.id].reason;
+                                            break;
+                                        }
+                                        await page.waitForTimeout(850);
+                                    } while (Date.now() < deadline);
+                                    continue;
+                                }
+                                await page.waitForTimeout(bank.dedicatedPage ? 5500 : 1500);
                                 const text = await page.locator('body').innerText({ timeout: 5000 });
                                 const html = await page.content();
                                 if (bank.dedicatedPage) {
@@ -771,7 +739,10 @@ async function saveOfficialBanks() {
                                 }
                                 const parsed = bankPageRates(bank.id, html, anchors) || bankPageRates(bank.id, text, anchors, true);
                                 if (parsed && await persist(bank, parsed, url, 'browser', html)) return;
-                            } catch (e) { error = `${url}: ${e.message}`; }
+                            } catch (e) {
+                                error = url + ': ' + errorText(e);
+                                if (/robots\.txt|HTTP (?:401|403|429)/i.test(error)) break;
+                            }
                         }
                         statuses[bank.id] = { status: 'not_updated', reason: error };
                     } finally { await page.close(); }
