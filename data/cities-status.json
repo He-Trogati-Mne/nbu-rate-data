@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-15T23:23:43.220070+00:00",
-  "runId": "49673182698",
-  "updated": 5,
+  "checkedAt": "2026-12-16T00:48:47.134079+00:00",
+  "runId": "49686833230",
+  "updated": 6,
   "total": 10,
-  "quoteRows": 44,
+  "quoteRows": 47,
   "settlements": 12,
-  "failed": 5,
+  "failed": 4,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -39,9 +39,12 @@
       ]
     },
     "mtb": {
-      "status": "error",
-      "reason": "robots.txt HTTP 502; source skipped",
-      "source": "https://mtb.ua/currency"
+      "status": "updated",
+      "rows": 3,
+      "source": "https://mtb.ua/currency",
+      "settlements": [
+        "Одеса"
+      ]
     },
     "polikom": {
       "status": "updated",
