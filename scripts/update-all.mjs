@@ -178,7 +178,7 @@ async function main(){
     if(report.stages.banks.status==='finished')await stage('bank_fallbacks','bank-fallbacks.mjs',{NBU_UPDATE_STARTED:started},8);
     if(!diagnostic && (remote.length || process.env.NBU_REMOTE_RESERVE==='1')){
       const local = await maybe('data/bank-fetch-status.json');
-      const retry = ['oschad','komin','pumb','globus','credit-agricole'].filter(id => {
+      const retry = ['oschad','komin','pumb','agroprosperis','globus','credit-agricole'].filter(id => {
         const b=local?.banks?.[id];
         return b?.status==='not_updated' && temporaryFailure(b.reason);
       });
@@ -254,3 +254,4 @@ if(process.argv.includes('--self-test')){
   if(directoryDecision(null,undefined,false)!=='run'||directoryDecision(null,today,false)!=='daily_attempt_already_recorded'||directoryDecision({complete:true,updatedAt:started},undefined,false)!=='weekly_success_already_recorded'||directoryDecision({complete:true,updatedAt:started},today,true)!=='run'||directoryDecision({complete:true,updatedAt:new Date(Date.parse(started)-directoryInterval-1000).toISOString()},undefined,false)!=='run')throw Error('Directory schedule self-test failed');
   console.log('History protection and directory schedule self-tests passed');
 }else await main();
+
