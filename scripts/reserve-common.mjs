@@ -1,10 +1,10 @@
 import fs from 'node:fs/promises';
 export const sources=JSON.parse(await fs.readFile(new URL('../reserve/bank-sources.json',import.meta.url),'utf8'));
 const assignedBanks = [
- 'industrial','radabank','universal','trust-capital','raif',
+ 'radabank','trust-capital','raif',
  'idea','pivdenny','lviv','avangard','family','altbank'
 ];
-export const readyVersion=5;
+export const readyVersion=6;
 export async function planCollectors(env=process.env, request=fetch){
  const {RESERVE_API_URL:url,RESERVE_API_KEY:key}=env;
  if(!url || !key || key.length<32)return [];
