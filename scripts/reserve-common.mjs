@@ -4,7 +4,7 @@ const assignedBanks = [
  'industrial','radabank','universal','trust-capital','raif',
  'idea','pivdenny','lviv','avangard','family','altbank'
 ];
-export const readyVersion=4;
+export const readyVersion=5;
 export async function planCollectors(env=process.env, request=fetch){
  const {RESERVE_API_URL:url,RESERVE_API_KEY:key}=env;
  if(!url || !key || key.length<32)return [];
