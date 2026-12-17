@@ -8,7 +8,7 @@ export const candidates = {
   raif:['https://raiffeisen.ua/en/currency?show=1','https://raiffeisen.ua/currency?show=1'],
   pivdenny:['https://bank.com.ua/en/currency-metals-rates'],
   lviv:['https://banklviv.ua/exchages?info_0=0'],
-  idea:['https://ideabank.ua/ru'],
+  idea:['https://ideabank.ua/uk/converter-valut'],
   industrial:['https://industrialbank.ua/ua/'],
   universal:['https://www.universalbank.com.ua/'],
   bizbank:['https://www.bisbank.com.ua/'],
@@ -133,7 +133,7 @@ async function main(){
      await page.waitForTimeout(2000);
      const tables=await page.locator('table:visible').evaluateAll(ts=>ts.slice(0,30).map(t=>({rateDate:(()=>{const text=t.parentElement?.innerText||'';const m=text.match(/(?:станом на|на сьогодні|as of|on date)\s*[:,]?\s*(\d{2})\.(\d{2})\.(\d{4})/i);return m?`${m[3]}-${m[2]}-${m[1]}`:null;})(),rows:[...t.rows].filter(r=>r.getClientRects().length).slice(0,250).map(r=>[...r.cells].map(c=>c.innerText.trim()))})));
      let parsed=widgetBanks.has(id)?parseBankWidget(id,await page.content(),anchors):null;
-     if(!parsed && (!widgetBanks.has(id)||['grant','idea','lviv'].includes(id)))parsed=parseTables(tables,anchors,today);
+     if(!parsed && (!widgetBanks.has(id)||['grant','lviv'].includes(id)))parsed=parseTables(tables,anchors,today);
      if(!parsed&&id==='raif'){
       const blocks=await page.locator('.bank-rate-body__body-block:visible').evaluateAll(bs=>bs.map(b=>({title:b.querySelector('.bank-rate-body__title-block')?.innerText||'',rows:[...b.querySelectorAll('.bank-rate-body__row')].map(r=>({left:r.querySelector('.bank-rate-body__col-left')?.innerText||'',right:r.querySelector('.bank-rate-body__col-right')?.innerText||''}))})));
       const cash=blocks.filter(b=>/^(у касі банку|cash(?: exchange)?(?: at (?:the )?bank)?)$/i.test(b.title.trim()));if(cash.length===1)parsed=parseRaif(cash[0].rows,anchors);
