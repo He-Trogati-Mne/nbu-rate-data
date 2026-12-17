@@ -125,7 +125,7 @@ const OFFICIAL_BANK_SOURCES = [
     { id: 'krystal',         urls: ['https://crystalbank.com.ua/', 'https://crystalbank.com.ua/currency'] },
     { id: 'bank34',          urls: ['https://bank34.ua/'] },
     { id: 'grant',           urls: ['https://www.grant.ua/', 'https://www.grant.ua/ua/private/currency/'] },
-    { id: 'industrial',      urls: ['https://industrialbank.ua/ua'] },
+    { id: 'industrial',      urls: ['https://industrialbank.ua/ua/'] },
     { id: 'asvio',           urls: ['https://asviobank.ua/api/exchange-rate', 'https://asviobank.ua/'] },
     { id: 'vostok',          urls: ['https://my.vstbank.ua/Home/Contacts'] },
     { id: 'mtb',             urls: ['https://mtb.ua/currency', 'https://mtb.ua/'] },
@@ -384,16 +384,6 @@ function parseOfficialTextVariants(id, html, anchors, isPlain = false) {
             const m = section.match(new RegExp(`${head.source}\\s+${amount}\\s+${amount}`, 'i'));
             if (m) normalized(cc, m[2], m[1]);
         }
-    } else if (id === 'pivdenny') {
-        const start = text.search(/Курси\s+валют\s+у\s+відділеннях/i);
-        if (start < 0) return null;
-        const section = text.slice(start, start + 1900).split(/Курси\s+валют\s+у\s+Pivdenny|Крос-курси/i)[0];
-        if (!/Купівля\s+Продаж\s+НБУ/i.test(section)) return null;
-        const names = { USD: 'Долар\\s+США', EUR: 'Євро', GBP: 'Англійський\\s+фунт\\s+стерлінгів', PLN: 'Польський\\s+злотий' };
-        for (const [cc, title] of Object.entries(names)) {
-            const m = section.match(new RegExp(`${title}\\s+${cc}\\s+${amount}\\s+${amount}\\s+${amount}`, 'i'));
-            if (m) normalized(cc, m[1], m[2]);
-        }
     }
     const pairs = Object.values(out);
     if (pairs.length > 1 && new Set(pairs.map(p => `${p.buy}/${p.sell}`)).size !== pairs.length) return null;
@@ -404,8 +394,6 @@ function bankPageRates(id, html, anchors, isPlain = false) {
     const dedicated = parseDedicatedBankHtml(id, html, anchors, isPlain);
     if (dedicated) return dedicated;
     const officialText = parseOfficialTextVariants(id, html, anchors, isPlain);
-    if (id === 'pivdenny') return usableRates(officialText) &&
-        Object.entries(officialText).every(([cc,r])=>r.buy<r.sell && anchors[cc]>0) ? officialText : null;
     if (officialText) return officialText;
     const table = isPlain ? null : parseBankTablesWithHeaders(html, anchors);
     if (['ukrsib','mtb'].includes(id)) return table;
@@ -717,12 +705,25 @@ async function saveOfficialBanks() {
                                     if (final.href !== url) await checkRobots(final.href, page);
                                 }
                                 if (widgetBanks.has(bank.id)) {
+                                    if (bank.id === 'agroprosperis') {
+                                        const grid = page.locator('table.s-exchange-page-table').first();
+                                        await grid.scrollIntoViewIfNeeded({timeout:3000}).catch(()=>{});
+                                    }
                                     const deadline = Date.now() + (['agroprosperis','poltava'].includes(bank.id) ? 20000 : 8500);
                                     error = url + ': немає повної перевіреної пари купівлі та продажу USD/EUR';
                                     do {
                                         const html = await page.content();
                                         let parsed = parseBankWidget(bank.id, html, anchors);
                                         if (bank.id === 'agroprosperis' && !parsed) {
+                                            const plain = stripHtmlTags(html);
+                                            const reason = !/на сьогодні[,:]?\s*\d{2}\.\d{2}\.\d{4}/i.test(plain)
+                                                ? 'не знайдено дату курсу'
+                                                : !/Курс валют для готівкових операцій/i.test(plain)
+                                                ? 'відсутній розділ готівкових операцій'
+                                                : 'готівкові курси USD/EUR неповні або не пройшли перевірку';
+                                            error = url + ': ' + reason;
+                                        }
+                                        if (bank.id === 'agroprosperis' && !parsed && !html.includes('s-exchange-page-table')) {
                                             const visible = await page.locator('body').innerText({timeout:4000});
                                             parsed = parseBankWidget(bank.id, visible, anchors);
                                         }
