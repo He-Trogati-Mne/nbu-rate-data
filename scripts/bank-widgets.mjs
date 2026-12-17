@@ -59,7 +59,7 @@ export function usableRates(data) {
 }
 
 export const widgetBanks = new Set([
-    'credit-agricole', 'globus', 'oschad', 'poltava', 'altbank', 'asvio', 'industrial', 'komin', 'mib',
+    'credit-agricole', 'globus', 'agroprosperis', 'oschad', 'poltava', 'altbank', 'asvio', 'industrial', 'komin', 'mib',
     'ukrgas', 'raif', 'pumb', 'radabank', 'universal', 'trust-capital',
     'grant', 'lviv', 'vostok', 'family', 'avangard', 'idea'
 ]);
@@ -151,8 +151,18 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
     }
     const text = stripHtmlTags(html);
     let m;
-    if (id === 'oschad') {
-        // The first retail tab is Mobile Oschad. The second is a separate card tariff.
+    if (id === 'agroprosperis') {
+        const cash = text.match(/на сьогодні[,:]?\s*(\d{2}\.\d{2}\.\d{4})\b.{0,650}?Курс валют для готівкових операцій(.{1,850}?)(?=Відділення банку|Курс валют для карткових|Курс валют в онлайн|$)/i);
+        if (!cash || !pageDate(cash[1])) return null;
+        setDate(pageDate(cash[1]));
+        const table = cash[2].match(/Валюта\s+(?:Код\s+)?Купівля\s+Продаж\s+(.+)$/i);
+        if (!table) return null;
+        for (const [,name,code,buy,sell] of table[1].matchAll(/(?:^|\s)(Долар США|Євро)\s+(?:(USD|EUR)\s+)?([\d.,]+)\s+([\d.,]+)(?=\s|$)/gi)) {
+            const cc = /^Євро$/i.test(name) ? 'EUR' : 'USD';
+            if (code && code.toUpperCase() !== cc) return null;
+            add(cc,buy,sell);
+        }
+    } else if (id === 'oschad') {
         const date = text.match(/Курс валют\s+(\d\d\.\d\d\.\d{4})\b/i);
         const tabs = html.split(/<div\b[^>]*\bclass=["']heading-block-currency-rate__tables["']/i);
         if (!date || tabs.length !== 2 || !/Для Мобільного Ощаду\s+Для карток$/i.test(stripHtmlTags(tabs[0]))) return null;
@@ -292,6 +302,20 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
         setDate(displayDate(m[1]));
         rows(m[2],/Валюта:\s*(USD|EUR|GBP|PLN)\s+Купівля:\s*([\d.,]+)\s+Продаж:\s*([\d.,]+)\s+НБУ:/gi);
         rows(m[2]);
+    } else if (id === 'pumb' && /data-currency-date\b|single-page-rate-1/i.test(html)) {
+        // The commercial tab has different prices. Match the cash link to its own panel.
+        const dateInput = html.match(/<input\b[^>]*\bdata-currency-date\b[^>]*>/i)?.[0];
+        const date = dateInput?.match(/\bvalue=["']([^"']+)["']/i)?.[1] ||
+                     dateInput?.match(/\bplaceholder=["']([^"']+)["']/i)?.[1];
+        if (!date || !pageDate(date)) return null;
+        setDate(pageDate(date));
+        if (!/<a\b[^>]*\bhref=["']#single-page-rate-1["'][^>]*>\s*Тільки готівковий обмін\s*<\/a>/i.test(html)) return null;
+        const panel = html.match(/<div\b[^>]*\bid=["']single-page-rate-1["'][^>]*>\s*<table\b[^>]*>([\s\S]*?)<\/table>/i)?.[1];
+        if (!panel || !/^Пара валют Купівля Продаж\s/i.test(stripHtmlTags(panel))) return null;
+        for (const [,tr] of panel.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+            const match = stripHtmlTags(tr).match(/^(USD|EUR|GBP|PLN)\s*[-–—/]\s*UAH\s+([\d.,]+)\s+([\d.,]+)$/i);
+            if (match) add(match[1],match[2],match[3]);
+        }
     } else if (id === 'pumb' || id === 'universal') {
         const re = id === 'pumb'
             ? /Курс валют\s*\*?\s+(\S+)\s+Валюта Купівля Продаж\s+(.{1,450}?)\s*\*\s*тільки готівковий/gi
