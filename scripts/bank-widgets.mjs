@@ -59,7 +59,7 @@ export function usableRates(data) {
 }
 
 export const widgetBanks = new Set([
-    'credit-agricole', 'globus', 'poltava', 'altbank', 'asvio', 'industrial', 'komin', 'mib',
+    'credit-agricole', 'globus', 'oschad', 'poltava', 'altbank', 'asvio', 'industrial', 'komin', 'mib',
     'ukrgas', 'raif', 'pumb', 'radabank', 'universal', 'trust-capital',
     'grant', 'lviv', 'vostok', 'family', 'avangard', 'idea'
 ]);
@@ -80,7 +80,6 @@ function readJson(s) {
     try { return JSON.parse(s); } catch { return null; }
 }
 
-// Decode the embedded array as data. Never execute script text from a bank.
 function ugbCurrencies(html) {
     const source = html.replace(/\\"/g, '"');
     const key = /"key"\s*:\s*"exchange_rates"[^]{0,400}?"currencies"\s*:\s*(?=\[)/.exec(source);
@@ -152,7 +151,24 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
     }
     const text = stripHtmlTags(html);
     let m;
-    if (id === 'globus') {
+    if (id === 'oschad') {
+        // The first retail tab is Mobile Oschad. The second is a separate card tariff.
+        const date = text.match(/Курс валют\s+(\d\d\.\d\d\.\d{4})\b/i);
+        const tabs = html.split(/<div\b[^>]*\bclass=["']heading-block-currency-rate__tables["']/i);
+        if (!date || tabs.length !== 2 || !/Для Мобільного Ощаду\s+Для карток$/i.test(stripHtmlTags(tabs[0]))) return null;
+        setDate(pageDate(date[1]));
+        const panels = tabs[1].split(/<div\b[^>]*\bclass=["']heading-block-currency-rate__tables-scroll["']/i);
+        if (panels.length !== 3 || /display\s*:\s*none/i.test(panels[1].split('>')[0])) return null;
+        const table = panels[1].match(/<table\b[^>]*>([\s\S]*?)<\/table>/i)?.[1];
+        if (!table || !rateDate) return null;
+        const cells = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(r =>
+            [...r[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c=>stripHtmlTags(c[1])));
+        if (cells.shift()?.join('|') !== 'Валюта|Код|Кількість одиниць|Купівля|Продаж|Курс НБУ') return null;
+        for (const row of cells) {
+            if (row.length === 6 && row[2] === '1') add(row[1],row[3],row[4]);
+        }
+        rateType = 'online';
+    } else if (id === 'globus') {
         const cash = text.match(/Курси валют\s+(?:Детальніше\s+)?Готівкові\s+Карткові\s+(.{1,420}?)(?=\s+UAH\b|Новини|$)/i);
         if (!cash) return null;
         rows(cash[1],/(?:^|\s)(USD|EUR|GBP|PLN)\s+(\d{1,3}(?:[.,]\d+)?)\s*\/\s*(\d{1,3}(?:[.,]\d+)?)(?=\s|$)/gi);
@@ -207,6 +223,7 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
         const cash = html.split(/\bid=["']cashBlock["']/i)[1]?.split(/\bid=["']cardBlock["']/i)[0];
         if (!cash) return null;
         setDate(displayDate(text.match(/Актуальний курс валют на\s+(\S+)/i)?.[1] || ''));
+        if (!rateDate) return null;
         for (const [,card] of cash.matchAll(/<div\b[^>]*class=["'][^"']*\bcurrency-card\b[^"']*["'][^>]*>([^]{1,1200}?)<\/div>/gi))
             rows(stripHtmlTags(card),pairRow);
     } else if (id === 'poltava') {
