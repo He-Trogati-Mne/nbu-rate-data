@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-17T03:37:35.688Z",
-  "runId": "49968764004",
-  "updated": 3,
+  "checkedAt": "2026-12-17T04:51:00.430Z",
+  "runId": "49978523860",
+  "updated": 2,
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -39,6 +39,12 @@
       "reason": "https://industrialbank.ua/ua: HTTP 403",
       "attempts": 1
     },
+    "radabank": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
+    },
     "altbank": {
       "status": "not_updated",
       "reason": "https://altbank.ua/: robots.txt HTTP 500",
@@ -64,26 +70,14 @@
       "reason": "https://tc-bank.com/: HTTP 403",
       "attempts": 1
     },
-    "oschad": {
-      "status": "not_updated",
-      "reason": "https://www.oschadbank.ua/currency-rate: page.goto: Navigation to \"https://www.oschadbank.ua/currency-rate\" is interrupted by another navigation to \"https://www.oschadbank.ua/currency-rate\"",
-      "attempts": 1
-    },
-    "credit-agricole": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://credit-agricole.ua/kurs-valyut"
-    },
-    "grant": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.grant.ua/"
-    },
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "agroprosperis": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": 1
     }
   },
   "status": "finished"

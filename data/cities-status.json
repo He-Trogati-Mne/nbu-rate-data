@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-17T03:35:23.242927+00:00",
-  "runId": "49968764004",
-  "updated": 7,
+  "checkedAt": "2026-12-17T04:48:37.119736+00:00",
+  "runId": "49978523860",
+  "updated": 6,
   "total": 10,
-  "quoteRows": 50,
+  "quoteRows": 47,
   "settlements": 12,
-  "failed": 3,
+  "failed": 4,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -55,12 +55,9 @@
       ]
     },
     "radabank": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.radabank.com.ua/",
-      "settlements": [
-        "Дніпро"
-      ]
+      "status": "error",
+      "reason": "robots.txt HTTP 403; source skipped",
+      "source": "https://www.radabank.com.ua/"
     },
     "kredo": {
       "status": "updated",
