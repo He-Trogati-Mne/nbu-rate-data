@@ -2,7 +2,7 @@ import {
     BANK_CURRENCIES, stripHtmlTags, strictNumber, validDate, pageDate, sourceDate,
     isFreshDate, usableRates, putPair, parseBankWidget, widgetBanks
 } from './bank-widgets.mjs';
-import {checkBankRobots as checkRobots,BOT,readOschadPage} from './robots-policy.mjs';
+import {checkBankRobots as checkRobots,BOT,readOschadPage,readCib} from './robots-policy.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -100,7 +100,7 @@ async function saveMono() {
 
 const OFFICIAL_BANK_SOURCES = [
     { id: 'oschad',          urls: ['https://www.oschadbank.ua/currency-rate'] },
-    { id: 'pumb',            urls: ['https://www.pumb.ua/purchase_currency'] },
+    { id: 'pumb',            urls: ['https://about.pumb.ua/info/currency_converter'] },
     { id: 'raif',            urls: ['https://raiffeisen.ua/currency', 'https://raiffeisen.ua/en/currency?show=1'] },
     { id: 'ukrsib',          urls: ['https://ukrsibbank.com/currency-cash/', 'https://ukrsibbank.com/'] },
     { id: 'sense',           urls: ['https://sensebank.ua/currency-exchange', 'https://sensebank.ua/'] },
@@ -137,7 +137,7 @@ const OFFICIAL_BANK_SOURCES = [
     { id: 'altbank',         urls: ['https://altbank.ua/', 'https://altbank.ua/en'] },
     { id: 'universal',       urls: ['https://www.universalbank.com.ua/'] },
     { id: 'mib',             urls: ['https://www.ii-bank.com.ua/uk/corporate-clients', 'https://ii-bank.com.ua/uk/private-clients/rates'] },
-    { id: 'agroprosperis',   urls: ['https://ap-bank.com/'] },
+    { id: 'agroprosperis',   urls: ['https://ap-bank.com/page/kurs-valjut-na-sogodni'] },
     { id: 'avangard',        urls: ['https://avgd.ua/'] },
     { id: 'bizbank',         urls: ['https://www.bisbank.com.ua/kurs-valyut/kyyiv/', 'https://www.bisbank.com.ua/'] },
     { id: 'metabank',        urls: ['https://www.mbank.com.ua/'] },
@@ -423,7 +423,6 @@ const BANK_PAGE_ADAPTERS = {
     pravex: 'https://www.intesasanpaolobank.ua/kursy-valyut',
     ukrsib: 'https://ukrsibbank.com/currency-cash/',
     mtb: 'https://mtb.ua/currency',
-    agroprosperis: 'https://ap-bank.com/page/kurs-valjut-na-sogodni',
     clearing: 'https://clhs.com.ua/ua/kursi-valyut',
     'credit-dnipro': 'https://creditdnepr.com.ua/currency'
 };
@@ -552,14 +551,6 @@ function parseBankPageAdapter(id, raw, anchors, now = new Date()) {
         m = text.match(/Дата:\s*(\d{2}\.\d{2}\.\d{4})\s+Готівка\s+НБУ\s+Картки[\s\S]{0,180}?Валюта\s+Купівля\s+Продаж\s+([\s\S]{1,650}?)(?=Вигідно|$)/i);
         if (!m) return null;
         rateDate = pageDate(m[1]); namedRows(m[2]);
-    } else if (id === 'agroprosperis') {
-        m = text.match(/на сьогодні,?\s*(\d{2}\.\d{2}\.\d{4})[\s\S]{0,400}?Курс валют для готівкових операцій[\s\S]{0,250}?Валюта\s+Код\s+купівля\s+продаж\s+([\s\S]{1,300}?)(?=Відділення банку|$)/i);
-        if (!m) return null;
-        rateDate = pageDate(m[1]);
-        for (const [cc, name] of Object.entries(names)) {
-            const p = m[2].match(new RegExp(`${name}\\s+${cc}\\s+${amount}\\s+${amount}(?=\\s|$)`, 'i'));
-            if (p) putPair(data, cc, p[1], p[2], anchors);
-        }
     } else if (id === 'clearing') {
         m = text.match(/Курс валют в касі банку станом на\s+(\d{2}\.\d{2}\.\d{4})\s*-\s*([^]*?)\s+Валюти\s+Купівля\s+Продаж\s+НБУ\s+([\s\S]*?)Курс конвертації по карткам/i);
         if (!m || !/Головний офіс,\s*м\.\s*Київ/i.test(m[2])) return null;
@@ -661,7 +652,13 @@ async function saveOfficialBanks() {
                     html = await readOschadPage(url);
                 } else {
                     await checkRobots(url);
-                    html = await fetchText(url, ['komin','globus'].includes(bank.id) ? 30000 : 15000);
+                    if (bank.id === 'komin') {
+                        const response = await readCib(url, 40000);
+                        if (response.status !== 200) throw Error('HTTP '+response.status);
+                        html = await response.text();
+                    } else {
+                        html = await fetchText(url, bank.id === 'globus' ? 30000 : 15000);
+                    }
                 }
                 hadAccessiblePage = true;
                 if (widgetBanks.has(bank.id)) {
@@ -684,7 +681,7 @@ async function saveOfficialBanks() {
         }
         error = hadForbiddenPage ? pageErrors.at(-1) : hadAccessiblePage ? 'Сторінку завантажено, але курси не розпізнані' : (pageErrors.join('; ') || error);
         statuses[bank.id] = { status: 'not_updated', reason: statuses[bank.id]?.reason || error };
-        if (!hadForbiddenPage && bank.id !== 'oschad') pendingPlaywright.push({ ...bank, urls: bank.urls.filter(u => u !== apiPath) });
+        if (!hadForbiddenPage && bank.id !== 'oschad' && (bank.id !== 'komin' || hadAccessiblePage)) pendingPlaywright.push({ ...bank, urls: bank.urls.filter(u => u !== apiPath) });
         else console.log(`bank    : ${bank.id} → ${error}, старий JSON збережено`);
     });
 
@@ -720,11 +717,15 @@ async function saveOfficialBanks() {
                                     if (final.href !== url) await checkRobots(final.href, page);
                                 }
                                 if (widgetBanks.has(bank.id)) {
-                                    const deadline = Date.now() + (bank.id === 'poltava' ? 20000 : 8500);
+                                    const deadline = Date.now() + (['agroprosperis','poltava'].includes(bank.id) ? 20000 : 8500);
                                     error = url + ': немає повної перевіреної пари купівлі та продажу USD/EUR';
                                     do {
                                         const html = await page.content();
                                         let parsed = parseBankWidget(bank.id, html, anchors);
+                                        if (bank.id === 'agroprosperis' && !parsed) {
+                                            const visible = await page.locator('body').innerText({timeout:4000});
+                                            parsed = parseBankWidget(bank.id, visible, anchors);
+                                        }
                                         if (bank.id === 'poltava' && !parsed?.data?.PLN) {
                                             const visible = await page.locator('body').innerText({timeout:4000});
                                             const rendered = parseBankWidget(bank.id, visible, anchors);
@@ -1123,4 +1124,3 @@ if (mode === 'banks') {
     throw new Error(`Невідомий режим: ${mode}`);
 }
 console.log('Завершено.');
-
