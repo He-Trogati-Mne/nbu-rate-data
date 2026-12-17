@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T06:37:09.961Z",
-  "runId": "49993010450",
+  "checkedAt": "2026-12-17T07:00:51.373Z",
+  "runId": "49996394067",
   "updated": 2,
   "banks": {
     "raif": {
@@ -60,22 +60,18 @@
       "reason": "https://tc-bank.com/: HTTP 403",
       "attempts": 1
     },
-    "pumb": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
     "agroprosperis": {
       "status": "not_updated",
-      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: немає повної перевіреної пари купівлі та продажу USD/EUR",
       "attempts": 1
     },
     "komin": {
       "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms",
       "attempts": 1
     }
   },

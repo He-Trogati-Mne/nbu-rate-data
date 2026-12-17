@@ -1,18 +1,12 @@
 {
-  "checkedAt": "2026-12-17T06:37:05.704Z",
-  "runId": "49993010450",
+  "checkedAt": "2026-12-17T07:00:42.026Z",
+  "runId": "49996394067",
   "banks": {
     "raif": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://www.pumb.ua/purchase_currency: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
     },
     "pivdenny": {
       "status": "delegated",
@@ -37,6 +31,25 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "grant": {
+      "status": "updated",
+      "primaryReason": "https://www.grant.ua/ua/private/currency/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+      "attempts": [
+        {
+          "url": "https://www.grant.ua/",
+          "http": 200,
+          "tables": 2,
+          "status": "updated"
+        }
+      ],
+      "source": "https://www.grant.ua/",
+      "via": "fallback-browser",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
     },
     "mtb": {
       "status": "updated",
@@ -77,9 +90,15 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "avangard": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
     "agroprosperis": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: немає повної перевіреної пари купівлі та продажу USD/EUR",
       "attempts": [
         {
           "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
@@ -89,18 +108,6 @@
         }
       ],
       "reason": "no_unambiguous_rates"
-    },
-    "avangard": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "family": {
       "status": "delegated",
@@ -113,8 +120,14 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
+  "updated": 2,
   "total": 16
 }
