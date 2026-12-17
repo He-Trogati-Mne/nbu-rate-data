@@ -2,9 +2,9 @@ import fs from 'node:fs/promises';
 export const sources=JSON.parse(await fs.readFile(new URL('../reserve/bank-sources.json',import.meta.url),'utf8'));
 const assignedBanks = [
  'radabank','raif',
- 'idea','pivdenny','lviv','avangard','family','altbank'
+ 'trust-capital','industrial','pivdenny','avangard','family','altbank'
 ];
-export const readyVersion=7;
+export const readyVersion=8;
 export async function planCollectors(env=process.env, request=fetch){
  const {RESERVE_API_URL:url,RESERVE_API_KEY:key}=env;
  if(!url || !key || key.length<32)return [];
@@ -51,3 +51,4 @@ export function validate(id,result,old,nbu,now=Date.now()){
  for(const [c,q] of Object.entries(p.data)){const a=anchors[c];if(!/^[A-Z]{3}$/.test(c)||!a||typeof q.buy!=='number'||typeof q.sell!=='number'||!(q.buy>=a*.8&&q.sell<=a*1.32&&q.sell>q.buy&&q.sell/q.buy<=1.12))return 'invalid rate '+c;}
  return null;
 }
+
