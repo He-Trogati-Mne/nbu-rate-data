@@ -1,4 +1,4 @@
-import {planCollectors} from './reserve-common.mjs';
+import {planCollectors,temporaryFailure} from './reserve-common.mjs';
 import {REQUESTED_CODES} from './nbu-codes.mjs';
 import {writeServiceStatus} from './service-status.mjs';
 import fs from 'node:fs/promises';
@@ -177,9 +177,15 @@ async function main(){
     await stage('banks','fetch.js',{NBU_FETCH_MODE:'banks',NBU_RENDER_BANKS:remote.join(',')},9);
     if(report.stages.banks.status==='finished')await stage('bank_fallbacks','bank-fallbacks.mjs',{NBU_UPDATE_STARTED:started},8);
     if(!diagnostic && (remote.length || process.env.NBU_REMOTE_RESERVE==='1')){
+      const local = await maybe('data/bank-fetch-status.json');
+      const retry = ['oschad','globus','credit-agricole'].filter(id => {
+        const b=local?.banks?.[id];
+        return b?.status==='not_updated' && temporaryFailure(b.reason);
+      });
+      const scheduled=[...new Set([...remote,...retry])];
       if(report.stages.banks.status==='finished'&&report.stages.bank_fallbacks?.status==='finished')await stage('bank_reserve','reserve-merge.mjs',{
         NBU_UPDATE_STARTED:started,
-        RESERVE_BANK_IDS:process.env.NBU_REMOTE_RESERVE==='1' ? process.env.RESERVE_BANK_IDS||'' : remote.join(',')
+        RESERVE_BANK_IDS:process.env.NBU_REMOTE_RESERVE==='1' ? process.env.RESERVE_BANK_IDS||'' : scheduled.join(',')
       },15);
       else report.stages.bank_reserve={status:'skipped',reason:'Primary bank stages did not finish'};
     }
