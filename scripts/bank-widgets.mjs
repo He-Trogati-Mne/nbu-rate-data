@@ -219,6 +219,11 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
             if (!branchRates || !/Купівля Продаж НБУ/i.test(branchRates)) return null;
             rows(branchRates.slice(0,1900),/\b(USD|EUR|GBP|PLN)\s+([\d.,]+)\s+([\d.,]+)\s+[\d.,]+(?=\s|$)/gi);
         }
+    } else if (id === 'lviv' && /Онлайн курс валют\s+(?:Купівля Продаж\s+)?USD\s+/i.test(text)) {
+        const main = text.match(/Онлайн курс валют\s+(?:Купівля Продаж\s+)?(USD\s+[\d.,]+\s+[\d.,]+\s+EUR\s+[\d.,]+\s+[\d.,]+(?:\s+(?:PLN|GBP)\s+[\d.,]+\s+[\d.,]+){0,2})(?=\s|$)/i);
+        if (!main) return null;
+        rows(main[1]);
+        rateType = 'online';
     } else if (id === 'lviv' && /ExchangeOnline_item__/i.test(html)) {
         rateType = 'online';
         const panels = sections(html,/(?:^|\s)ExchangeOnline_exchange-online[_-]+content__\S+/i);
@@ -229,7 +234,6 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
             const values = [...item.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(p=>
                 stripHtmlTags(p[1].replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi,'')));
             if (values.length !== 2) return null;
-            // The online footer shows bank sell first, bank buy second. Never sort the values.
             add(cc,values[1],values[0]);
         }
     } else if (id === 'oschad') {
@@ -388,6 +392,27 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
         for (const r of text.matchAll(/Банк\s+RB24.{0,110}?Метали НБУ\s+Купівля Продаж (.{1,380}?)\s*\*?\s*Курси валют Головного Банку\s*\(Дніпро/gi))
             rows(r[1]);
         branch = 'Головний банк, Дніпро';
+    } else if (id === 'trust-capital' && /comCurrencyRatePager_/i.test(html)) {
+        const tables = [...html.matchAll(/<table\b[^>]*\bid=["']comCurrencyRatePager_\d+["'][^>]*>([\s\S]*?)<\/table>/gi)];
+        if (tables.length !== 1) return null;
+        const grid = tableRows(tables[0][1]);
+        if (grid.shift()?.join('|').toLowerCase() !== 'дата|валюта|купівля|продаж|нбу') return null;
+        const observations = [];
+        let newest = '';
+        for (const cells of grid) {
+            if (!cells.length) continue;
+            if (cells.length !== 5 || !/^\d{2}\.\d{2}\.\d{4}$/.test(cells[0])) return null;
+            const date = pageDate(cells[0]);
+            if (!date) return null;
+            const cc = cells[1].toUpperCase();
+            if (!BANK_CURRENCIES.includes(cc)) continue;
+            if (date > newest) newest = date;
+            observations.push({date, cc, buy:cells[2], sell:cells[3]});
+        }
+        if (!isFreshDate(newest,now)) return null;
+        setDate(newest);
+        for (const r of observations) if (r.date === newest) add(r.cc,r.buy,r.sell);
+        rateType = 'bank_buy_sell';
     } else if (id === 'trust-capital') {
         m = text.match(/Курси готівкових валют\s+(\S+)\s+Валюта Купівля Продаж НБУ\s+(.{1,950}?)(?:Архів курсів валют|$)/i);
         if (!m || !displayDate(m[1])) return null;
@@ -395,7 +420,6 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
         rows(m[2],/Валюта:\s*(USD|EUR|GBP|PLN)\s+Купівля:\s*([\d.,]+)\s+Продаж:\s*([\d.,]+)\s+НБУ:/gi);
         rows(m[2]);
     } else if (id === 'pumb' && /data-currency-date\b|single-page-rate-1/i.test(html)) {
-        // The commercial tab has different prices. Match the cash link to its own panel.
         const dateInput = html.match(/<input\b[^>]*\bdata-currency-date\b[^>]*>/i)?.[0];
         const date = dateInput?.match(/\bvalue=["']([^"']+)["']/i)?.[1] ||
                      dateInput?.match(/\bplaceholder=["']([^"']+)["']/i)?.[1];
