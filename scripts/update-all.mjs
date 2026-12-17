@@ -5,6 +5,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 
+const relaySecret = process.env.CF_JWKS_KEY;
+delete process.env.CF_JWKS_KEY;
 const root = 'data', reportFile = `${root}/update-status.json`;
 const diagnostic = process.argv.includes('--diagnostics');
 const forceHistory = process.argv.includes('--history');
@@ -196,7 +198,7 @@ async function main(){
       let result='ERROR';
       try {
         const {cloudflareReserve}=await import('./cloudflare-reserve.mjs');
-        result=await cloudflareReserve(started);
+        result=await cloudflareReserve(started,{...process.env, CF_JWKS_KEY:relaySecret});
       } catch { /* Do not print request URLs or bearer credentials. */ }
       report.stages.bank_cloudflare={status:result==='UPDATED'?'finished':
         /^(SKIPPED_|ALREADY_UPDATED)/.test(result)?'skipped':'error',result,seconds:Math.round((Date.now()-begin)/1000)};
