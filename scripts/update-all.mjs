@@ -1,4 +1,4 @@
-import {planCollectors,temporaryFailure} from './reserve-common.mjs';
+import {planCollectors,scheduledRetries} from './reserve-common.mjs';
 import {REQUESTED_CODES} from './nbu-codes.mjs';
 import {writeServiceStatus} from './service-status.mjs';
 import fs from 'node:fs/promises';
@@ -178,10 +178,8 @@ async function main(){
     if(report.stages.banks.status==='finished')await stage('bank_fallbacks','bank-fallbacks.mjs',{NBU_UPDATE_STARTED:started},8);
     if(!diagnostic && (remote.length || process.env.NBU_REMOTE_RESERVE==='1')){
       const local = await maybe('data/bank-fetch-status.json');
-      const retry = ['oschad','komin','pumb','industrial','universal','agroprosperis','globus','credit-agricole'].filter(id => {
-        const b=local?.banks?.[id];
-        return b?.status==='not_updated' && temporaryFailure(b.reason);
-      });
+      const retry = scheduledRetries(local?.banks,process.env.RESERVE_BANK_IDS);
+      report.renderRetries=retry;
       const scheduled=[...new Set([...remote,...retry])];
       if(report.stages.banks.status==='finished'&&report.stages.bank_fallbacks?.status==='finished')await stage('bank_reserve','reserve-merge.mjs',{
         NBU_UPDATE_STARTED:started,
