@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-17T01:07:03.841Z",
-  "runId": "49947198589",
-  "updated": 0,
+  "checkedAt": "2026-12-17T02:35:19.908Z",
+  "runId": "49960085833",
+  "updated": 1,
   "banks": {
     "raif": {
       "status": "skipped",
@@ -35,6 +35,10 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "komin": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "radabank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -55,10 +59,6 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "komin": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
     "family": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -66,6 +66,15 @@
     "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "asvio": {
+      "status": "not_updated",
+      "reason": "https://www.asviobank.ua/: locator.innerText: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('body')\n"
+    },
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"

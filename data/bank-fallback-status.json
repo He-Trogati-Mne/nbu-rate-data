@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T01:58:23.484Z",
-  "runId": "49954820626",
+  "checkedAt": "2026-12-17T02:35:16.410Z",
+  "runId": "49960085833",
   "banks": {
     "raif": {
       "status": "not_updated",
@@ -44,6 +44,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "vostok": {
+      "status": "not_updated",
+      "primaryReason": "https://vstbank.ua/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+      "attempts": [],
+      "reason": "No independently verified bank buy/sell source configured"
+    },
     "mtb": {
       "status": "updated",
       "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
@@ -59,11 +65,11 @@
       "rateType": "cash",
       "rateDate": null
     },
-    "vostok": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://vstbank.ua/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
       "attempts": [],
-      "reason": "No independently verified bank buy/sell source configured"
+      "reason": "Could not verify robots.txt"
     },
     "radabank": {
       "status": "not_updated",
@@ -89,12 +95,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
@@ -112,8 +112,27 @@
       "primaryReason": "https://tc-bank.com/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "asvio": {
+      "status": "not_updated",
+      "primaryReason": "https://asviobank.ua/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+      "attempts": [
+        {
+          "url": "https://asviobank.ua/",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
+      ],
+      "reason": "no_unambiguous_rates"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 17
+  "total": 19
 }
