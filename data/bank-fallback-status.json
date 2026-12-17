@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T03:07:39.573Z",
-  "runId": "49964540088",
+  "checkedAt": "2026-12-17T03:37:35.656Z",
+  "runId": "49968764004",
   "banks": {
     "pumb": {
       "status": "delegated",
@@ -22,9 +22,9 @@
     },
     "oschad": {
       "status": "not_updated",
-      "primaryReason": "https://www.oschadbank.ua/currency-rate: response.text: Protocol error (Network.getResponseBody): No resource with given identifier found",
+      "primaryReason": "https://www.oschadbank.ua/msb/currency-rate: robots.txt network: response.text: Protocol error (Network.getResponseBody): No resource with given identifier found",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Could not verify robots.txt"
     },
     "credit-agricole": {
       "status": "not_updated",
@@ -50,30 +50,17 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "https://www.grant.ua/: robots.txt network: page.goto: net::ERR_EMPTY_RESPONSE at https://www.grant.ua/robots.txt",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "grant": {
-      "status": "updated",
-      "primaryReason": "https://www.grant.ua/ua/private/currency/: немає повної перевіреної пари купівлі та продажу USD/EUR",
-      "attempts": [
-        {
-          "url": "https://www.grant.ua/",
-          "http": 200,
-          "tables": 2,
-          "status": "updated"
-        }
-      ],
-      "source": "https://www.grant.ua/",
-      "via": "fallback-browser",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
     },
     "mtb": {
       "status": "updated",
@@ -104,12 +91,6 @@
       "branch": "Головний банк, вул. В. Мономаха, 5",
       "rateType": "cash",
       "rateDate": null
-    },
-    "globus": {
-      "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/ua/kurs-valyut.html: robots.txt network: page.goto: Timeout 15000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "altbank": {
       "status": "delegated",
@@ -148,6 +129,6 @@
       "reason": "Render collector"
     }
   },
-  "updated": 3,
-  "total": 19
+  "updated": 2,
+  "total": 18
 }

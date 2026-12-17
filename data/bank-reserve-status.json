@@ -1,68 +1,85 @@
 {
-  "checkedAt": "2026-12-17T03:07:44.618Z",
-  "runId": "49964540088",
-  "updated": 1,
+  "checkedAt": "2026-12-17T03:37:35.688Z",
+  "runId": "49968764004",
+  "updated": 3,
   "banks": {
     "pumb": {
       "status": "not_updated",
-      "reason": "https://about.pumb.ua/: robots.txt HTTP 403"
+      "reason": "https://about.pumb.ua/: HTTP 403",
+      "attempts": 1
     },
     "raif": {
       "status": "updated",
       "reason": null,
+      "attempts": 1,
       "source": "https://raiffeisen.ua/currency"
     },
     "pivdenny": {
       "status": "not_updated",
-      "reason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403"
+      "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
+      "attempts": 1
     },
     "lviv": {
       "status": "not_updated",
-      "reason": "Reserve HTTP 502"
+      "reason": "https://banklviv.ua/exchages?info_0=0: HTTP 403",
+      "attempts": 1
     },
     "idea": {
       "status": "not_updated",
-      "reason": "https://ideabank.ua/uk: robots.txt HTTP 403"
+      "reason": "https://ideabank.ua/uk: HTTP 403",
+      "attempts": 1
     },
     "komin": {
       "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 35000ms exceeded."
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": 1
     },
     "industrial": {
       "status": "not_updated",
-      "reason": "https://industrialbank.ua/ua: HTTP 403"
+      "reason": "https://industrialbank.ua/ua: HTTP 403",
+      "attempts": 1
     },
     "altbank": {
       "status": "not_updated",
-      "reason": "https://altbank.ua/: robots.txt HTTP 500"
+      "reason": "https://altbank.ua/: robots.txt HTTP 500",
+      "attempts": 1
     },
     "universal": {
       "status": "not_updated",
-      "reason": "https://www.universalbank.com.ua/: HTTP 403"
+      "reason": "https://www.universalbank.com.ua/: HTTP 403",
+      "attempts": 1
     },
     "avangard": {
       "status": "not_updated",
-      "reason": "https://avgd.ua/: robots.txt HTTP 403"
+      "reason": "https://avgd.ua/: HTTP 403",
+      "attempts": 1
     },
     "family": {
       "status": "not_updated",
-      "reason": "https://www.fbank.com.ua/: robots.txt HTTP 403"
+      "reason": "https://www.fbank.com.ua/: HTTP 403",
+      "attempts": 1
     },
     "trust-capital": {
       "status": "not_updated",
-      "reason": "https://tc-bank.com/: HTTP 403"
+      "reason": "https://tc-bank.com/: HTTP 403",
+      "attempts": 1
     },
     "oschad": {
       "status": "not_updated",
-      "reason": "https://www.oschadbank.ua/currency-rate: locator.innerText: Timeout 5000ms exceeded."
+      "reason": "https://www.oschadbank.ua/currency-rate: page.goto: Navigation to \"https://www.oschadbank.ua/currency-rate\" is interrupted by another navigation to \"https://www.oschadbank.ua/currency-rate\"",
+      "attempts": 1
     },
     "credit-agricole": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://credit-agricole.ua/kurs-valyut"
     },
-    "globus": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "grant": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.grant.ua/"
     },
     "mib": {
       "status": "skipped",
