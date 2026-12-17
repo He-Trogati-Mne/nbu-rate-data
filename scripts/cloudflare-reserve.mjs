@@ -43,7 +43,7 @@ async function post(value,test,proof) {
   if (test) headers['X-NBU-Auth-Test']='1';
   if (proof) headers['X-NBU-JWKS']=proof;
   const response=await fetch(endpoint,{
-    method:'POST',redirect:'error',signal:AbortSignal.timeout(65000),headers
+    method:'POST',redirect:'error',signal:AbortSignal.timeout(test ? 20000 : 120000),headers
   });
   return {response,body:await response.json().catch(()=>null)};
 }
@@ -78,6 +78,9 @@ async function getQuotes(env,test=false) {
 }
 
 export async function cloudflareReserve(started, env=process.env) {
+  return collect(started,env);
+}
+async function collect(started,env,local) {
   if (!trusted(env)) return 'SKIPPED_IDENTITY';
   const report = await read(reportFile), start = Date.parse(started);
   if (report.runId !== env.GITHUB_RUN_ID || !(Date.parse(report.checkedAt) >= start))
@@ -89,7 +92,7 @@ export async function cloudflareReserve(started, env=process.env) {
   const age = Date.now() - Date.parse(nbu.updatedAt);
   if (!Array.isArray(nbu.data) || !(age >= 0 && age < 5*86400000)) return 'SKIPPED_NBU';
   const old = await read(bankFile).catch(e=>{ if (e.code !== 'ENOENT') throw e; return null; });
-  const {body:q,error} = await getQuotes(env).catch(()=>({error:'OIDC_OR_WORKER_UNAVAILABLE'}));
+  const {body:q,error} = local ? {body:local} : await getQuotes(env).catch(()=>({error:'OIDC_OR_WORKER_UNAVAILABLE'}));
   if (error) return error;
   const now = Date.now();
   if (q?.id !== 'komin' || q.sourceUrl !== source || q.rateType !== 'cash' ||
@@ -105,13 +108,14 @@ export async function cloudflareReserve(started, env=process.env) {
     data[code] = {buy:quote.buy,sell:quote.sell};
   }
   const payload = {updatedAt:new Date(q.updatedAt).toISOString(),source:'cib.com.ua',
-    sourceUrl:source,via:'reserve-cloudflare',rateDate:q.rateDate,rateType:'cash',data};
+    sourceUrl:source,via:local?'reserve-github-macos':'reserve-cloudflare',rateDate:q.rateDate,rateType:'cash',data};
   const status = {status:'updated',source,via:payload.via,currencies:Object.keys(data),
     rateDate:payload.rateDate,rateType:payload.rateType};
   if (validate('komin',{payload,status},old,nbu,now)) return 'VALIDATION_FAILED';
   report.banks.komin = {...status,primaryReason:previous.reason,localFallback:previous.fallback || null,
     reserve:previous.reserve || null};
-  report.cloudflareUpdated = 1;
+  if (local) report.macosUpdated = 1;
+  else report.cloudflareUpdated = 1;
   report.updated = report.refreshed = Object.values(report.banks).filter(x=>x.status==='updated').length;
   report.notUpdated = report.total - report.updated;
   if (report.errors) delete report.errors.komin;
@@ -141,4 +145,92 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href && 
   if (process.env.GITHUB_STEP_SUMMARY)
     await appendFile(process.env.GITHUB_STEP_SUMMARY,'Cloudflare / komin: `'+result+'`\n');
   if (!result.startsWith('AUTH_OK_')) process.exitCode=1;
+}
+
+async function fetchCib(url,ms) {
+  if (![source,'https://cib.com.ua/robots.txt'].includes(url)) throw Error('Unexpected URL');
+  const {execFile}=await import('node:child_process');
+  const {promisify}=await import('node:util');
+  const {BOT}=await import('./robots-policy.mjs');
+  const limit=url===source?600000:65536;
+  const {stdout}=await promisify(execFile)('curl',[
+    '--disable','--silent','--show-error','--proto','=https','--max-time',String(ms/1000),
+    '--max-filesize',String(limit),'--user-agent',BOT,'--header','Accept-Language: uk-UA,uk;q=0.9',
+    '--write-out','\\n%{http_code}',url
+  ],{encoding:'utf8',maxBuffer:limit+16,timeout:ms+3000});
+  const split=stdout.lastIndexOf('\n');
+  if (split<0 || !/^\d{3}$/.test(stdout.slice(split+1))) throw Error('Malformed response');
+  return {status:Number(stdout.slice(split+1)),text:async()=>stdout.slice(0,split)};
+}
+
+export async function retryCib(env=process.env,load) {
+  if (!trusted(env)) return 'SKIPPED_IDENTITY';
+  const summary=await read('data/update-status.json');
+  const snapshot=await read('data/service-status.json');
+  const previous=await read(reportFile);
+  const result=summary.stages?.bank_cloudflare?.result;
+  if (![summary,snapshot,previous].every(x=>x.runId===env.GITHUB_RUN_ID) ||
+      !/^WORKER_HTTP_502_(ROBOTS|PAGE)_TIMEOUT$/.test(result) ||
+      snapshot.stages?.bank_cloudflare?.result!==result ||
+      !canRetry(previous.banks?.komin) ||
+      snapshot.banks.items.find(x=>x.id==='komin')?.status!=='not_updated')
+    return 'SKIPPED_NO_CURRENT_TIMEOUT';
+  const {parseRobots}=await import('./robots-policy.mjs');
+  const {parseBankWidget}=await import('./bank-widgets.mjs');
+  const get=load || fetchCib;
+  const from=Date.now();
+  const nbu=await read('data/nbu.json');
+  const age=from-Date.parse(nbu.updatedAt);
+  if (!(age>=0 && age<5*86400000 && Array.isArray(nbu.data))) return 'SKIPPED_NBU';
+  let stage='ROBOTS';
+  let html;
+  try {
+    const rules=await get('https://cib.com.ua/robots.txt',45000);
+    if (rules.status!==200) return 'ROBOTS_HTTP_'+rules.status;
+    const text=await rules.text();
+    if (text.length>65536 || /<[^>]+>/.test(text) || !/^\s*user-agent\s*:/im.test(text))
+      return 'UNKNOWN_POLICY';
+    if (!parseRobots(text,source)) return 'DISALLOWED';
+    stage='PAGE';
+    const page=await get(source,45000);
+    if (page.status!==200) return 'PAGE_HTTP_'+page.status;
+    html=await page.text();
+  } catch(e) {return stage+(e.code===28 || /timeout/i.test(e.message)?'_TIMEOUT':'_NETWORK');}
+  const anchors=Object.fromEntries(nbu.data.map(x=>[x.cc,Number(x.rate)]));
+  const parsed=parseBankWidget('komin',html,anchors);
+  if (!parsed?.rateDate || parsed.rateType!=='cash') return 'NO_VERIFIED_TABLE';
+  const q={...parsed,id:'komin',sourceUrl:source,updatedAt:new Date().toISOString()};
+  const merged=await collect(summary.checkedAt,env,q);
+  if (merged!=='UPDATED') return merged;
+  const banks=await read(reportFile);
+  const health=await read('data/bank-health.json');
+  const bank=await read(bankFile);
+  const stamp=bank.updatedAt;
+  const entry={status:'ok',rateDate:bank.rateDate,source:bank.source,updatedAt:stamp,
+    ageHours:0,suspectSameValues:false,officialSource:true};
+  if (Date.now()-Date.parse(bank.rateDate+'T00:00:00Z')>96*3600000) entry.status='stale';
+  health.data.komin=entry;
+  summary.sources['bank-fetch-status'].value=banks;
+  summary.sources['bank-health'].value=health;
+  summary.bankIssues=summary.bankIssues.filter(x=>x.bank!=='komin');
+  const progress={status:'finished',result:'UPDATED',seconds:Math.round((Date.now()-from)/1000)};
+  summary.stages.komin_macos=progress;
+  snapshot.stages.komin_macos=progress;
+  const item=snapshot.banks.items.find(x=>x.id==='komin');
+  Object.assign(item,{status:'updated',updatedAt:stamp,rateDate:bank.rateDate,via:bank.via,reason:null,health:entry.status});
+  for (const [name,key] of [['updated','updated'],['notUpdated','not_updated'],['unknown','unknown']])
+    snapshot.banks[name]=snapshot.banks.items.filter(x=>x.status===key).length;
+  snapshot.checkedAt=stamp;
+  await save('data/bank-health.json',health);
+  await save('data/update-status.json',summary);
+  await save('data/service-status.json',snapshot);
+  return merged;
+}
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href && process.argv.includes('--cib-retry')) {
+  const result=await retryCib();
+  const {banks}=await read('data/service-status.json');
+  const note='GitHub macOS / komin: '+result+' — '+banks.updated+'/'+banks.total;
+  console.log(note);
+  if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY,note+'\n');
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT,'result='+result+'\n');
 }
