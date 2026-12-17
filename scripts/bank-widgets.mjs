@@ -59,7 +59,7 @@ export function usableRates(data) {
 }
 
 export const widgetBanks = new Set([
-    'credit-agricole', 'globus', 'agroprosperis', 'oschad', 'poltava', 'altbank', 'asvio', 'industrial', 'komin', 'mib',
+    'credit-agricole', 'globus', 'agroprosperis', 'pivdenny', 'oschad', 'poltava', 'altbank', 'asvio', 'industrial', 'komin', 'mib',
     'ukrgas', 'raif', 'pumb', 'radabank', 'universal', 'trust-capital',
     'grant', 'lviv', 'vostok', 'family', 'avangard', 'idea'
 ]);
@@ -121,10 +121,28 @@ function poltavaSection(html) {
     const matches=[...plain.matchAll(/Курси\s+головного\s+офісу/gi)];
     const cuts=/Курси\s+(?:АТ|відділень|головного офісу)|Курс валют при здійсненні|Карткові курси/i;
     if (matches.length) return matches.map(x=>plain.slice(x.index+x[0].length,x.index+x[0].length+900).split(cuts)[0]);
-    // For a fragment without the heading require exactly one Ninja table.
     const tables=[...html.matchAll(/<table\b[^>]*>[^]*?<\/table>/gi)].map(x=>x[0])
         .filter(t=>/ninja_table_row/i.test(t));
     return tables.length===1 ? [stripHtmlTags(tables[0])] : [];
+}
+
+function sections(html, classPattern) {
+    const stack = [], found = [];
+    for (const tag of html.matchAll(/<\/?div\b[^>]*>/gi)) {
+        if (tag[0][1] === '/') {
+            const start = stack.pop();
+            if (start) found.push(html.slice(start,tag.index));
+        } else {
+            const classes = tag[0].match(/\sclass\s*=\s*["']([^"']*)["']/i)?.[1] || '';
+            stack.push(classPattern.test(classes) ? tag.index + tag[0].length : null);
+        }
+    }
+    return found;
+}
+
+function tableRows(table) {
+    return [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(r =>
+        [...r[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c=>stripHtmlTags(c[1])));
 }
 
 export function parseBankWidget(id, html, anchors, now = new Date()) {
@@ -152,15 +170,67 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
     const text = stripHtmlTags(html);
     let m;
     if (id === 'agroprosperis') {
-        const cash = text.match(/на сьогодні[,:]?\s*(\d{2}\.\d{2}\.\d{4})\b.{0,650}?Курс валют для готівкових операцій(.{1,850}?)(?=Відділення банку|Курс валют для карткових|Курс валют в онлайн|$)/i);
-        if (!cash || !pageDate(cash[1])) return null;
-        setDate(pageDate(cash[1]));
-        const table = cash[2].match(/Валюта\s+(?:Код\s+)?Купівля\s+Продаж\s+(.+)$/i);
-        if (!table) return null;
-        for (const [,name,code,buy,sell] of table[1].matchAll(/(?:^|\s)(Долар США|Євро)\s+(?:(USD|EUR)\s+)?([\d.,]+)\s+([\d.,]+)(?=\s|$)/gi)) {
-            const cc = /^Євро$/i.test(name) ? 'EUR' : 'USD';
-            if (code && code.toUpperCase() !== cc) return null;
-            add(cc,buy,sell);
+        const stamp = text.match(/на сьогодні[,:]?\s*(\d{2}\.\d{2}\.\d{4})\b/i);
+        if (!stamp || !pageDate(stamp[1])) return null;
+        setDate(pageDate(stamp[1]));
+        const tables = [...html.matchAll(/<table\b[^>]*\bclass=["'][^"']*\bs-exchange-page-table\b[^"']*["'][^>]*>([\s\S]*?)<\/table>/gi)];
+        if (tables.length) {
+            const cash = tables.filter(t=>{
+                const before = stripHtmlTags(html.slice(0,t.index));
+                const heading = before.split(/Курс валют (?:для|в)\s+/i).at(-1);
+                return /^готівкових операцій(?:\s|$)/i.test(heading);
+            });
+            if (cash.length !== 1) return null;
+            const grid = tableRows(cash[0][1]);
+            const header = grid.shift()?.join('|').toLowerCase();
+            if (!/^валюта\|(?:код\|)?купівля\|продаж$/.test(header)) return null;
+            const width = header.split('|').length;
+            for (const cells of grid) {
+                if (cells.length !== width) continue;
+                const cc = /^долар США$/i.test(cells[0])?'USD':/^євро$/i.test(cells[0])?'EUR':null;
+                if (!cc) continue;
+                if (width === 4 && cells[1].toUpperCase() !== cc) return null;
+                add(cc,cells.at(-2),cells.at(-1));
+            }
+        } else {
+            const block = text.split(/Курс валют для готівкових операцій/i)[1]?.split(/Відділення банку|Курс валют (?:для|в)\s/i)[0];
+            const table = block?.match(/Валюта\s+(?:Код\s+)?Купівля\s+Продаж\s+(.+)$/i);
+            if (!table) return null;
+            for (const [,name,code,buy,sell] of table[1].matchAll(/(?:^|\s)(Долар США|Євро)\s+(?:(USD|EUR)\s+)?([\d.,]+)\s+([\d.,]+)(?=\s|$)/gi)) {
+                const cc = /^Євро$/i.test(name) ? 'EUR' : 'USD';
+                if (code && code.toUpperCase() !== cc) return null;
+                add(cc,buy,sell);
+            }
+        }
+    } else if (id === 'pivdenny') {
+        const stamp = text.match(/Курс на дату\s*:?\s*(\d{2}\.\d{2}\.\d{4})/i);
+        if (stamp) setDate(displayDate(stamp[1]));
+        rateType = 'bank_buy_sell';
+        const wrappers = sections(html,/(?:^|\s)exchangeRates__wrapper(?:\s|$)/i);
+        if (wrappers.length) {
+            const candidates = wrappers.filter(x=>/^Валюта Код Купівля Продаж НБУ(?:\s|$)/i.test(stripHtmlTags(x)));
+            if (candidates.length !== 1) return null;
+            const grid = sections(candidates[0],/(?:^|\s)exchangeRates__row(?:\s|$)/i)
+                .map(r=>sections(r,/(?:^|\s)exchangeRates__column(?:\s|$)/i).map(stripHtmlTags));
+            if (grid.shift()?.join('|').toLowerCase() !== 'валюта|код|купівля|продаж|нбу') return null;
+            for (const cells of grid) if (cells.length===5) add(cells[1],cells[2],cells[3]);
+        } else {
+            const branchRates = text.split(/Курси валют у відділеннях/i)[1]?.split(/Курси валют у Pivdenny|Крос-курси/i)[0];
+            if (!branchRates || !/Купівля Продаж НБУ/i.test(branchRates)) return null;
+            rows(branchRates.slice(0,1900),/\b(USD|EUR|GBP|PLN)\s+([\d.,]+)\s+([\d.,]+)\s+[\d.,]+(?=\s|$)/gi);
+        }
+    } else if (id === 'lviv' && /ExchangeOnline_item__/i.test(html)) {
+        rateType = 'online';
+        const panels = sections(html,/(?:^|\s)ExchangeOnline_exchange-online[_-]+content__\S+/i);
+        if (panels.length !== 1) return null;
+        for (const item of sections(panels[0],/(?:^|\s)ExchangeOnline_item__\S+/i)) {
+            const cc = item.match(/<span\b[^>]*>\s*(USD|EUR|GBP|PLN)\s*<\/span>/i)?.[1];
+            if (!cc) continue;
+            const values = [...item.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(p=>
+                stripHtmlTags(p[1].replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi,'')));
+            if (values.length !== 2) return null;
+            // The online footer shows bank sell first, bank buy second. Never sort the values.
+            add(cc,values[1],values[0]);
         }
     } else if (id === 'oschad') {
         const date = text.match(/Курс валют\s+(\d\d\.\d\d\.\d{4})\b/i);
@@ -171,8 +241,7 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
         if (panels.length !== 3 || /display\s*:\s*none/i.test(panels[1].split('>')[0])) return null;
         const table = panels[1].match(/<table\b[^>]*>([\s\S]*?)<\/table>/i)?.[1];
         if (!table || !rateDate) return null;
-        const cells = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(r =>
-            [...r[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c=>stripHtmlTags(c[1])));
+        const cells = tableRows(table);
         if (cells.shift()?.join('|') !== 'Валюта|Код|Кількість одиниць|Купівля|Продаж|Курс НБУ') return null;
         for (const row of cells) {
             if (row.length === 6 && row[2] === '1') add(row[1],row[3],row[4]);
@@ -231,11 +300,21 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
         rateType = 'bank_buy_sell';
     } else if (id === 'komin') {
         const cash = html.split(/\bid=["']cashBlock["']/i)[1]?.split(/\bid=["']cardBlock["']/i)[0];
-        if (!cash) return null;
         setDate(displayDate(text.match(/Актуальний курс валют на\s+(\S+)/i)?.[1] || ''));
         if (!rateDate) return null;
-        for (const [,card] of cash.matchAll(/<div\b[^>]*class=["'][^"']*\bcurrency-card\b[^"']*["'][^>]*>([^]{1,1200}?)<\/div>/gi))
-            rows(stripHtmlTags(card),pairRow);
+        if (cash) {
+            for (const [,card] of cash.matchAll(/<div\b[^>]*class=["'][^"']*\bcurrency-card\b[^"']*["'][^>]*>([^]{1,1200}?)<\/div>/gi))
+                rows(stripHtmlTags(card),pairRow);
+        }
+        if (!usableRates(data)) {
+            const header = html.match(/<a\b[^>]*class=["'][^"']*\bheader-exchange\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/i)?.[1];
+            if (!header) return null;
+            for (const [,li] of header.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)) {
+                const pair = stripHtmlTags(li.replace(/<sup\b[^>]*>[\s\S]*?<\/sup>/gi,''))
+                    .match(/^(USD|EUR)\s+([\d.,]+)\s*\/\s*([\d.,]+)$/i);
+                if (pair) add(pair[1],pair[2],pair[3]);
+            }
+        }
     } else if (id === 'poltava') {
         const sections = poltavaSection(html);
         const hasHeading = /Курси\s+головного\s+офісу/i.test(text);
@@ -253,10 +332,23 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
         }
         if (hasHeading) branch='Головний офіс, Полтава';
     } else if (id === 'altbank') {
-        setDate(displayDate(text.match(/(?:Курс валют за|Exchange rates? (?:for|on))\s+(\S+)/i)?.[1] || ''));
-        const block = html.split(/class=["'][^"']*\bcurrency-items\b[^"']*["'][^>]*>/i)[1];
-        if (!block) return null;
-        rows(stripHtmlTags(block.slice(0,24000)),labelled);
+        setDate(displayDate(text.match(/(?:Курс валют (?:за|на)|Exchange rates? (?:for|on))\s+(\S+)/i)?.[1] || ''));
+        const shownDate = html.match(/<span\b[^>]*class=["'][^"']*\bcurrency-date\b[^"']*["'][^>]*>([^<]+)<\/span>/i);
+        if (shownDate) {
+            const iso = displayDate(shownDate[1]);
+            if (!iso) return null;
+            setDate(iso);
+        }
+        const tabs = sections(html,/(?:^|\s)tabs(?:\s|$)/);
+        const scope = tabs.find(t=>/\bcurrency-items\b/.test(t)) || html;
+        const groups = sections(scope,/(?:^|\s)currency-items(?:\s|$)/);
+        if (!groups.length) return null;
+        if (groups.length > 1) {
+            const labels = sections(html,/(?:^|\s)selector-item(?:\s|$)/).map(stripHtmlTags);
+            const index = labels.findIndex(x=>/^(?:Відділення|Branches)$/i.test(x));
+            if (index<0 || labels.length!==groups.length) return null;
+            rows(stripHtmlTags(groups[index]),labelled);
+        } else rows(stripHtmlTags(groups[0]),labelled);
     } else if (id === 'mib') {
         const blocks = html.split(/class=["'][^"']*\btable-body\b[^"']*["'][^>]*>/i).slice(1);
         for (const block of blocks) {
@@ -315,6 +407,16 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
         for (const [,tr] of panel.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
             const match = stripHtmlTags(tr).match(/^(USD|EUR|GBP|PLN)\s*[-–—/]\s*UAH\s+([\d.,]+)\s+([\d.,]+)$/i);
             if (match) add(match[1],match[2],match[3]);
+        }
+    } else if (id === 'universal' && /<tr\b[^>]*class=["']head["']/i.test(html)) {
+        const stamp = text.match(/Курси валют\s+(\d\d\.\d\d\.\d{2,4})\s+Валюта/i);
+        if (!stamp || !displayDate(stamp[1])) return null;
+        setDate(displayDate(stamp[1]));
+        const grids = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map(x=>tableRows(x[1]))
+            .filter(grid=>grid[0]?.join('|').toLowerCase()==='валюта|купівля|продаж|нбу');
+        if (grids.length !== 1) return null;
+        for (const cells of grids[0].slice(1)) {
+            if (cells.length===4) add(cells[0],cells[1],cells[2]);
         }
     } else if (id === 'pumb' || id === 'universal') {
         const re = id === 'pumb'
