@@ -6,13 +6,34 @@ export function parseRobots(text,url){
  const bot='nbu-rate';const match=groups.filter(g=>g.agents.some(a=>a!=='*'&&bot.includes(a)));const selected=match.length?match:groups.filter(g=>g.agents.includes('*'));const u=new URL(url),target=u.pathname+u.search;let best=null;
  for(const g of selected)for(const [kind,p] of g.rules){const rx=p.replace(/\$$/,'').split('*').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*');if(!new RegExp('^'+rx+(p.endsWith('$')?'$':'')).test(target))continue;const len=p.replace(/[*$]/g,'').length;if(!best||len>best.len||len===best.len&&kind==='allow')best={kind,len};}return best?.kind!=='disallow';
 }
-const slow = new Set(['https://globusbank.com.ua','https://cib.com.ua']);
+
+export async function readCib(url, timeout) {
+ if(!['https://cib.com.ua/robots.txt','https://cib.com.ua/uk/converter-valut'].includes(url))throw Error('Unexpected CIB URL');
+ const {get}=await import('node:https');
+ return new Promise((resolve,reject)=>{
+  const req=get(url,{headers:{'User-Agent':BOT},signal:AbortSignal.timeout(timeout)},res=>{
+   const status=res.statusCode;
+   if(status!==200){res.resume();resolve({status,url});return;}
+   const chunks=[];
+   let bytes=0;
+   res.on('error',reject);
+   res.on('data',chunk=>{
+    bytes+=chunk.length;
+    if(bytes>2000000){res.destroy(Error('CIB response too large'));return;}
+    chunks.push(chunk);
+   });
+   res.on('end',()=>resolve({status,url,text:async()=>Buffer.concat(chunks).toString('utf8')}));
+  });
+  req.on('error',e=>reject(e.name==='AbortError'?Error('CIB timeout after '+timeout+'ms'):e));
+ });
+}
 async function loadPolicy(origin, page) {
  const url=origin+'/robots.txt';
- const timeout=origin==='https://cib.com.ua' && !page ? 42000 : slow.has(origin)?30000:15000;
+ const timeout=origin==='https://globusbank.com.ua'?30000:15000;
  try {
   const response=page
    ? await page.goto(url,{waitUntil:'domcontentloaded',timeout})
+   : origin==='https://cib.com.ua' ? await readCib(url,48000)
    : await fetch(url,{headers:{'User-Agent':BOT},signal:AbortSignal.timeout(timeout),redirect:'error'});
   if(!response)throw Error('robots.txt unexpected empty response');
   const final=new URL(page?response.url():response.url||url);
@@ -62,8 +83,6 @@ export async function checkBankRobots(url,page) {
  }
 }
 
-// Oschad sometimes redirects a document to itself. Keep the two requests in
-// one short-lived HTTP session, without a browser navigation or CDP body reads.
 export async function readOschadPage(url, requestClient) {
  if (url!=='https://www.oschadbank.ua/currency-rate') throw Error('Unexpected Oschad URL');
  const client=requestClient ?? (await import('playwright').catch(e=>{
