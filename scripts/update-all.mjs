@@ -1,3 +1,4 @@
+import {planCollectors} from './reserve-common.mjs';
 import {REQUESTED_CODES} from './nbu-codes.mjs';
 import {writeServiceStatus} from './service-status.mjs';
 import fs from 'node:fs/promises';
@@ -167,10 +168,19 @@ async function main(){
       await updateDirectory(before);
     }
     await stage('core','fetch-core.mjs',{},3);
-    await stage('banks','fetch.js',{NBU_FETCH_MODE:'banks'},9);
+    const anchors=await maybe('data/nbu.json');
+    const rateAge=Date.now()-Date.parse(anchors?.updatedAt);
+    const remote = !diagnostic && rateAge>=0 && rateAge<=5*86400000 && Array.isArray(anchors?.data)
+      ? await planCollectors() : [];
+    report.renderBanks=remote;
+    if(remote.length)console.log('Render collector:',remote.join(', '));
+    await stage('banks','fetch.js',{NBU_FETCH_MODE:'banks',NBU_RENDER_BANKS:remote.join(',')},9);
     if(report.stages.banks.status==='finished')await stage('bank_fallbacks','bank-fallbacks.mjs',{NBU_UPDATE_STARTED:started},8);
-    if(!diagnostic&&process.env.NBU_REMOTE_RESERVE==='1'){
-      if(report.stages.banks.status==='finished'&&report.stages.bank_fallbacks?.status==='finished')await stage('bank_reserve','reserve-merge.mjs',{NBU_UPDATE_STARTED:started},45);
+    if(!diagnostic && (remote.length || process.env.NBU_REMOTE_RESERVE==='1')){
+      if(report.stages.banks.status==='finished'&&report.stages.bank_fallbacks?.status==='finished')await stage('bank_reserve','reserve-merge.mjs',{
+        NBU_UPDATE_STARTED:started,
+        RESERVE_BANK_IDS:process.env.NBU_REMOTE_RESERVE==='1' ? process.env.RESERVE_BANK_IDS||'' : remote.join(',')
+      },15);
       else report.stages.bank_reserve={status:'skipped',reason:'Primary bank stages did not finish'};
     }
     if(!diagnostic&&process.env.NBU_EXCHANGER_CATALOG==='1')await stage('exchanger_catalog','exchanger-catalog.mjs',{},35);
