@@ -101,11 +101,11 @@ const config={RESERVE_API_URL:'https://collector.invalid',RESERVE_API_KEY:'x'.re
 const ready=async (url,opts)=>{
     assert.equal(url.pathname,'/v1/ready');
     assert.equal(opts.redirect,'error');
-    return Response.json({version:5,ready:true});
+    return Response.json({version:6,ready:true});
 };
 assert.deepEqual(await planCollectors({}),[]);
-assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'raif,pumb,komin,mib'},ready),['raif']);
-assert.equal((await planCollectors(config,ready)).length,11);
+assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'raif,pumb,komin,mib,industrial,universal'},ready),['raif']);
+assert.equal((await planCollectors(config,ready)).length,9);
 assert.equal(eligible('pumb',{status:'not_updated',collector:'render'}),true);
 for (const reason of ['HTTP 403','HTTP 429','robots.txt disallows collection']) {
     assert.equal(eligible('pumb',{status:'not_updated',reason}),false);
@@ -216,3 +216,42 @@ for(const edit of [['16.12','08.11'],['Тільки готівковий обм�
 const {readCib}=await import('./robots-policy.mjs');
 await assert.rejects(readCib('https://example.invalid/robots.txt',1000),/Unexpected CIB URL/);
 console.log('Agroprosperis cash layouts and PUMB cash tab tests passed');
+
+const gridRow = cells => '<tr>'+cells.map(c=>'<td class="text-center">'+c+'</td>').join('')+'</tr>';
+const apGrid = '<table class="table s-exchange-page-table exchange-rates--table"><thead><tr>'+
+    '<th>Валюта</th><th class="hidden-xs">Код</th><!-- <th>Курс</th> --><th>купівля</th><th>продаж</th></tr></thead><tbody>'+
+    gridRow(['<img src="/img/usd.svg"> долар США','USD','45.22','45.59'])+gridRow(['євро','EUR','48.40','49.05'])+'</tbody></table>';
+const apFull = 'Курси валют на сьогодні, 16.12.2026 Курс валют для готівкових операцій '+apGrid+
+    ' Курс валют для карткових операцій '+apGrid.replace('45.22','45.33');
+const apExpected = {USD:{buy:45.22,sell:45.59},EUR:{buy:48.4,sell:49.05}};
+assert.deepEqual(parse('agroprosperis',apFull)?.data,apExpected);
+for(const [before,after] of [['45.22','–'],['USD','EUR'],['16.12','19.11'],['готівкових','карткових']])
+    assert.equal(parse('agroprosperis',apFull.replace(before,after)),null);
+const headerCib='Актуальний курс валют на 16.12.2026 <a class="header-exchange"><ul>'+
+    '<li><strong>USD</strong>45.10 / 45.60<sup>НБУ: 45.3275</sup></li>'+
+    '<li><strong>EUR</strong>48.70 / 49.20<sup>НБУ: 48.5583</sup></li></ul></a>';
+assert.deepEqual(parse('komin',headerCib).data,base);
+assert.equal(parse('komin',headerCib.replace('45.60','–')),null);
+assert.deepEqual(parse('komin',headerCib.replace('45.60','45.80')+cib).data,all);
+const altTabs = '<span class="currency-date">2026-12-16</span><div class="selector-item active">Відділення</div>'+
+    '<div class="selector-item">Для карток</div><div class="tabs"><div class="tab active">'+alt+'</div><div class="tab">'+alt.replace('45.6','45.9')+'</div></div>';
+assert.deepEqual(parse('altbank',altTabs)?.data,base);
+assert.equal(parse('altbank',altTabs.replace('2026-12-16','2026-11-23')),null);
+assert.equal(parse('altbank',altTabs.replace('Відділення','Інший тип')),null);
+const pivotRow = values=>'<div class="exchangeRates__row">'+values.map(value=>'<div class="exchangeRates__column"><p>'+value+'</p></div>').join('')+'</div>';
+const pivot = '<div class="exchangeRates__wrapper">'+pivotRow(['Валюта','Код','Купівля','Продаж','НБУ'])+
+    pivotRow(['Долар США','USD','45.10','45.60','45.33'])+pivotRow(['Євро','EUR','48.70','49.20','48.56'])+'</div>';
+assert.deepEqual(parse('pivdenny',pivot)?.data,base);
+assert.equal(parse('pivdenny',pivot.replace('Купівля','Код')),null);
+assert.equal(parse('pivdenny',pivot.replace('45.60','-')),null);
+assert.equal(parse('pivdenny',pivot+pivot.replace('45.10','45.00')),null);
+const lvRow = (cc,s,b)=>'<div class="ExchangeOnline_item__Pmf2h text-p2"><span>'+cc+'</span><p>'+s+'<svg><title>2</title></svg></p><p class="ExchangeOnline_up__xx">'+b+'<svg></svg></p></div>';
+const lv = '<div class="ExchangeOnline_exchange-online__content__8UPh5">'+lvRow('USD','45.4000','45.3000')+lvRow('EUR','48.8200','48.3700')+'</div>';
+assert.deepEqual(parse('lviv',lv)?.data,{USD:{buy:45.3,sell:45.4},EUR:{buy:48.37,sell:48.82}});
+assert.equal(parse('lviv',lv.replace('45.4000','45.2000')),null);
+const universalTable = 'Курси валют 16.12.26 <table><tbody><tr class="head"><td>Валюта</td><td>Купівля</td><td>Продаж</td><td>НБУ</td></tr>'+
+    gridRow(['USD','45.1','45.6','45.33'])+gridRow(['EUR','48.7','49.2','48.56'])+gridRow(['GBP','57','59','57.86'])+'</tbody></table>';
+assert.deepEqual(parse('universal',universalTable)?.data,{...base,GBP:all.GBP});
+assert.equal(parse('universal',universalTable.replace('45.6','–')),null);
+assert.equal(parse('industrial',ind.replace('Купівля','НБУ')),null);
+console.log('Seven bank layouts and quote direction tests passed');
