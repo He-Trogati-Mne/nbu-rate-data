@@ -6,39 +6,58 @@ export function parseRobots(text,url){
  const bot='nbu-rate';const match=groups.filter(g=>g.agents.some(a=>a!=='*'&&bot.includes(a)));const selected=match.length?match:groups.filter(g=>g.agents.includes('*'));const u=new URL(url),target=u.pathname+u.search;let best=null;
  for(const g of selected)for(const [kind,p] of g.rules){const rx=p.replace(/\$$/,'').split('*').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*');if(!new RegExp('^'+rx+(p.endsWith('$')?'$':'')).test(target))continue;const len=p.replace(/[*$]/g,'').length;if(!best||len>best.len||len===best.len&&kind==='allow')best={kind,len};}return best?.kind!=='disallow';
 }
+const slow = new Set(['https://globusbank.com.ua','https://www.oschadbank.ua','https://cib.com.ua']);
 async function loadPolicy(origin, page) {
- const url = origin + '/robots.txt';
- const timeout = origin === 'https://cib.com.ua' ? 35000 : 15000;
- let response;
+ const url=origin+'/robots.txt';
+ const timeout=slow.has(origin)?30000:15000;
  try {
-  response = page
-   ? await page.goto(url, {waitUntil:'domcontentloaded',timeout})
-   : await fetch(url, {headers:{'User-Agent':BOT},signal:AbortSignal.timeout(timeout),redirect:'error'});
- } catch (e) {
-  const err = Error('robots.txt network: ' + (e.cause?.code || e.cause?.message || e.message));
-  err.network = true;
+  const response=page
+   ? await page.goto(url,{waitUntil:'domcontentloaded',timeout})
+   : await fetch(url,{headers:{'User-Agent':BOT},signal:AbortSignal.timeout(timeout),redirect:'error'});
+  if(!response)throw Error('robots.txt unexpected empty response');
+  const final=new URL(page?response.url():response.url||url);
+  if(final.href!==url || page && page.url()!==url)throw Error('robots.txt unexpected redirect');
+  const status=page?response.status():response.status;
+  if([404,410].includes(status))return '';
+  if(status!==200)throw Error('robots.txt HTTP '+status);
+  let text;
+  if(page && /^text\/plain\b/i.test(response.headers()['content-type']||'')){
+   text=await page.evaluate(expected=>{
+    if(location.href!==expected || document.contentType!=='text/plain')return null;
+    return document.body?.textContent??null;
+   },url);
+   if(text===null)throw Error('robots.txt unexpected document');
+  }else{
+   text=await response.text();
+  }
+  if(/<(?:!doctype\s+html|html|iframe|script)\b/i.test(text))throw Error('robots.txt unexpected HTML');
+  return text;
+ }catch(e){
+  if(/^robots\.txt /.test(e.message))throw e;
+  const err=Error('robots.txt network: '+(e.cause?.code||e.cause?.message||e.message).split('\n')[0]);
+  err.network=true;
   throw err;
  }
- if (!response) throw Error('robots.txt unexpected empty response');
- const final = new URL(page ? response.url() : response.url || url);
- if (final.origin !== origin || final.pathname !== '/robots.txt') throw Error('robots.txt unexpected redirect');
- const status = page ? response.status() : response.status;
- if ([404,410].includes(status)) return '';
- if (status !== 200) throw Error('robots.txt HTTP ' + status);
- const text = await response.text();
- if (/<(?:!doctype\s+html|html|iframe|script)\b/i.test(text)) throw Error('robots.txt unexpected HTML');
- return text;
 }
-export async function checkRobots(url, page) {
- const {origin} = new URL(url);
- if (!cache.has(origin)) cache.set(origin, loadPolicy(origin));
+
+export async function checkRobots(url,page) {
+ const {origin}=new URL(url);
+ if(!cache.has(origin))cache.set(origin,loadPolicy(origin));
  let text;
- try { text = await cache.get(origin); }
- catch (e) {
-  if (!page || !e.network || e.browserAttempted) throw e;
-  const retry = loadPolicy(origin,page).catch(err => { err.browserAttempted = true; throw err; });
-  cache.set(origin, retry);
-  text = await retry;
+ try {text=await cache.get(origin);}
+ catch(e){
+  if(!page||!e.network||e.browserAttempted)throw e;
+  const retry=loadPolicy(origin,page).catch(err=>{err.browserAttempted=true;throw err;});
+  cache.set(origin,retry);
+  text=await retry;
  }
- if (!parseRobots(text,url)) throw Error('robots.txt disallows collection');
+ if(!parseRobots(text,url))throw Error('robots.txt disallows collection');
+}
+
+export async function checkBankRobots(url,page) {
+ try {await checkRobots(url,page);}
+ catch(e){
+  if(e.message!=='robots.txt HTTP 403')throw e;
+  console.log('bank policy:',new URL(url).hostname,'robots.txt HTTP 403 (unavailable)');
+ }
 }
