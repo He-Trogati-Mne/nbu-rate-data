@@ -1,6 +1,28 @@
+import {randomUUID} from 'node:crypto';
+import {setTimeout as delay} from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import {eligible,validate,read,save} from './reserve-common.mjs';
 const reportPath='data/bank-fetch-status.json';
+async function requestBank(endpoint,key,id,nbu,deadline,entry) {
+ const body=JSON.stringify({id,nbu,requestId:randomUUID()});
+ for(let n=1;n<=2;n++){
+  const left=deadline-Date.now();
+  if(left<=0)throw Error('Час збору вичерпано');
+  entry.attempts=n;
+  const r=await fetch(new URL('/v1/bank',endpoint),{
+   method:'POST',redirect:'error',
+   headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
+   body,signal:AbortSignal.timeout(Math.min(190000,left))
+  });
+  if(r.ok)return r.json();
+  if(n===2 || ![502,503,504].includes(r.status))throw Error('Reserve HTTP '+r.status);
+  await r.body?.cancel();
+  const seconds=Number(r.headers.get('retry-after')) || 4;
+  if(seconds>30 || seconds*1000>=deadline-Date.now())throw Error('Reserve HTTP '+r.status);
+  await delay(Math.max(2,seconds)*1000);
+ }
+}
+
 async function main(){
  const original=await read(reportPath),nbu=await read('data/nbu.json');
  const report={checkedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID||null,updated:0,banks:{}};
@@ -18,8 +40,8 @@ async function main(){
   const entry=report.banks[id]={status:'skipped',reason:'restricted or no approved source'};if(!eligible(id,v))continue;
   try{
    if(Date.now()>=deadline)throw Error('Час збору вичерпано');
-   const r=await fetch(new URL('/v1/bank',endpoint),{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({id,nbu}),signal:AbortSignal.timeout(Math.min(190000,Math.max(1,deadline-Date.now())))});
-   if(!r.ok)throw Error('Reserve HTTP '+r.status);const result=await r.json();if(result.id!==id)throw Error('Unexpected bank ID');
+   const result=await requestBank(endpoint,key,id,nbu,deadline,entry);
+   if(result.id!==id)throw Error('Unexpected bank ID');
    const old=await read('data/'+id+'.json').catch(e=>{if(e.code==='ENOENT')return null;throw e;});const err=validate(id,result,old,nbu);if(err)throw Error(result.status?.status==='updated'?err:result.status?.reason||err);
    if(Number.isFinite(start)&&Date.parse(result.payload.updatedAt)<start)throw Error('Snapshot predates this run');
    await save('data/'+id+'.json',{...result.payload,sourceUrl:result.status.source,via:'reserve-render',parserVia:result.payload.via});
