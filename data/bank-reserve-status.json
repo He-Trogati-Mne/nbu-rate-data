@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-17T07:00:51.373Z",
-  "runId": "49996394067",
-  "updated": 2,
+  "checkedAt": "2026-12-17T07:53:58.652Z",
+  "runId": "50004354629",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -24,11 +24,6 @@
       "reason": "https://ideabank.ua/uk: HTTP 403",
       "attempts": 1
     },
-    "industrial": {
-      "status": "not_updated",
-      "reason": "https://industrialbank.ua/ua: HTTP 403",
-      "attempts": 1
-    },
     "radabank": {
       "status": "updated",
       "reason": null,
@@ -38,11 +33,6 @@
     "altbank": {
       "status": "not_updated",
       "reason": "https://altbank.ua/: robots.txt HTTP 500",
-      "attempts": 1
-    },
-    "universal": {
-      "status": "not_updated",
-      "reason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": 1
     },
     "avangard": {
@@ -60,14 +50,23 @@
       "reason": "https://tc-bank.com/: HTTP 403",
       "attempts": 1
     },
+    "industrial": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "agroprosperis": {
-      "status": "not_updated",
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: немає повної перевіреної пари купівлі та продажу USD/EUR",
-      "attempts": 1
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     },
     "komin": {
       "status": "not_updated",

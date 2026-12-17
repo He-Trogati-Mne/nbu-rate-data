@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T07:00:42.026Z",
-  "runId": "49996394067",
+  "checkedAt": "2026-12-17T07:53:53.381Z",
+  "runId": "50004354629",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,12 +26,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "industrial": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
     "grant": {
       "status": "updated",
       "primaryReason": "https://www.grant.ua/ua/private/currency/: немає повної перевіреної пари купівлі та продажу USD/EUR",
@@ -50,6 +44,12 @@
         "EUR"
       ],
       "rateDate": null
+    },
+    "industrial": {
+      "status": "not_updated",
+      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "mtb": {
       "status": "updated",
@@ -79,10 +79,10 @@
       "reason": "Render collector"
     },
     "universal": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
-      "reason": "Render collector"
+      "reason": "Source access restricted; no retry"
     },
     "mib": {
       "status": "not_updated",
@@ -96,19 +96,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "agroprosperis": {
-      "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: немає повної перевіреної пари купівлі та продажу USD/EUR",
-      "attempts": [
-        {
-          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-          "http": 200,
-          "tables": 1,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -120,6 +107,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
