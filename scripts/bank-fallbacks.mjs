@@ -113,6 +113,7 @@ async function main(){
      original.banks[id]={...entry};report.updated++;continue;
     }
    }
+   if(primary.collector==='render'){entry.status='delegated';entry.reason='Render collector';continue;}
    if(/HTTP (?:401|403|429)|robots\.txt/i.test(primary.reason||'')){
     entry.reason=/robots\.txt (?:HTTP 5|network|unexpected)/i.test(primary.reason)
       ?'Could not verify robots.txt':'Source access restricted; no retry';
