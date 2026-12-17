@@ -6,10 +6,10 @@ export function parseRobots(text,url){
  const bot='nbu-rate';const match=groups.filter(g=>g.agents.some(a=>a!=='*'&&bot.includes(a)));const selected=match.length?match:groups.filter(g=>g.agents.includes('*'));const u=new URL(url),target=u.pathname+u.search;let best=null;
  for(const g of selected)for(const [kind,p] of g.rules){const rx=p.replace(/\$$/,'').split('*').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*');if(!new RegExp('^'+rx+(p.endsWith('$')?'$':'')).test(target))continue;const len=p.replace(/[*$]/g,'').length;if(!best||len>best.len||len===best.len&&kind==='allow')best={kind,len};}return best?.kind!=='disallow';
 }
-const slow = new Set(['https://globusbank.com.ua','https://www.oschadbank.ua','https://cib.com.ua']);
+const slow = new Set(['https://globusbank.com.ua','https://cib.com.ua']);
 async function loadPolicy(origin, page) {
  const url=origin+'/robots.txt';
- const timeout=slow.has(origin)?30000:15000;
+ const timeout=origin==='https://cib.com.ua' && !page ? 42000 : slow.has(origin)?30000:15000;
  try {
   const response=page
    ? await page.goto(url,{waitUntil:'domcontentloaded',timeout})
@@ -60,4 +60,50 @@ export async function checkBankRobots(url,page) {
   if(e.message!=='robots.txt HTTP 403')throw e;
   console.log('bank policy:',new URL(url).hostname,'robots.txt HTTP 403 (unavailable)');
  }
+}
+
+// Oschad sometimes redirects a document to itself. Keep the two requests in
+// one short-lived HTTP session, without a browser navigation or CDP body reads.
+export async function readOschadPage(url, requestClient) {
+ if (url!=='https://www.oschadbank.ua/currency-rate') throw Error('Unexpected Oschad URL');
+ const client=requestClient ?? (await import('playwright').catch(e=>{
+  if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;
+  return {};
+ })).request;
+ if(!client){
+  await checkRobots(url);
+  const result=await fetch(url,{headers:{'User-Agent':BOT},redirect:'error',signal:AbortSignal.timeout(30000)});
+  if(!result.ok)throw Error('HTTP '+result.status);
+  return result.text();
+ }
+ const session=await client.newContext({userAgent:BOT,extraHTTPHeaders:{'Accept-Language':'uk-UA,uk;q=0.9'}});
+ const deadline=Date.now()+65000;
+ async function read(target,policy=false) {
+  for(let hop=0;hop<=3;hop++) {
+   const timeout=Math.min(30000,deadline-Date.now());
+   if(timeout<=0)throw Error('Oschad timeout');
+   const response=await session.get(target,{timeout,maxRedirects:0});
+   const status=response.status();
+   if([301,302,303,307,308].includes(status)){
+    const path=response.headers().location;
+    if(!path || new URL(path,target).href!==target)throw Error('unexpected redirect');
+    continue;
+   }
+   if(policy && [404,410].includes(status))return '';
+   if(status!==200)throw Error('HTTP '+status);
+   return response.text();
+  }
+  throw Error('redirect limit exceeded');
+ }
+ try {
+  let policy;
+  try {policy=await read(new URL('/robots.txt',url).href,true);}
+  catch(e){
+   const reason=e.message.split('\n')[0];
+   throw Error('robots.txt '+(/^(HTTP |unexpected )/.test(reason)?'':'network: ')+reason);
+  }
+  if(/<[^>]+>/.test(policy) || (policy.trim() && !/^\s*User-agent\s*:/im.test(policy)))throw Error('robots.txt unexpected document');
+  if(!parseRobots(policy,url))throw Error('robots.txt disallows collection');
+  return await read(url);
+ }finally{await session.dispose();}
 }
