@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-17T07:53:58.652Z",
-  "runId": "50004354629",
-  "updated": 3,
+  "checkedAt": "2026-12-17T08:23:58.798Z",
+  "runId": "50009164331",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -49,24 +49,6 @@
       "status": "not_updated",
       "reason": "https://tc-bank.com/: HTTP 403",
       "attempts": 1
-    },
-    "industrial": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "sky": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     },
     "komin": {
       "status": "not_updated",
