@@ -178,7 +178,7 @@ async function main(){
     if(report.stages.banks.status==='finished')await stage('bank_fallbacks','bank-fallbacks.mjs',{NBU_UPDATE_STARTED:started},8);
     if(!diagnostic && (remote.length || process.env.NBU_REMOTE_RESERVE==='1')){
       const local = await maybe('data/bank-fetch-status.json');
-      const retry = ['oschad','globus','credit-agricole'].filter(id => {
+      const retry = ['oschad','komin','pumb','globus','credit-agricole'].filter(id => {
         const b=local?.banks?.[id];
         return b?.status==='not_updated' && temporaryFailure(b.reason);
       });
