@@ -59,7 +59,7 @@ export function usableRates(data) {
 }
 
 export const widgetBanks = new Set([
-    'poltava', 'altbank', 'asvio', 'industrial', 'komin', 'mib',
+    'credit-agricole', 'globus', 'poltava', 'altbank', 'asvio', 'industrial', 'komin', 'mib',
     'ukrgas', 'raif', 'pumb', 'radabank', 'universal', 'trust-capital',
     'grant', 'lviv', 'vostok', 'family', 'avangard', 'idea'
 ]);
@@ -152,7 +152,16 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
     }
     const text = stripHtmlTags(html);
     let m;
-    if (id === 'vostok') {
+    if (id === 'globus') {
+        const cash = text.match(/Курси валют\s+(?:Детальніше\s+)?Готівкові\s+Карткові\s+(.{1,420}?)(?=\s+UAH\b|Новини|$)/i);
+        if (!cash) return null;
+        rows(cash[1],/(?:^|\s)(USD|EUR|GBP|PLN)\s+(\d{1,3}(?:[.,]\d+)?)\s*\/\s*(\d{1,3}(?:[.,]\d+)?)(?=\s|$)/gi);
+    } else if (id === 'credit-agricole') {
+        const first=text.match(/Готівкові операції\s+Карткові операції.{0,240}?Дата:\s*(\d\d\.\d\d\.\d{4})\s+Валюта Купівля Продаж НБУ\s+(.{1,650}?)(?=Дата:|Період:|$)/i);
+        if (!first) return null;
+        setDate(displayDate(first[1]));
+        rows(first[2],/(?:^|\s)(USD|EUR|GBP|PLN)\*?\s+([\d.,]+)\s+([\d.,]+)\s+[\d.,]+(?=\s|$)/gi);
+    } else if (id === 'vostok') {
         const block = vstQuotes(html,now);
         if (!block) return null;
         setDate(block.date);
