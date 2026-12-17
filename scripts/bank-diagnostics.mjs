@@ -1,3 +1,4 @@
+import {checkRobots,BOT} from './robots-policy.mjs';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 
 const banks = {
@@ -13,7 +14,7 @@ const banks = {
   komin: 'https://cib.com.ua/uk/converter-valut',
   industrial: 'https://industrialbank.ua/ua',
   asvio: 'https://asviobank.ua/',
-  vostok: 'https://vstbank.ua/',
+  vostok: 'https://my.vstbank.ua/Home/Contacts',
   mtb: 'https://mtb.ua/currency',
   'credit-dnipro': 'https://creditdnepr.com.ua/currency',
   procredit: 'https://procreditbank.com.ua/kursi-valyut',
@@ -32,7 +33,7 @@ const sampleSources = {
   sense: ['https://sensebank.ua/currency-exchange', ['https://sensebank.ua/api/currency/archive']],
   'a-bank': ['https://a-bank.com.ua/', ['https://a-bank.com.ua/backend/api/v1/rates', 'https://a-bank.com.ua/backend/api/v1/legal/rates']],
   tas: ['https://tascombank.ua/', ['https://tascombank.ua/api/currencies/v2']],
-  vostok: ['https://vstbank.ua/', ['https://vstbank.ua/api/api/GetCurrencyRates']],
+  vostok: ['https://my.vstbank.ua/Home/Contacts', []],
   procredit: ['https://procreditbank.com.ua/kursi-valyut', ['https://procreditbank.com.ua/api/v1/currency/last', 'https://procreditbank.com.ua/api/v1/currency']],
   sky: ['https://sky.bank/uk/currency', ['https://api.sky.bank/currency/get-offices-currency-rates', 'https://api.sky.bank/currency/get-card-currency-rates']],
   pravex: ['https://www.intesasanpaolobank.ua/kursy-valyut', []],
@@ -93,7 +94,7 @@ try {
     const endpoints = sampleSources[id]?.[1] ?? [];
     const host = new URL(url).hostname.replace(/^www\./, '');
     const entry = {id,source:url,status:null,finalUrl:null,currencyText:false,rateText:false,endpoints:[],api:[],tables:[],textLines:[],errors:[]};
-    const context = await browser.newContext({locale:'uk-UA',timezoneId:'Europe/Kyiv'});
+    const context = await browser.newContext({userAgent:BOT,locale:'uk-UA',timezoneId:'Europe/Kyiv'});
     const page = await context.newPage();
     const pending = new Set();
     const seen = new Set();
@@ -139,6 +140,7 @@ try {
       pending.add(task); task.finally(()=>pending.delete(task));
     });
     try {
+      await checkRobots(url,page);
       const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
       entry.status=response?.status() ?? null;
       const final = new URL(page.url());
