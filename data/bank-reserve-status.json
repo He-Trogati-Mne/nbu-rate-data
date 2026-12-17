@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-17T15:24:49.739Z",
-  "runId": "50087268274",
-  "updated": 4,
+  "checkedAt": "2026-12-17T16:18:06.089Z",
+  "runId": "50098245722",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -45,17 +45,21 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
-    "pumb": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://about.pumb.ua/info/currency_converter"
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
-    "sky": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",
