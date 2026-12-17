@@ -1,4 +1,4 @@
-name: NBU Rate — оновлення даних
+name: Курс НБУ — оновлення даних
 on:
   schedule:
     - cron: '13,43 * * * *'
@@ -32,6 +32,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
+    permissions:
+      contents: write
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 210
     steps:
@@ -55,6 +58,7 @@ jobs:
           python scripts/fetch-cities.py --self-test
           node scripts/city-unex.mjs --self-test
           node scripts/reserve-merge.mjs --self-test
+          node --check scripts/cloudflare-reserve.mjs
           node scripts/exchanger-catalog.mjs --self-test
           node scripts/backfill-missing-nbu.mjs --self-test
       - name: Встановлення Chromium
