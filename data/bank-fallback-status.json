@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T16:18:06.042Z",
-  "runId": "50098245722",
+  "checkedAt": "2026-12-17T20:00:55.096Z",
+  "runId": "50144118888",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -48,10 +48,19 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "altbank": {
       "status": "delegated",
@@ -96,6 +105,6 @@
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
+  "updated": 2,
   "total": 14
 }
