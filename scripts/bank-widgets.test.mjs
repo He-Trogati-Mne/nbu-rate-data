@@ -101,11 +101,11 @@ const config={RESERVE_API_URL:'https://collector.invalid',RESERVE_API_KEY:'x'.re
 const ready=async (url,opts)=>{
     assert.equal(url.pathname,'/v1/ready');
     assert.equal(opts.redirect,'error');
-    return Response.json({version:6,ready:true});
+    return Response.json({version:7,ready:true});
 };
 assert.deepEqual(await planCollectors({}),[]);
-assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'raif,pumb,komin,mib,industrial,universal'},ready),['raif']);
-assert.equal((await planCollectors(config,ready)).length,9);
+assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'raif,pumb,komin,mib,industrial,universal,trust-capital'},ready),['raif']);
+assert.equal((await planCollectors(config,ready)).length,8);
 assert.equal(eligible('pumb',{status:'not_updated',collector:'render'}),true);
 for (const reason of ['HTTP 403','HTTP 429','robots.txt disallows collection']) {
     assert.equal(eligible('pumb',{status:'not_updated',reason}),false);
@@ -255,3 +255,37 @@ assert.deepEqual(parse('universal',universalTable)?.data,{...base,GBP:all.GBP});
 assert.equal(parse('universal',universalTable.replace('45.6','–')),null);
 assert.equal(parse('industrial',ind.replace('Купівля','НБУ')),null);
 console.log('Seven bank layouts and quote direction tests passed');
+
+const archiveTC = entries => '<table id="comCurrencyRatePager_1"><tr><th>Дата</th><th>Валюта</th><th>Купівля</th><th>Продаж</th><th>НБУ</th></tr>'+
+    entries.map(gridRow).join('')+'</table>';
+const tcOld = [['15.12.2026','USD','45.20','45.55','45.22'],['15.12.2026','EUR','49','49.7','48.76']];
+const tcCurrent = [['16.12.2026','USD','45.100000','45.600000','45.327500'],['16.12.2026','EUR','48.7','49.2','48.558300']];
+const tcFixture = archiveTC([tcCurrent[1],...tcOld,tcCurrent[0]]);
+assert.deepEqual(parse('trust-capital',tcFixture),{data:base,rateType:'bank_buy_sell',rateDate:'2026-12-16'});
+for(const quotes of [
+    [...tcOld,tcCurrent[0]], [...tcOld,tcCurrent[1]],
+    [...tcCurrent,['16.12.2026','EUR','49','50','48.55']],
+    tcCurrent.map((r,i)=>i?r:[...r.slice(0,2),'0','0','45.3']),
+    tcCurrent.map(r=>['17.12.2026',...r.slice(1)]),
+    tcCurrent.map(r=>['01.12.2026',...r.slice(1)]),
+]) assert.equal(parse('trust-capital',archiveTC(quotes)),null);
+assert.equal(parse('trust-capital',tcFixture.replace('Продаж','НБУ')),null);
+assert.equal(parse('trust-capital',tcFixture+tcFixture),null);
+const lvMain='Онлайн курс валют USD 45.1000 45.6000 EUR 48.7000 49.2000 Онлайн курс - це курс для онлайн операцій';
+assert.deepEqual(parse('lviv',lvMain+' '+lv)?.data,base);
+assert.equal(parse('lviv',lvMain.replace('45.1000','46.1000')),null);
+assert.equal(parse('lviv',lvMain.replace('49.2000','–')),null);
+const {scheduledRetries}=await import('./reserve-common.mjs');
+const offline={status:'not_updated',reason:'fetch failed'};
+const failures={
+    sky:offline, 'trust-capital':{...offline,reason:'ETIMEDOUT'},unknown:offline,
+    raif:{...offline,collector:'render'},pumb:{...offline,status:'updated'},
+    idea:{...offline,reason:'HTTP 403'},mib:{...offline,reason:'robots.txt disallows collection'},
+    lviv:{...offline,fallback:{attempts:[{http:429}]}},
+    altbank:{...offline,reason:'robots.txt HTTP 500'},
+    industrial:{...offline,reason:'no verified rates'}
+};
+assert.deepEqual(scheduledRetries(failures),['sky','trust-capital']);
+assert.deepEqual(scheduledRetries(failures,'sky,raif'),['sky']);
+assert.deepEqual(scheduledRetries({}),[]);
+console.log('TC archive, Bank Lviv online quotes and scheduled recovery passed');
