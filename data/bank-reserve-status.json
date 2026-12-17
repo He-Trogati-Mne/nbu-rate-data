@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T08:23:58.798Z",
-  "runId": "50009164331",
+  "checkedAt": "2026-12-17T09:05:42.867Z",
+  "runId": "50016221002",
   "updated": 2,
   "banks": {
     "raif": {
@@ -49,6 +49,18 @@
       "status": "not_updated",
       "reason": "https://tc-bank.com/: HTTP 403",
       "attempts": 1
+    },
+    "industrial": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",
