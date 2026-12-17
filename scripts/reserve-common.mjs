@@ -1,10 +1,10 @@
 import fs from 'node:fs/promises';
 export const sources=JSON.parse(await fs.readFile(new URL('../reserve/bank-sources.json',import.meta.url),'utf8'));
 const assignedBanks = [
- 'radabank','trust-capital','raif',
+ 'radabank','raif',
  'idea','pivdenny','lviv','avangard','family','altbank'
 ];
-export const readyVersion=6;
+export const readyVersion=7;
 export async function planCollectors(env=process.env, request=fetch){
  const {RESERVE_API_URL:url,RESERVE_API_KEY:key}=env;
  if(!url || !key || key.length<32)return [];
@@ -28,6 +28,13 @@ export const restricted=s=>/robots\.txt (?:disallows|unexpected|HTTP)|\b(?:401|4
 export const eligible=(id,v)=>Object.hasOwn(sources,id)&&sources[id].length>0&&v?.status!=='updated'&&!restricted(v?.reason)&&!restricted(v?.reserve?.reason)&&!v?.fallback?.attempts?.some(a=>[401,403,429].includes(a.http)||restricted(a.reason));
 export const temporaryFailure = s => !restricted(s) &&
  /robots\.txt network:|timeout|timed out|ERR_(?:CONNECTION_(?:TIMED_OUT|RESET|CLOSED)|NAME_NOT_RESOLVED)|ETIMEDOUT|ENOTFOUND|ECONNRESET|EAI_AGAIN|ERR_CERT_|fetch failed|Network\.getResponseBody|Protocol error/i.test(s||'');
+export function scheduledRetries(banks, filter='') {
+ const allowed=new Set(filter.split(',').map(s=>s.trim()).filter(Boolean));
+ return Object.entries(banks||{}).filter(([id,b])=>
+  b?.status==='not_updated' && b.collector!=='render' && (!allowed.size || allowed.has(id)) &&
+  eligible(id,b) && temporaryFailure(b.reason)
+ ).map(([id])=>id);
+}
 export const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
 export async function save(p,v){await fs.writeFile(p+'.reserve-tmp',JSON.stringify(v,null,2)+'\n');await fs.rename(p+'.reserve-tmp',p);}
 export function validate(id,result,old,nbu,now=Date.now()){
