@@ -82,7 +82,10 @@ function protect(file,old,next) {
 }
 async function stage(name,script,env={},minutes=5,args=[]){
   const begin=Date.now();console.log(`\n=== ${name} ===`);
-  const childEnv={...process.env};for(const k of ['NBU_FETCH_MODE','NBU_BANK_IDS','NBU_BANK_STATUS_FILE','NBU_CRYPTO_PROVIDERS','NBU_CRYPTO_BACKFILL_PAGES'])delete childEnv[k];Object.assign(childEnv,env);
+  const childEnv={...process.env};
+  delete childEnv.ACTIONS_ID_TOKEN_REQUEST_URL;
+  delete childEnv.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+  for(const k of ['NBU_FETCH_MODE','NBU_BANK_IDS','NBU_BANK_STATUS_FILE','NBU_CRYPTO_PROVIDERS','NBU_CRYPTO_BACKFILL_PAGES'])delete childEnv[k];Object.assign(childEnv,env);
   const result=await new Promise(resolve=>{
     const child=spawn(script.endsWith('.py')?(process.env.NBU_PYTHON || (process.platform==='win32'?'python':'python3')):process.execPath,[`scripts/${script}`,...args],{env:childEnv,stdio:'inherit',detached:process.platform!=='win32'});
     let timedOut=false;const timer=setTimeout(()=>{timedOut=true;try{if(process.platform!=='win32')process.kill(-child.pid,'SIGKILL');else child.kill('SIGKILL');}catch{}},minutes*60000);
@@ -187,6 +190,18 @@ async function main(){
       },15);
       else report.stages.bank_reserve={status:'skipped',reason:'Primary bank stages did not finish'};
     }
+    if(!diagnostic && process.env.GITHUB_ACTIONS === 'true' &&
+       report.stages.banks?.status === 'finished' && report.stages.bank_fallbacks?.status === 'finished'){
+      const begin=Date.now();
+      let result='ERROR';
+      try {
+        const {cloudflareReserve}=await import('./cloudflare-reserve.mjs');
+        result=await cloudflareReserve(started);
+      } catch { /* Do not print request URLs or bearer credentials. */ }
+      report.stages.bank_cloudflare={status:result==='UPDATED'?'finished':
+        /^(SKIPPED_|ALREADY_UPDATED)/.test(result)?'skipped':'error',result,seconds:Math.round((Date.now()-begin)/1000)};
+      console.log('Cloudflare / komin:',result);
+    }
     if(!diagnostic&&process.env.NBU_EXCHANGER_CATALOG==='1')await stage('exchanger_catalog','exchanger-catalog.mjs',{},35);
     await stage('stocks','fetch-stocks.mjs',{NBU_STOCK_BACKFILL:process.env.NBU_STOCK_BACKFILL==='1'?'1':'0'},6);
     await stage('extras_and_nbu_history','fetch.js',{NBU_FETCH_MODE:'extras'},5);
@@ -231,6 +246,7 @@ async function main(){
   lines.push('','### Резервні парсери');
   for(const [id,b] of Object.entries(report.sources['bank-fallback-status']?.value?.banks||{}))lines.push(`- ${id}: ${b.status} — ${b.attempts?.map(a=>`${a.url}: ${a.http??''} ${a.status}${a.reason?' '+a.reason:''}`).join('; ')||b.reason||''}`);
   const stocks=report.sources['stocks-status']?.value;if(stocks)lines.push('',`### Акції: нові ${stocks.updated}, без змін ${stocks.unchanged??0}, старі джерела ${stocks.older??0}, помилки ${Object.keys(stocks.errors||{}).length}`);
+  if(report.stages.bank_cloudflare)lines.push('', 'Cloudflare / komin: '+report.stages.bank_cloudflare.result);
   const reserve=report.sources['bank-reserve-status'];
   if(report.stages.bank_reserve&&reserve?.current)lines.push('',`### Render: оновлено ${reserve.value.updated??0} банків`);
   const exchangers=report.sources['exchanger-catalog-status'];
