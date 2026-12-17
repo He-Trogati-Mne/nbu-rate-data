@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T10:29:27.376Z",
-  "runId": "50031415546",
+  "checkedAt": "2026-12-17T12:06:17.240Z",
+  "runId": "50048393139",
   "updated": 2,
   "banks": {
     "raif": {
@@ -45,11 +45,6 @@
       "reason": "https://www.fbank.com.ua/: HTTP 403",
       "attempts": 1
     },
-    "trust-capital": {
-      "status": "not_updated",
-      "reason": "https://tc-bank.com/: HTTP 403",
-      "attempts": 1
-    },
     "industrial": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -59,6 +54,10 @@
       "reason": "restricted or no approved source"
     },
     "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },

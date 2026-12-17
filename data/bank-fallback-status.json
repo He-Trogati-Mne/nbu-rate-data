@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T10:29:27.343Z",
-  "runId": "50031415546",
+  "checkedAt": "2026-12-17T12:06:17.211Z",
+  "runId": "50048393139",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -84,10 +84,10 @@
       "reason": "Render collector"
     },
     "trust-capital": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
+      "status": "not_updated",
+      "primaryReason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": [],
-      "reason": "Render collector"
+      "reason": "Source access restricted; no retry"
     },
     "komin": {
       "status": "not_updated",
