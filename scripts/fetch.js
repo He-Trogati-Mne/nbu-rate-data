@@ -2,7 +2,7 @@ import {
     BANK_CURRENCIES, stripHtmlTags, strictNumber, validDate, pageDate, sourceDate,
     isFreshDate, usableRates, putPair, parseBankWidget, widgetBanks
 } from './bank-widgets.mjs';
-import {checkBankRobots as checkRobots,BOT} from './robots-policy.mjs';
+import {checkBankRobots as checkRobots,BOT,readOschadPage} from './robots-policy.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -99,8 +99,8 @@ async function saveMono() {
 /* ─────────────── Official Bank APIs and Websites ─────────────── */
 
 const OFFICIAL_BANK_SOURCES = [
-    { id: 'oschad',          urls: ['https://www.oschadbank.ua/msb/currency-rate', 'https://www.oschadbank.ua/currency-rate'] },
-    { id: 'pumb',            urls: ['https://about.pumb.ua/', 'https://about.pumb.ua/info/currency_converter', 'https://www.pumb.ua/purchase_currency'] },
+    { id: 'oschad',          urls: ['https://www.oschadbank.ua/currency-rate'] },
+    { id: 'pumb',            urls: ['https://www.pumb.ua/purchase_currency'] },
     { id: 'raif',            urls: ['https://raiffeisen.ua/currency', 'https://raiffeisen.ua/en/currency?show=1'] },
     { id: 'ukrsib',          urls: ['https://ukrsibbank.com/currency-cash/', 'https://ukrsibbank.com/'] },
     { id: 'sense',           urls: ['https://sensebank.ua/currency-exchange', 'https://sensebank.ua/'] },
@@ -325,7 +325,7 @@ function parseDedicatedBankHtml(id, html, anchors, isPlain = false) {
 }
 
 function publishedBankDate(id, html) {
-    if (!['polikom', 'komin', 'oschad', 'pivdenny'].includes(id)) return null;
+    if (!['polikom', 'komin', 'pivdenny'].includes(id)) return null;
     const plain = stripHtmlTags(html);
     const re = id === 'polikom'
         ? /Курс\s+валют\s+для\s+готівкових\s+операцій\s+від\s+(\d{2})\.(\d{2})\.(\d{4})/i
@@ -408,7 +408,7 @@ function bankPageRates(id, html, anchors, isPlain = false) {
         Object.entries(officialText).every(([cc,r])=>r.buy<r.sell && anchors[cc]>0) ? officialText : null;
     if (officialText) return officialText;
     const table = isPlain ? null : parseBankTablesWithHeaders(html, anchors);
-    if (['oschad','ukrsib','mtb'].includes(id)) return table;
+    if (['ukrsib','mtb'].includes(id)) return table;
     return table || parseOfficialBankHtml(html, anchors, isPlain);
 }
 
@@ -655,8 +655,14 @@ async function saveOfficialBanks() {
         const pageErrors = [];
         for (const url of bank.urls) {
             try {
-                await checkRobots(url);
-                const html = await fetchText(url, ['komin','globus','oschad'].includes(bank.id) ? 30000 : 15000);
+                let html;
+                if (bank.id === 'oschad') {
+                    // The retail tables are server-rendered. Do not navigate a tab that reloads itself.
+                    html = await readOschadPage(url);
+                } else {
+                    await checkRobots(url);
+                    html = await fetchText(url, ['komin','globus'].includes(bank.id) ? 30000 : 15000);
+                }
                 hadAccessiblePage = true;
                 if (widgetBanks.has(bank.id)) {
                     const parsed = parseBankWidget(bank.id, html, anchors);
@@ -678,7 +684,7 @@ async function saveOfficialBanks() {
         }
         error = hadForbiddenPage ? pageErrors.at(-1) : hadAccessiblePage ? 'Сторінку завантажено, але курси не розпізнані' : (pageErrors.join('; ') || error);
         statuses[bank.id] = { status: 'not_updated', reason: statuses[bank.id]?.reason || error };
-        if (!hadForbiddenPage) pendingPlaywright.push({ ...bank, urls: bank.urls.filter(u => u !== apiPath) });
+        if (!hadForbiddenPage && bank.id !== 'oschad') pendingPlaywright.push({ ...bank, urls: bank.urls.filter(u => u !== apiPath) });
         else console.log(`bank    : ${bank.id} → ${error}, старий JSON збережено`);
     });
 
@@ -699,7 +705,7 @@ async function saveOfficialBanks() {
                         for (const url of bank.urls) {
                             try {
                                 await checkRobots(url, page);
-                                const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: ['altbank','komin','oschad','globus'].includes(bank.id) ? 35000 : 22000 });
+                                const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: ['altbank','komin','globus'].includes(bank.id) ? 35000 : 22000 });
                                 if (!response || !response.ok()) {
                                     error = `${url}: HTTP ${response?.status() ?? 'unknown'}`;
                                     if([401,403,429].includes(response?.status()))break;
@@ -1117,3 +1123,4 @@ if (mode === 'banks') {
     throw new Error(`Невідомий режим: ${mode}`);
 }
 console.log('Завершено.');
+
