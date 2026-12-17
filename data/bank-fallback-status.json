@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T15:10:49.125Z",
-  "runId": "50084287201",
+  "checkedAt": "2026-12-17T15:24:49.687Z",
+  "runId": "50087268274",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -47,6 +47,12 @@
       "rateType": "cash",
       "rateDate": null
     },
+    "pumb": {
+      "status": "not_updated",
+      "primaryReason": "https://about.pumb.ua/info/currency_converter: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "radabank": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -89,6 +95,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms",
@@ -97,5 +109,5 @@
     }
   },
   "updated": 1,
-  "total": 14
+  "total": 16
 }
