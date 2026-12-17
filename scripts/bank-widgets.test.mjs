@@ -101,7 +101,7 @@ const config={RESERVE_API_URL:'https://collector.invalid',RESERVE_API_KEY:'x'.re
 const ready=async (url,opts)=>{
     assert.equal(url.pathname,'/v1/ready');
     assert.equal(opts.redirect,'error');
-    return Response.json({version:4,ready:true});
+    return Response.json({version:5,ready:true});
 };
 assert.deepEqual(await planCollectors({}),[]);
 assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'raif,pumb,komin,mib'},ready),['raif']);
@@ -194,3 +194,25 @@ await checkSession([[robotsUrl,500]],/HTTP 500/);
 await checkSession([allowed,[osUrl,403]],/HTTP 403/);
 await checkSession([allowed,...Array(4).fill([osUrl,302,osUrl])],/redirect limit/);
 console.log('Retail rates, safe redirects and incomplete responses passed');
+
+const apCash = 'Курси валют на сьогодні, 16.12.2026 Курс валют для готівкових операцій '+
+    'Валюта Код купівля продаж долар США USD 45.10 45.60 євро EUR 48.70 49.20 Відділення банку';
+const apOther = ' Курс валют для карткових операцій Валюта купівля продаж долар США 43 44 євро 46 47';
+const compact = apCash.replace(' Код','').replace(' USD','').replace(' EUR','').replaceAll('.',',').replace('16,12,2026','16.12.2026');
+for(const block of [apCash,compact]) {
+    assert.deepEqual(parse('agroprosperis',block+apOther),{data:base,rateDate:'2026-12-16',rateType:'cash'});
+    assert.equal(parse('agroprosperis',block.replace(/48[.,]70 49[.,]20/,'– –')+apOther),null);
+    assert.equal(parse('agroprosperis',block.replace('16.12','07.11')+apOther),null);
+    assert.equal(parse('agroprosperis',block.replace('купівля продаж','продаж купівля')+apOther),null);
+}
+assert.equal(parse('agroprosperis',apCash.replace('USD','EUR')),null);
+const pumbTable = rows => '<table><tr><th>Пара валют</th><th>Купівля</th><th>Продаж</th></tr>'+
+    Object.entries(rows).map(([cc,p])=>'<tr><td>'+cc+'—UAH</td><td>'+p.buy+'</td><td>'+p.sell+'</td></tr>').join('')+'</table>';
+const pumbPage = '<input placeholder="16.12.2026" data-currency-date><a href="#single-page-rate-1">Тільки готівковий обмін</a>'+
+    '<div id="single-page-rate-1">'+pumbTable(all)+'</div><div id="single-page-rate-2">'+pumbTable({USD:{buy:43,sell:44},EUR:{buy:46,sell:47}})+'</div>';
+assert.deepEqual(parse('pumb',pumbPage),{data:all,rateType:'cash',rateDate:'2026-12-16'});
+for(const edit of [['16.12','08.11'],['Тільки готівковий обмін','Комерційний курс'],['USD—UAH','USD—EUR'],['Купівля','НБУ'],[pumbTable(all),'']])
+    assert.equal(parse('pumb',pumbPage.replace(...edit)),null);
+const {readCib}=await import('./robots-policy.mjs');
+await assert.rejects(readCib('https://example.invalid/robots.txt',1000),/Unexpected CIB URL/);
+console.log('Agroprosperis cash layouts and PUMB cash tab tests passed');
