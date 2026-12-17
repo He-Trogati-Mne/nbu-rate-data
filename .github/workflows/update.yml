@@ -4,14 +4,6 @@ on:
     - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
-      cib_retry:
-        description: 'Комінбанк — додаткова спроба на macOS після тайм-ауту (з публікацією)'
-        type: boolean
-        default: false
-      cf_auth_test:
-        description: 'Перевірити лише авторизацію Cloudflare (без збору та публікації)'
-        type: boolean
-        default: false
       history:
         description: 'Додатковий прохід історії НБУ та криптовалют'
         type: boolean
@@ -39,31 +31,7 @@ concurrency:
   group: nbu-data-writer
   cancel-in-progress: false
 jobs:
-  cf_auth_test:
-    if: github.event_name == 'workflow_dispatch' && inputs.cf_auth_test && github.repository == 'He-Trogati-Mne/nbu-rate-data' && github.ref == 'refs/heads/main' && github.actor_id == '84377914' && github.triggering_actor == 'He-Trogati-Mne'
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Перевірка авторизації Cloudflare
-        env:
-          CF_JWKS_KEY: ${{ secrets.CF_JWKS_KEY }}
-        run: node scripts/cloudflare-reserve.mjs --test-auth
   update:
-    outputs:
-      cib_revision: ${{ steps.cib.outputs.revision }}
-    if: github.event_name == 'schedule' || !inputs.cf_auth_test
-    permissions:
-      contents: write
-      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 210
     steps:
@@ -87,7 +55,6 @@ jobs:
           python scripts/fetch-cities.py --self-test
           node scripts/city-unex.mjs --self-test
           node scripts/reserve-merge.mjs --self-test
-          node --check scripts/cloudflare-reserve.mjs
           node scripts/exchanger-catalog.mjs --self-test
           node scripts/backfill-missing-nbu.mjs --self-test
       - name: Встановлення Chromium
@@ -98,7 +65,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Оновлення всіх джерел
         env:
-          CF_JWKS_KEY: ${{ github.repository == 'He-Trogati-Mne/nbu-rate-data' && github.ref == 'refs/heads/main' && github.actor_id == '84377914' && github.triggering_actor == 'He-Trogati-Mne' && secrets.CF_JWKS_KEY || '' }}
           HISTORY: ${{ inputs.history && '1' || '0' }}
           NBU_ARCHIVE_IMPORT: ${{ inputs.archive || 'none' }}
           NBU_STOCK_BACKFILL: ${{ inputs.stock_backfill && '1' || '0' }}
@@ -147,42 +113,4 @@ jobs:
           git add -- 'data/*.json' 'data/**/*.json'
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "data: оновлення $(date -u +%FT%TZ)"
-          git push origin HEAD:main
-      - name: Перевірка тайм-ауту Комінбанку
-        id: cib
-        if: >-
-          github.ref == 'refs/heads/main' && github.repository == 'He-Trogati-Mne/nbu-rate-data' &&
-          github.actor_id == '84377914' && github.triggering_actor == 'He-Trogati-Mne' &&
-          ((github.event_name == 'workflow_dispatch' && inputs.publish && inputs.cib_retry) ||
-           (github.event_name == 'schedule' && vars.CIB_MACOS_RETRY == '1'))
-        run: |
-          if node -e 'const x=require("./data/update-status.json");process.exit(x.runId===process.env.GITHUB_RUN_ID && /^WORKER_HTTP_502_(ROBOTS|PAGE)_TIMEOUT$/.test(x.stages?.bank_cloudflare?.result) ? 0 : 1)'; then
-            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          fi
-
-  cib_retry:
-    needs: update
-    if: needs.update.outputs.cib_revision != ''
-    runs-on: macos-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ needs.update.outputs.cib_revision }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Офіційні курси Комінбанку
-        id: quotes
-        run: node scripts/cloudflare-reserve.mjs --cib-retry
-      - name: Зберегти перевірені курси Комінбанку
-        if: steps.quotes.outputs.result == 'UPDATED'
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- data/komin.json data/bank-fetch-status.json data/bank-health.json data/update-status.json data/service-status.json
-          git commit -m "data: оновлення Комінбанку"
           git push origin HEAD:main
