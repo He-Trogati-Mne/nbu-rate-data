@@ -72,3 +72,49 @@ const precise=currentBranch('poltava',{data:{poltava:cityRows}},
 assert.equal(precise.updatedAt,'2026-12-16T10:29:00.975Z');
 assert.equal(parseRobots('User-agent: *\nDisallow: /','https://example.com/'),false);
 console.log('Bank widget and branch tests passed');
+
+// Data from the public VST widget must have two explicitly named operations.
+const currencyRows=cash.map(r=>({ShortName:r.currencyName+'/UAH',Rates:[
+    {OperationType:'sell',RateValue:String(r.sell).replace('.',',')},
+    {OperationType:'buy',RateValue:String(r.buy).replace('.',',')}
+]}));
+const vst=(type='cashless',date='2026-12-16T05:00:00Z',currencies=currencyRows)=>
+    '<script>dataModels.exchangeRates = '+JSON.stringify([{Date:date,TypeRates:[
+        {RateType:'cross',Currencies:[{ShortName:'EUR/USD',Rates:[]}]},
+        {RateType:type,Currencies:currencies}
+    ]}])+';</script>';
+assert.deepEqual(parse('vostok',vst()),{data:base,rateType:'cashless',rateDate:'2026-12-16'});
+assert.equal(parse('vostok',vst('nbu')),null);
+assert.equal(parse('vostok',vst('cashless','2026-12-01T05:00:00Z')),null);
+assert.equal(parse('vostok',vst('cashless',undefined,[currencyRows[0]])),null);
+assert.equal(parse('vostok',vst().replace('USD/UAH','USD/EUR')),null);
+const visible=head+' Напрям Купівля Продаж EUR - UAH 48,70 49,20 USD &ndash; UAH 45.10 45.60 PLN - UAH 10.80 11.10';
+assert.deepEqual(parse('poltava',visible+' Курси відділень USD - UAH 40 41').data,{...base,PLN:pln});
+assert.deepEqual(parse('poltava',visible+' '+visible).data,{...base,PLN:pln});
+assert.equal(parse('poltava',visible+' '+visible.replace('48,70','48,50')),null);
+assert.equal(parse('poltava',visible.replace('Купівля Продаж','Продаж Купівля')),null);
+assert.equal(parse('poltava',visible.replace('16.12','10.11')),null);
+assert.equal(parse('poltava',visible.replace('EUR - UAH','EUR/USD')),null);
+console.log('VST and Poltava parser tests passed');
+
+const {planCollectors,eligible,validate}=await import('./reserve-common.mjs');
+const config={RESERVE_API_URL:'https://collector.invalid',RESERVE_API_KEY:'x'.repeat(32)};
+const ready=async (url,opts)=>{
+    assert.equal(url.pathname,'/v1/ready');
+    assert.equal(opts.redirect,'error');
+    return Response.json({version:2,ready:true});
+};
+assert.deepEqual(await planCollectors({}),[]);
+assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'pumb,mib'},ready),['pumb']);
+assert.equal((await planCollectors(config,ready)).length,13);
+assert.equal(eligible('pumb',{status:'not_updated',collector:'render'}),true);
+for (const reason of ['HTTP 403','HTTP 429','robots.txt disallows collection']) {
+    assert.equal(eligible('pumb',{status:'not_updated',reason}),false);
+}
+const source='https://my.vstbank.ua/Home/Contacts';
+const result={status:{status:'updated',source},payload:{data:base,source:'my.vstbank.ua',sourceUrl:source,updatedAt:now.toISOString()}};
+const nbu={data:[{cc:'USD',rate:45},{cc:'EUR',rate:49}]};
+assert.equal(validate('vostok',result,null,nbu,+now),null);
+assert.ok(validate('vostok',{...result,payload:{...result.payload,sourceUrl:'https://example.invalid/'}},null,nbu,+now));
+assert.ok(validate('vostok',result,null,nbu,+now+3600000));
+console.log('Collector routing tests passed');
