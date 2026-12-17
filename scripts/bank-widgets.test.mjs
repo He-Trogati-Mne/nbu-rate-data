@@ -73,7 +73,6 @@ assert.equal(precise.updatedAt,'2026-12-16T10:29:00.975Z');
 assert.equal(parseRobots('User-agent: *\nDisallow: /','https://example.com/'),false);
 console.log('Bank widget and branch tests passed');
 
-// Data from the public VST widget must have two explicitly named operations.
 const currencyRows=cash.map(r=>({ShortName:r.currencyName+'/UAH',Rates:[
     {OperationType:'sell',RateValue:String(r.sell).replace('.',',')},
     {OperationType:'buy',RateValue:String(r.buy).replace('.',',')}
@@ -102,7 +101,7 @@ const config={RESERVE_API_URL:'https://collector.invalid',RESERVE_API_KEY:'x'.re
 const ready=async (url,opts)=>{
     assert.equal(url.pathname,'/v1/ready');
     assert.equal(opts.redirect,'error');
-    return Response.json({version:2,ready:true});
+    return Response.json({version:3,ready:true});
 };
 assert.deepEqual(await planCollectors({}),[]);
 assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'pumb,mib'},ready),['pumb']);
@@ -118,3 +117,39 @@ assert.equal(validate('vostok',result,null,nbu,+now),null);
 assert.ok(validate('vostok',{...result,payload:{...result.payload,sourceUrl:'https://example.invalid/'}},null,nbu,+now));
 assert.ok(validate('vostok',result,null,nbu,+now+3600000));
 console.log('Collector routing tests passed');
+
+const globusCash='Курси валют Детальніше Готівкові Карткові USD 45.10 / 45.60 EUR 48.70 / 49.20 GBP 57 / 59 UAH USD EUR GBP USD 45.2 / 45.9 EUR 48 / 50';
+assert.deepEqual(parse('globus',globusCash).data,{...base,GBP:all.GBP});
+assert.equal(parse('globus',globusCash.replace('Готівкові','')),null);
+const creditCash='Готівкові операції Карткові операції On-line Дата: 16.12.2026 Валюта Купівля Продаж НБУ USD 45.10 45.60 45.33 EUR 48.70 49.20 48.80 PLN* 10.8 11.1 10.9 Дата: 16.12.2026 Валюта Купівля Продаж НБУ USD 45 46 45.3 EUR 48 50 49';
+assert.deepEqual(parse('credit-agricole',creditCash).data,{...base,PLN:pln});
+assert.equal(parse('credit-agricole',creditCash.replace('16.12','10.11')),null);
+
+const {checkBankRobots,checkRobots}=await import('./robots-policy.mjs');
+const {temporaryFailure}=await import('./reserve-common.mjs');
+const originalFetch=globalThis.fetch;
+try {
+    let status=403;
+    globalThis.fetch=async()=>new Response('User-agent: *\nDisallow: /rates',{status});
+    await checkBankRobots('https://a.invalid/rates');
+    await assert.rejects(checkRobots('https://a.invalid/rates'),/HTTP 403/);
+    for (status of [401,429,500,503]) {
+        await assert.rejects(checkBankRobots('https://b'+status+'.invalid/rates'),/HTTP/);
+    }
+    status=200;
+    await assert.rejects(checkBankRobots('https://c.invalid/rates'),/disallows/);
+    globalThis.fetch=async()=>{throw Error('timeout')};
+    const page={
+        url:()=> 'https://d.invalid/robots.txt',
+        goto:async()=>({url:page.url,status:()=>200,headers:()=>({'content-type':'text/plain; charset=UTF-8'}),
+            text:async()=>{throw Error('Network.getResponseBody')}}),
+        evaluate:async()=> 'User-agent: *\nDisallow: /private'
+    };
+    await checkBankRobots('https://d.invalid/rates',page);
+    await assert.rejects(checkBankRobots('https://d.invalid/private',page),/disallows/);
+} finally {globalThis.fetch=originalFetch;}
+assert.ok(temporaryFailure('robots.txt network: net::ERR_CERT_COMMON_NAME_INVALID at https://a.invalid/robots.txt'));
+assert.ok(temporaryFailure('response.text: Protocol error (Network.getResponseBody)'));
+assert.ok(!temporaryFailure('robots.txt disallows collection'));
+assert.ok(!temporaryFailure('HTTP 403'));
+console.log('Cash rate and policy tests passed');
