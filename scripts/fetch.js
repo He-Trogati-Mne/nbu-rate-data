@@ -127,7 +127,7 @@ const OFFICIAL_BANK_SOURCES = [
     { id: 'grant',           urls: ['https://www.grant.ua/', 'https://www.grant.ua/ua/private/currency/'] },
     { id: 'industrial',      urls: ['https://industrialbank.ua/ua'] },
     { id: 'asvio',           urls: ['https://asviobank.ua/api/exchange-rate', 'https://asviobank.ua/'] },
-    { id: 'vostok',          urls: ['https://vstbank.ua/'] },
+    { id: 'vostok',          urls: ['https://my.vstbank.ua/Home/Contacts'] },
     { id: 'mtb',             urls: ['https://mtb.ua/currency', 'https://mtb.ua/'] },
     { id: 'accord',          urls: ['https://accordbank.com.ua/'] },
     { id: 'radabank',        urls: ['https://www.radabank.com.ua/'] },
@@ -592,6 +592,7 @@ async function runParallel(items, parallelism, fn) {
 async function saveOfficialBanks() {
     const anchors = await getNbuAnchors();
     const pendingPlaywright = [];
+    const remoteIds = new Set((process.env.NBU_RENDER_BANKS || '').split(','));
     const statuses = {};
     const errorText = e => [e.message, e.cause?.code || e.cause?.message].filter(Boolean).join(' · ').split('\n')[0];
     const apiPath = 'https://asviobank.ua/api/exchange-rate';
@@ -631,6 +632,10 @@ async function saveOfficialBanks() {
     };
 
     await runParallel(selected, 4, async bank => {
+        if (remoteIds.has(bank.id)) {
+            statuses[bank.id] = {status:'not_updated',collector:'render',reason:'Немає підтвердженої відповіді Render'};
+            return;
+        }
         if (Object.hasOwn(BANK_API_URLS, bank.id)) {
             const url = BANK_API_URLS[bank.id];
             try {
@@ -707,11 +712,20 @@ async function saveOfficialBanks() {
                                         continue;
                                     }
                                     if (final.href !== url) await checkRobots(final.href, page);
-                                    const deadline = Date.now() + 8500;
+                                    const deadline = Date.now() + (bank.id === 'poltava' ? 20000 : 8500);
                                     error = url + ': немає повної перевіреної пари купівлі та продажу USD/EUR';
                                     do {
                                         const html = await page.content();
-                                        const parsed = parseBankWidget(bank.id, html, anchors);
+                                        let parsed = parseBankWidget(bank.id, html, anchors);
+                                        if (bank.id === 'poltava' && !parsed?.data?.PLN) {
+                                            const visible = await page.locator('body').innerText({timeout:4000});
+                                            const rendered = parseBankWidget(bank.id, visible, anchors);
+                                            if (rendered?.data?.PLN) parsed = rendered;
+                                            if (!parsed?.data?.PLN && Date.now()+1000<deadline) {
+                                                await page.waitForTimeout(850);
+                                                continue;
+                                            }
+                                        }
                                         if (parsed) {
                                             const {data, ...meta} = parsed;
                                             if (await persist(bank, data, url, 'browser', html, meta)) return;
@@ -756,6 +770,7 @@ async function saveOfficialBanks() {
             const prev = await readJson(bank.id);
             const status = statuses[bank.id] || { status: 'not_updated', reason: 'Немає доступних джерел' };
             statuses[bank.id] = { ...status, previousUpdatedAt: prev?.updatedAt ?? null, previousSource: prev?.source ?? null };
+            if(status.collector==='render') continue;
             console.log(`bank    : ${bank.id} → не оновлено; ${status.reason || 'немає курсу'}; старі дані збережено`);
         }
     }
