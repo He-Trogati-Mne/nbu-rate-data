@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T04:50:56.782Z",
-  "runId": "49978523860",
+  "checkedAt": "2026-12-17T05:41:06.938Z",
+  "runId": "49985171515",
   "banks": {
     "pumb": {
       "status": "delegated",
@@ -19,6 +19,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "oschad": {
+      "status": "not_updated",
+      "primaryReason": "https://www.oschadbank.ua/msb/currency-rate: robots.txt network: response.text: Protocol error (Network.getResponseBody): No resource with given identifier found",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "lviv": {
       "status": "delegated",
@@ -60,10 +66,19 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "altbank": {
       "status": "delegated",
@@ -115,6 +130,6 @@
       "reason": "Render collector"
     }
   },
-  "updated": 1,
-  "total": 16
+  "updated": 2,
+  "total": 17
 }

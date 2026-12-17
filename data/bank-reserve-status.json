@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-17T04:51:00.430Z",
-  "runId": "49978523860",
-  "updated": 2,
+  "checkedAt": "2026-12-17T05:41:10.866Z",
+  "runId": "49985171515",
+  "updated": 1,
   "banks": {
     "pumb": {
       "status": "not_updated",
@@ -39,12 +39,6 @@
       "reason": "https://industrialbank.ua/ua: HTTP 403",
       "attempts": 1
     },
-    "radabank": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.radabank.com.ua/"
-    },
     "altbank": {
       "status": "not_updated",
       "reason": "https://altbank.ua/: robots.txt HTTP 500",
@@ -68,6 +62,11 @@
     "trust-capital": {
       "status": "not_updated",
       "reason": "https://tc-bank.com/: HTTP 403",
+      "attempts": 1
+    },
+    "oschad": {
+      "status": "not_updated",
+      "reason": "https://www.oschadbank.ua/currency-rate: page.goto: Navigation to \"https://www.oschadbank.ua/currency-rate\" is interrupted by another navigation to \"https://www.oschadbank.ua/currency-rate\"",
       "attempts": 1
     },
     "mib": {
