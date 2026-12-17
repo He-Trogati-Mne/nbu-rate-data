@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T20:00:55.096Z",
-  "runId": "50144118888",
+  "checkedAt": "2026-12-17T23:38:35.221Z",
+  "runId": "50184424477",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,11 +20,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "https://www.grant.ua/: robots.txt network: page.goto: net::ERR_EMPTY_RESPONSE at https://www.grant.ua/robots.txt",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "industrial": {
       "status": "delegated",
@@ -33,19 +45,17 @@
       "reason": "Render collector"
     },
     "mtb": {
-      "status": "updated",
+      "status": "not_updated",
       "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "source": "https://mtb.ua/currency",
-      "via": "verified-city-adapter",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
+      "attempts": [
+        {
+          "url": "https://mtb.ua/currency",
+          "http": 200,
+          "tables": 0,
+          "status": "no_unambiguous_rates"
+        }
       ],
-      "branch": "Центральне відділення, Одеса",
-      "rateType": "cash",
-      "rateDate": null
+      "reason": "no_unambiguous_rates"
     },
     "radabank": {
       "status": "updated",
@@ -105,6 +115,6 @@
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 2,
-  "total": 14
+  "updated": 1,
+  "total": 16
 }

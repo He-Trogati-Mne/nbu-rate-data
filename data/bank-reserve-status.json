@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-17T20:00:55.130Z",
-  "runId": "50144118888",
-  "updated": 1,
+  "checkedAt": "2026-12-17T23:38:42.499Z",
+  "runId": "50184424477",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -38,6 +38,12 @@
       "status": "not_updated",
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
+    },
+    "grant": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.grant.ua/"
     },
     "komin": {
       "status": "not_updated",
