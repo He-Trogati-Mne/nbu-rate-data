@@ -1,6 +1,5 @@
-// CIB only. Called after local checks and the existing Render pass.
 import { read, save, eligible, temporaryFailure, validate } from './reserve-common.mjs';
-const endpoint = 'https://nbu-rate-collector.nightmod.workers.dev/v1/komin';
+const endpoint = 'https://api-privat.nbu-rate.info/v1/komin';
 const source = 'https://cib.com.ua/uk/converter-valut';
 const owner = 'He-Trogati-Mne';
 const bankFile = 'data/komin.json', reportFile = 'data/bank-fetch-status.json';
