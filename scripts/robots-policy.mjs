@@ -1,4 +1,3 @@
-// Respect the declared crawler policy. Never retry a denied resource with another identity.
 const cache=new Map();
 export const BOT='NBU-Rate/1.0 (+https://nbu-rate.info/)';
 export function parseRobots(text,url){
@@ -7,15 +6,14 @@ export function parseRobots(text,url){
  const bot='nbu-rate';const match=groups.filter(g=>g.agents.some(a=>a!=='*'&&bot.includes(a)));const selected=match.length?match:groups.filter(g=>g.agents.includes('*'));const u=new URL(url),target=u.pathname+u.search;let best=null;
  for(const g of selected)for(const [kind,p] of g.rules){const rx=p.replace(/\$$/,'').split('*').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*');if(!new RegExp('^'+rx+(p.endsWith('$')?'$':'')).test(target))continue;const len=p.replace(/[*$]/g,'').length;if(!best||len>best.len||len===best.len&&kind==='allow')best={kind,len};}return best?.kind!=='disallow';
 }
-// Share policy, never a stale rejected network promise. A browser may be able
-// to build a valid certificate chain that the local Node trust store lacked.
 async function loadPolicy(origin, page) {
  const url = origin + '/robots.txt';
+ const timeout = origin === 'https://cib.com.ua' ? 35000 : 15000;
  let response;
  try {
   response = page
-   ? await page.goto(url, {waitUntil:'domcontentloaded',timeout:15000})
-   : await fetch(url, {headers:{'User-Agent':BOT},signal:AbortSignal.timeout(15000),redirect:'error'});
+   ? await page.goto(url, {waitUntil:'domcontentloaded',timeout})
+   : await fetch(url, {headers:{'User-Agent':BOT},signal:AbortSignal.timeout(timeout),redirect:'error'});
  } catch (e) {
   const err = Error('robots.txt network: ' + (e.cause?.code || e.cause?.message || e.message));
   err.network = true;
