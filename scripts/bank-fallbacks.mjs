@@ -1,5 +1,5 @@
 import {parseBankWidget,widgetBanks,kyivDate,isFreshDate,usableRates,putPair} from './bank-widgets.mjs';
-import {checkRobots,BOT} from './robots-policy.mjs';
+import {checkBankRobots as checkRobots,BOT} from './robots-policy.mjs';
 import fs from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
