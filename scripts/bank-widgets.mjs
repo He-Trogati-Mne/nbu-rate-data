@@ -219,6 +219,15 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
             if (!branchRates || !/Купівля Продаж НБУ/i.test(branchRates)) return null;
             rows(branchRates.slice(0,1900),/\b(USD|EUR|GBP|PLN)\s+([\d.,]+)\s+([\d.,]+)\s+[\d.,]+(?=\s|$)/gi);
         }
+    } else if (id === 'idea') {
+        const start = text.match(/(?:^|\s)Готівкові(?:\s+Карткові)?\s+Валюта\s+Купівля\s+Продаж\s+/i);
+        if (!start) return null;
+        const body = text.slice(start.index+start[0].length).split(/Карткові|Валюта Купівля|Конвертер валют|Курс НБУ/i)[0];
+        const entries = body.match(/^(?:(?:USD|EUR|GBP|PLN|CHF)\s+\d{1,3}[.,]\d{1,6}\s+\d{1,3}[.,]\d{1,6}(?:\s+|$)){2,5}/i);
+        if (!entries) return null;
+        const dateLabel = text.slice(Math.max(0,start.index-150),start.index).match(/(?:станом на|курс валют на|дата)\s*:?\s*(\d{2}\.\d{2}\.\d{4})/i);
+        if(dateLabel) setDate(displayDate(dateLabel[1]));
+        rows(entries[0]);
     } else if (id === 'lviv' && /Онлайн курс валют\s+(?:Купівля Продаж\s+)?USD\s+/i.test(text)) {
         const main = text.match(/Онлайн курс валют\s+(?:Купівля Продаж\s+)?(USD\s+[\d.,]+\s+[\d.,]+\s+EUR\s+[\d.,]+\s+[\d.,]+(?:\s+(?:PLN|GBP)\s+[\d.,]+\s+[\d.,]+){0,2})(?=\s|$)/i);
         if (!main) return null;
