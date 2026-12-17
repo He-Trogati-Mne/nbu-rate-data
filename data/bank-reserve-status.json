@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T12:06:17.240Z",
-  "runId": "50048393139",
+  "checkedAt": "2026-12-17T12:27:13.487Z",
+  "runId": "50052191824",
   "updated": 2,
   "banks": {
     "raif": {
@@ -14,14 +14,9 @@
       "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
       "attempts": 1
     },
-    "lviv": {
+    "industrial": {
       "status": "not_updated",
-      "reason": "https://banklviv.ua/exchages?info_0=0: HTTP 403",
-      "attempts": 1
-    },
-    "idea": {
-      "status": "not_updated",
-      "reason": "https://ideabank.ua/uk: HTTP 403",
+      "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
     },
     "radabank": {
@@ -45,7 +40,16 @@
       "reason": "https://www.fbank.com.ua/: HTTP 403",
       "attempts": 1
     },
-    "industrial": {
+    "trust-capital": {
+      "status": "not_updated",
+      "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
+      "attempts": 1
+    },
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -54,10 +58,6 @@
       "reason": "restricted or no approved source"
     },
     "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },

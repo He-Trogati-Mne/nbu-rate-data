@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T12:06:17.211Z",
-  "runId": "50048393139",
+  "checkedAt": "2026-12-17T12:27:13.456Z",
+  "runId": "50052191824",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -15,22 +15,22 @@
       "reason": "Render collector"
     },
     "lviv": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
-    "idea": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
-    "industrial": {
       "status": "not_updated",
-      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
+      "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "idea": {
+      "status": "not_updated",
+      "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "industrial": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "mtb": {
       "status": "updated",
@@ -84,10 +84,10 @@
       "reason": "Render collector"
     },
     "trust-capital": {
-      "status": "not_updated",
-      "primaryReason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "komin": {
       "status": "not_updated",
