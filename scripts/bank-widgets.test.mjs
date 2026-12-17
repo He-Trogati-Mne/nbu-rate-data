@@ -101,10 +101,10 @@ const config={RESERVE_API_URL:'https://collector.invalid',RESERVE_API_KEY:'x'.re
 const ready=async (url,opts)=>{
     assert.equal(url.pathname,'/v1/ready');
     assert.equal(opts.redirect,'error');
-    return Response.json({version:7,ready:true});
+    return Response.json({version:8,ready:true});
 };
 assert.deepEqual(await planCollectors({}),[]);
-assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'raif,pumb,komin,mib,industrial,universal,trust-capital'},ready),['raif']);
+assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'raif,pumb,komin,mib,industrial,universal,trust-capital,lviv,idea'},ready),['raif','trust-capital','industrial']);
 assert.equal((await planCollectors(config,ready)).length,8);
 assert.equal(eligible('pumb',{status:'not_updated',collector:'render'}),true);
 for (const reason of ['HTTP 403','HTTP 429','robots.txt disallows collection']) {
@@ -289,3 +289,17 @@ assert.deepEqual(scheduledRetries(failures),['sky','trust-capital']);
 assert.deepEqual(scheduledRetries(failures,'sky,raif'),['sky']);
 assert.deepEqual(scheduledRetries({}),[]);
 console.log('TC archive, Bank Lviv online quotes and scheduled recovery passed');
+
+const ideaQuotes = 'Готівкові Карткові Валюта Купівля Продаж USD 45,10 45,60 EUR 48,70 49,20 PLN 10,80 11,10 GBP 57,00 59,00';
+const ideaCards = ' Валюта Купівля Продаж USD 45,00 46,00 EUR 48,00 50,00 Конвертер валют';
+assert.deepEqual(parse('idea',ideaQuotes+ideaCards)?.data,all);
+assert.equal(parse('idea',ideaQuotes)?.rateType,'cash');
+for (const bad of ['Карткові'+ideaCards, 'Готівкові Валюта Купівля Продаж USD 45,10 45,60'+ideaCards,
+   ideaQuotes.replace('48,70','–'), ideaQuotes.replace('45,10','0,00'), ideaQuotes.replace('Купівля Продаж','Продаж Купівля'),
+   'Станом на 02.11.2026 '+ideaQuotes]) assert.equal(parse('idea',bad),null);
+const {sources}=await import('./reserve-common.mjs');
+for (const [id,url] of Object.entries({
+   idea:'https://ideabank.ua/uk/kurs-valyut',lviv:'https://banklviv.ua/exchages',
+   'trust-capital':'https://tc-bank.com/ua/kursy-valyut.html',industrial:'https://industrialbank.ua/ua/'
+})) assert.ok(sources[id].includes(url));
+console.log('Idea Bank cash-only data and v8 approved URLs passed');
