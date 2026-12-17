@@ -4,6 +4,10 @@ on:
     - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
+      cf_auth_test:
+        description: 'Перевірити лише авторизацію Cloudflare (без збору та публікації)'
+        type: boolean
+        default: false
       history:
         description: 'Додатковий прохід історії НБУ та криптовалют'
         type: boolean
@@ -31,7 +35,26 @@ concurrency:
   group: nbu-data-writer
   cancel-in-progress: false
 jobs:
+  cf_auth_test:
+    if: github.event_name == 'workflow_dispatch' && inputs.cf_auth_test && github.repository == 'He-Trogati-Mne/nbu-rate-data' && github.ref == 'refs/heads/main' && github.actor_id == '84377914' && github.triggering_actor == 'He-Trogati-Mne'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Перевірка авторизації Cloudflare
+        env:
+          CF_JWKS_KEY: ${{ secrets.CF_JWKS_KEY }}
+        run: node scripts/cloudflare-reserve.mjs --test-auth
   update:
+    if: github.event_name == 'schedule' || !inputs.cf_auth_test
     permissions:
       contents: write
       id-token: write
@@ -69,6 +92,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Оновлення всіх джерел
         env:
+          CF_JWKS_KEY: ${{ github.repository == 'He-Trogati-Mne/nbu-rate-data' && github.ref == 'refs/heads/main' && github.actor_id == '84377914' && github.triggering_actor == 'He-Trogati-Mne' && secrets.CF_JWKS_KEY || '' }}
           HISTORY: ${{ inputs.history && '1' || '0' }}
           NBU_ARCHIVE_IMPORT: ${{ inputs.archive || 'none' }}
           NBU_STOCK_BACKFILL: ${{ inputs.stock_backfill && '1' || '0' }}
