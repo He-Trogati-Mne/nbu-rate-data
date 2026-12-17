@@ -1,30 +1,24 @@
 {
-  "checkedAt": "2026-12-17T05:41:06.938Z",
-  "runId": "49985171515",
+  "checkedAt": "2026-12-17T06:37:05.704Z",
+  "runId": "49993010450",
   "banks": {
-    "pumb": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
     "raif": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
     },
+    "pumb": {
+      "status": "not_updated",
+      "primaryReason": "https://www.pumb.ua/purchase_currency: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "pivdenny": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "oschad": {
-      "status": "not_updated",
-      "primaryReason": "https://www.oschadbank.ua/msb/currency-rate: robots.txt network: response.text: Protocol error (Network.getResponseBody): No resource with given identifier found",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "lviv": {
       "status": "delegated",
@@ -33,12 +27,6 @@
       "reason": "Render collector"
     },
     "idea": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
-    "komin": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
@@ -66,19 +54,10 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "updated",
+      "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "source": "https://www.radabank.com.ua/",
-      "via": "verified-city-adapter",
-      "currencies": [
-        "USD",
-        "EUR",
-        "PLN"
-      ],
-      "branch": "Головний банк, вул. В. Мономаха, 5",
-      "rateType": "cash",
-      "rateDate": null
+      "reason": "Render collector"
     },
     "altbank": {
       "status": "delegated",
@@ -117,6 +96,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -130,6 +115,6 @@
       "reason": "Render collector"
     }
   },
-  "updated": 2,
-  "total": 17
+  "updated": 1,
+  "total": 16
 }

@@ -1,13 +1,8 @@
 {
-  "checkedAt": "2026-12-17T05:41:10.866Z",
-  "runId": "49985171515",
-  "updated": 1,
+  "checkedAt": "2026-12-17T06:37:09.961Z",
+  "runId": "49993010450",
+  "updated": 2,
   "banks": {
-    "pumb": {
-      "status": "not_updated",
-      "reason": "https://about.pumb.ua/: HTTP 403",
-      "attempts": 1
-    },
     "raif": {
       "status": "updated",
       "reason": null,
@@ -29,15 +24,16 @@
       "reason": "https://ideabank.ua/uk: HTTP 403",
       "attempts": 1
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": 1
-    },
     "industrial": {
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua: HTTP 403",
       "attempts": 1
+    },
+    "radabank": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -64,10 +60,9 @@
       "reason": "https://tc-bank.com/: HTTP 403",
       "attempts": 1
     },
-    "oschad": {
-      "status": "not_updated",
-      "reason": "https://www.oschadbank.ua/currency-rate: page.goto: Navigation to \"https://www.oschadbank.ua/currency-rate\" is interrupted by another navigation to \"https://www.oschadbank.ua/currency-rate\"",
-      "attempts": 1
+    "pumb": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "mib": {
       "status": "skipped",
@@ -76,6 +71,11 @@
     "agroprosperis": {
       "status": "not_updated",
       "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": 1
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": 1
     }
   },
