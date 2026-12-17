@@ -101,11 +101,11 @@ const config={RESERVE_API_URL:'https://collector.invalid',RESERVE_API_KEY:'x'.re
 const ready=async (url,opts)=>{
     assert.equal(url.pathname,'/v1/ready');
     assert.equal(opts.redirect,'error');
-    return Response.json({version:3,ready:true});
+    return Response.json({version:4,ready:true});
 };
 assert.deepEqual(await planCollectors({}),[]);
-assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'pumb,mib'},ready),['pumb']);
-assert.equal((await planCollectors(config,ready)).length,13);
+assert.deepEqual(await planCollectors({...config,RESERVE_BANK_IDS:'raif,pumb,komin,mib'},ready),['raif']);
+assert.equal((await planCollectors(config,ready)).length,11);
 assert.equal(eligible('pumb',{status:'not_updated',collector:'render'}),true);
 for (const reason of ['HTTP 403','HTTP 429','robots.txt disallows collection']) {
     assert.equal(eligible('pumb',{status:'not_updated',reason}),false);
@@ -152,4 +152,45 @@ assert.ok(temporaryFailure('robots.txt network: net::ERR_CERT_COMMON_NAME_INVALI
 assert.ok(temporaryFailure('response.text: Protocol error (Network.getResponseBody)'));
 assert.ok(!temporaryFailure('robots.txt disallows collection'));
 assert.ok(!temporaryFailure('HTTP 403'));
+assert.ok(temporaryFailure('page.goto: net::ERR_CONNECTION_TIMED_OUT'));
 console.log('Cash rate and policy tests passed');
+
+const table = (rows) => '<table><tr><td>Валюта</td><td>Код</td><td>Кількість одиниць</td><td>Купівля</td><td>Продаж</td><td>Курс НБУ</td></tr>'+
+    Object.entries(rows).map(([cc,p])=>'<tr><td>Валюта</td><td>'+cc+'</td><td>1</td><td>'+p.buy+'</td><td>'+p.sell+'</td><td>'+anchors[cc]+'</td></tr>').join('')+'</table>';
+const oschadPage = (mobile=base) => '<h1>Курс валют</h1>16.12.2026 <span>Для Мобільного Ощаду</span> <span>Для карток</span>'+
+    '<div class="heading-block-currency-rate__tables">'+'<div class="heading-block-currency-rate__tables-scroll">'+table(mobile)+'</div><div class="heading-block-currency-rate__tables-scroll" style="display:none">'+table({USD:{buy:45,sell:46},EUR:{buy:48,sell:50}})+'</div></div>';
+assert.deepEqual(parse('oschad',oschadPage()),{data:base,rateType:'online',rateDate:'2026-12-16'});
+assert.equal(parse('oschad',oschadPage({USD:usd})),null);
+assert.equal(parse('oschad',oschadPage().replace(table(base),'')),null);
+for(const [before,after] of [['16.12','08.11'],['16.12','17.12'],['16.12.2026',''],['Купівля','Продаж'],['Для Мобільного Ощаду','Для карток'],['>1<','>10<']])
+    assert.equal(parse('oschad',oschadPage().replace(before,after)),null,before);
+assert.equal(parse('komin',cib.replace('16.12.2026','')),null);
+assert.equal(parse('komin',cib.replace('16.12.2026','08.11.2026')),null);
+const {readOschadPage}=await import('./robots-policy.mjs');
+const osUrl='https://www.oschadbank.ua/currency-rate';
+const robotsUrl=new URL('/robots.txt',osUrl).href;
+async function checkSession(steps,error){
+    let closed=false;
+    const task=readOschadPage(osUrl,{newContext:async()=>({
+        get:async(url,opts)=>{
+            const [expected,status,text]=steps.shift();
+            assert.equal(url,expected);
+            assert.equal(opts.maxRedirects,0);
+            return {status:()=>status,headers:()=>({location:text}),text:async()=>text};
+        },
+        dispose:async()=>{closed=true;}
+    })});
+    if(error)await assert.rejects(task,error);
+    else assert.equal(await task,oschadPage());
+    assert.equal(steps.length,0);
+    assert.ok(closed);
+}
+const allowed=[robotsUrl,200,'User-agent: *\nDisallow: /private'];
+await checkSession([[robotsUrl,302,robotsUrl],allowed,[osUrl,302,'/currency-rate'],[osUrl,200,oschadPage()]]);
+await checkSession([[robotsUrl,302,'https://example.invalid/']],/unexpected redirect/);
+await checkSession([[robotsUrl,200,'User-agent: *\nDisallow: /currency-rate']],/disallows/);
+await checkSession([[robotsUrl,200,'<html>Loading</html>']],/unexpected document/);
+await checkSession([[robotsUrl,500]],/HTTP 500/);
+await checkSession([allowed,[osUrl,403]],/HTTP 403/);
+await checkSession([allowed,...Array(4).fill([osUrl,302,osUrl])],/redirect limit/);
+console.log('Retail rates, safe redirects and incomplete responses passed');
