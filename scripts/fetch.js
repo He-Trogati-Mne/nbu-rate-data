@@ -2,7 +2,7 @@ import {
     BANK_CURRENCIES, stripHtmlTags, strictNumber, validDate, pageDate, sourceDate,
     isFreshDate, usableRates, putPair, parseBankWidget, widgetBanks
 } from './bank-widgets.mjs';
-import {checkRobots,BOT} from './robots-policy.mjs';
+import {checkBankRobots as checkRobots,BOT} from './robots-policy.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -108,7 +108,7 @@ const OFFICIAL_BANK_SOURCES = [
     { id: 'ukrexim',         urls: ['https://www.eximb.com/ua/business/pryvatnym-klientam/pryvatnym-klientam-inshi-poslugy/obmin-valyut/kursy-valyut/', 'https://www.eximb.com/ua/'] },
     { id: 'pivdenny',        urls: ['https://bank.com.ua/currency-metals-rates', 'https://front.bank.com.ua/currency-metals-rates', 'https://front.bank.com.ua/', 'https://bank.com.ua/'] },
     { id: 'credit-agricole', urls: ['https://credit-agricole.ua/kurs-valyut', 'https://credit-agricole.ua/'] },
-    { id: 'globus',          urls: ['https://globusbank.com.ua/ua/kurs-valyut.html', 'https://globusbank.com.ua/'] },
+    { id: 'globus',          urls: ['https://globusbank.com.ua/'] },
     { id: 'lviv',            urls: ['https://banklviv.ua/exchages?info_0=0'] },
     { id: 'a-bank',          urls: ['https://a-bank.com.ua/', 'https://a-bank.com.ua/?action=noAction'] },
     { id: 'kredo',           urls: ['https://kredobank.com.ua/info/kursy-valyut/commercial', 'https://kredobank.com.ua/info/kursy-valyut/cards', 'https://kredobank.com.ua/info/kursy-valyut'] },
@@ -656,7 +656,7 @@ async function saveOfficialBanks() {
         for (const url of bank.urls) {
             try {
                 await checkRobots(url);
-                const html = await fetchText(url, bank.id === 'komin' ? 30000 : 15000);
+                const html = await fetchText(url, ['komin','globus','oschad'].includes(bank.id) ? 30000 : 15000);
                 hadAccessiblePage = true;
                 if (widgetBanks.has(bank.id)) {
                     const parsed = parseBankWidget(bank.id, html, anchors);
@@ -699,19 +699,21 @@ async function saveOfficialBanks() {
                         for (const url of bank.urls) {
                             try {
                                 await checkRobots(url, page);
-                                const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: ['altbank','komin'].includes(bank.id) ? 35000 : 22000 });
-                                if (!response || response.status() >= 400) {
+                                const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: ['altbank','komin','oschad','globus'].includes(bank.id) ? 35000 : 22000 });
+                                if (!response || !response.ok()) {
                                     error = `${url}: HTTP ${response?.status() ?? 'unknown'}`;
                                     if([401,403,429].includes(response?.status()))break;
                                     continue;
                                 }
-                                if (widgetBanks.has(bank.id)) {
+                                {
                                     const final = new URL(page.url());
                                     if (final.protocol !== 'https:' || final.hostname.replace(/^www\./,'') !== new URL(url).hostname.replace(/^www\./,'')) {
                                         error = 'Неочікуване перенаправлення';
                                         continue;
                                     }
                                     if (final.href !== url) await checkRobots(final.href, page);
+                                }
+                                if (widgetBanks.has(bank.id)) {
                                     const deadline = Date.now() + (bank.id === 'poltava' ? 20000 : 8500);
                                     error = url + ': немає повної перевіреної пари купівлі та продажу USD/EUR';
                                     do {
@@ -737,12 +739,13 @@ async function saveOfficialBanks() {
                                     continue;
                                 }
                                 await page.waitForTimeout(bank.dedicatedPage ? 5500 : 1500);
-                                const text = await page.locator('body').innerText({ timeout: 5000 });
                                 const html = await page.content();
+                                if (!bank.dedicatedPage) {
+                                    const fromHtml = bankPageRates(bank.id, html, anchors);
+                                    if (fromHtml && await persist(bank, fromHtml, url, 'browser', html)) return;
+                                }
+                                const text = await page.locator('body').innerText({ timeout: 10000 });
                                 if (bank.dedicatedPage) {
-                                    const expectedHost = new URL(url).hostname.replace(/^www\./, '');
-                                    const finalHost = new URL(page.url()).hostname.replace(/^www\./, '');
-                                    if (finalHost !== expectedHost) { error = 'Неочікуване перенаправлення'; continue; }
                                     const parsed = parseBankPageAdapter(bank.id, text, anchors);
                                     if (parsed) {
                                         const { data, ...meta } = parsed;
@@ -751,7 +754,7 @@ async function saveOfficialBanks() {
                                     error = 'Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці';
                                     continue;
                                 }
-                                const parsed = bankPageRates(bank.id, html, anchors) || bankPageRates(bank.id, text, anchors, true);
+                                const parsed = bankPageRates(bank.id, text, anchors, true);
                                 if (parsed && await persist(bank, parsed, url, 'browser', html)) return;
                             } catch (e) {
                                 error = url + ': ' + errorText(e);
