@@ -1,54 +1,79 @@
 {
-  "checkedAt": "2026-12-17T02:35:16.410Z",
-  "runId": "49960085833",
+  "checkedAt": "2026-12-17T03:07:39.573Z",
+  "runId": "49964540088",
   "banks": {
-    "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "pumb": {
-      "status": "not_updated",
-      "primaryReason": "https://about.pumb.ua/: robots.txt HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
+    },
+    "raif": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "pivdenny": {
-      "status": "not_updated",
-      "primaryReason": "https://bank.com.ua/currency-metals-rates: robots.txt HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
-    "lviv": {
+    "oschad": {
       "status": "not_updated",
-      "primaryReason": "https://banklviv.ua/exchages?info_0=0: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "idea": {
-      "status": "not_updated",
-      "primaryReason": "https://ideabank.ua/uk: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "poltava": {
-      "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+      "primaryReason": "https://www.oschadbank.ua/currency-rate: response.text: Protocol error (Network.getResponseBody): No resource with given identifier found",
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "industrial": {
+    "credit-agricole": {
       "status": "not_updated",
-      "primaryReason": "https://industrialbank.ua/ua: HTTP 403",
+      "primaryReason": "https://credit-agricole.ua/kurs-valyut: robots.txt network: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://credit-agricole.ua/robots.txt",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Could not verify robots.txt"
     },
-    "vostok": {
-      "status": "not_updated",
-      "primaryReason": "https://vstbank.ua/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+    "lviv": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "No independently verified bank buy/sell source configured"
+      "reason": "Render collector"
+    },
+    "idea": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
+    "komin": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
+    "industrial": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
+    "grant": {
+      "status": "updated",
+      "primaryReason": "https://www.grant.ua/ua/private/currency/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+      "attempts": [
+        {
+          "url": "https://www.grant.ua/",
+          "http": 200,
+          "tables": 2,
+          "status": "updated"
+        }
+      ],
+      "source": "https://www.grant.ua/",
+      "via": "fallback-browser",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
     },
     "mtb": {
       "status": "updated",
@@ -65,35 +90,38 @@
       "rateType": "cash",
       "rateDate": null
     },
-    "komin": {
+    "radabank": {
+      "status": "updated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
+    },
+    "globus": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "primaryReason": "https://globusbank.com.ua/ua/kurs-valyut.html: robots.txt network: page.goto: Timeout 15000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
-    },
-    "radabank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.radabank.com.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
     },
     "altbank": {
-      "status": "not_updated",
-      "primaryReason": "https://altbank.ua/: robots.txt HTTP 500",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "Render collector"
     },
     "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: robots.txt HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "mib": {
       "status": "not_updated",
@@ -101,38 +129,25 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: robots.txt HTTP 403",
+    "avangard": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
+    },
+    "family": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "trust-capital": {
-      "status": "not_updated",
-      "primaryReason": "https://tc-bank.com/: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "https://asviobank.ua/: немає повної перевіреної пари купівлі та продажу USD/EUR",
-      "attempts": [
-        {
-          "url": "https://asviobank.ua/",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Render collector"
     }
   },
-  "updated": 1,
+  "updated": 3,
   "total": 19
 }
