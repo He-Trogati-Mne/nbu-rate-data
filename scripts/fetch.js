@@ -143,7 +143,7 @@ const OFFICIAL_BANK_SOURCES = [
     { id: 'metabank',        urls: ['https://www.mbank.com.ua/'] },
     { id: 'oksi',            urls: ['https://oxibank.ua/', 'https://www.oxibank.ua/'] },
     { id: 'family',          urls: ['https://www.fbank.com.ua/'] },
-    { id: 'trust-capital',   urls: ['https://tc-bank.com/'] },
+    { id: 'trust-capital',   urls: ['https://tc-bank.com/ua/kursy-valyut.html'] },
     { id: 'clearing',        urls: ['https://www.clhs.com.ua/'] },
     { id: 'pinbank',         urls: ['https://www.pinbank.ua/'] },
     { id: 'sky',             urls: ['https://sky.bank/'] }
