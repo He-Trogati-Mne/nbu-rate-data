@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T09:31:15.907Z",
-  "runId": "50266492825",
+  "checkedAt": "2026-12-18T11:32:19.846Z",
+  "runId": "50285948463",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -89,6 +89,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms",
@@ -97,5 +103,5 @@
     }
   },
   "updated": 1,
-  "total": 14
+  "total": 15
 }

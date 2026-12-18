@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-18T09:31:15.948Z",
-  "runId": "50266492825",
-  "updated": 2,
+  "checkedAt": "2026-12-18T11:32:19.881Z",
+  "runId": "50285948463",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -60,6 +60,12 @@
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     },
     "komin": {
       "status": "not_updated",
