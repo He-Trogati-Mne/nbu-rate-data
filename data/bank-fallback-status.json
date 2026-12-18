@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T11:32:19.846Z",
-  "runId": "50285948463",
+  "checkedAt": "2026-12-18T11:55:38.419Z",
+  "runId": "50289639405",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -53,21 +53,27 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "credit-dnipro": {
+      "status": "not_updated",
+      "primaryReason": "https://creditdnepr.com.ua/currency: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "altbank": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
     },
-    "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "universal": {
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -88,12 +94,6 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",

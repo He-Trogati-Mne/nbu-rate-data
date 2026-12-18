@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-18T11:32:19.881Z",
-  "runId": "50285948463",
-  "updated": 3,
+  "checkedAt": "2026-12-18T11:55:38.457Z",
+  "runId": "50289639405",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -53,19 +53,18 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "credit-dnipro": {
+      "status": "not_updated",
+      "reason": "https://creditdnepr.com.ua/currency: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
     },
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "sky": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",
