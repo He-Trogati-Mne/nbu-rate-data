@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T02:45:29.133Z",
-  "runId": "50211489469",
+  "checkedAt": "2026-12-18T03:58:23.919Z",
+  "runId": "50220752416",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -33,17 +33,19 @@
       "reason": "Render collector"
     },
     "mtb": {
-      "status": "not_updated",
+      "status": "updated",
       "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [
-        {
-          "url": "https://mtb.ua/currency",
-          "http": 200,
-          "tables": 0,
-          "status": "no_unambiguous_rates"
-        }
+      "attempts": [],
+      "source": "https://mtb.ua/currency",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
       ],
-      "reason": "no_unambiguous_rates"
+      "branch": "Центральне відділення, Одеса",
+      "rateType": "cash",
+      "rateDate": null
     },
     "radabank": {
       "status": "delegated",
@@ -94,6 +96,6 @@
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 0,
+  "updated": 1,
   "total": 14
 }
