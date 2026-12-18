@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T18:53:04.435Z",
-  "runId": "50364680760",
+  "checkedAt": "2026-12-18T19:09:39.627Z",
+  "runId": "50367722188",
   "banks": {
     "raif": {
       "status": "not_updated",
@@ -25,12 +25,6 @@
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "poltava": {
-      "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: немає повної перевіреної пари купівлі та продажу USD/EUR",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "polikom": {
       "status": "not_updated",
@@ -100,6 +94,12 @@
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: Timeout 15000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "komin": {
       "status": "not_updated",
