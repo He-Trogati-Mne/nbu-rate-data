@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-18T05:55:53.494Z",
-  "runId": "50235549115",
-  "updated": 2,
+  "checkedAt": "2026-12-18T07:24:24.506Z",
+  "runId": "50247424054",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -61,10 +61,11 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "agroprosperis": {
-      "status": "not_updated",
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: готівкові курси USD/EUR неповні або не пройшли перевірку",
-      "attempts": 1
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     },
     "komin": {
       "status": "not_updated",
