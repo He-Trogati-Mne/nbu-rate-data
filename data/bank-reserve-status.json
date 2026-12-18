@@ -1,8 +1,12 @@
 {
-  "checkedAt": "2026-12-18T17:45:37.876Z",
-  "runId": "50352377050",
+  "checkedAt": "2026-12-18T18:05:04.969Z",
+  "runId": "50355825502",
   "updated": 0,
   "banks": {
+    "raif": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "pivdenny": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -21,10 +25,6 @@
       "attempts": 2
     },
     "industrial": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "radabank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
