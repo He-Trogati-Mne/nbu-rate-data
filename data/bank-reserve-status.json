@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T15:46:20.727Z",
-  "runId": "50329657777",
+  "checkedAt": "2026-12-18T16:17:02.202Z",
+  "runId": "50335511897",
   "updated": 2,
   "banks": {
     "raif": {
@@ -45,10 +45,26 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "polikom": {
       "status": "not_updated",
       "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: net::ERR_ADDRESS_UNREACHABLE at https://www.policombank.com/robots.txt",
       "attempts": 1
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",
