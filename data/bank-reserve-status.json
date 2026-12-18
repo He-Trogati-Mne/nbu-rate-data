@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T11:55:38.457Z",
-  "runId": "50289639405",
+  "checkedAt": "2026-12-18T12:58:02.119Z",
+  "runId": "50299589885",
   "updated": 2,
   "banks": {
     "raif": {
@@ -27,7 +27,7 @@
     },
     "altbank": {
       "status": "not_updated",
-      "reason": "https://altbank.ua/: robots.txt HTTP 500",
+      "reason": "https://altbank.ua/: robots.txt HTTP 502",
       "attempts": 1
     },
     "avangard": {
@@ -53,16 +53,11 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "credit-dnipro": {
-      "status": "not_updated",
-      "reason": "https://creditdnepr.com.ua/currency: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
-    },
-    "mib": {
+    "universal": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "universal": {
+    "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
