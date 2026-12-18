@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-18T14:53:53.913202+00:00",
-  "runId": "50320176170",
-  "updated": 6,
+  "checkedAt": "2026-12-18T15:43:48.268170+00:00",
+  "runId": "50329657777",
+  "updated": 5,
   "total": 10,
-  "quoteRows": 49,
-  "settlements": 13,
-  "failed": 4,
+  "quoteRows": 46,
+  "settlements": 12,
+  "failed": 5,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -48,12 +48,9 @@
       ]
     },
     "polikom": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.policombank.com/kurs-valjut",
-      "settlements": [
-        "Чернігів"
-      ]
+      "status": "error",
+      "reason": "<urlopen error [Errno 101] Network is unreachable>",
+      "source": "https://www.policombank.com/kurs-valjut"
     },
     "radabank": {
       "status": "error",

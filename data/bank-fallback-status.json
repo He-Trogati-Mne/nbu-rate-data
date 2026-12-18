@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T14:56:10.146Z",
-  "runId": "50320176170",
+  "checkedAt": "2026-12-18T15:46:20.682Z",
+  "runId": "50329657777",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,11 +20,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "polikom": {
+      "status": "not_updated",
+      "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "industrial": {
       "status": "delegated",
@@ -97,5 +109,5 @@
     }
   },
   "updated": 1,
-  "total": 14
+  "total": 16
 }
