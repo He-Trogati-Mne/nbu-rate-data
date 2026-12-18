@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T03:58:23.965Z",
-  "runId": "50220752416",
+  "checkedAt": "2026-12-18T04:58:27.352Z",
+  "runId": "50228251461",
   "updated": 2,
   "banks": {
     "raif": {
@@ -60,6 +60,11 @@
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "agroprosperis": {
+      "status": "not_updated",
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: готівкові курси USD/EUR неповні або не пройшли перевірку",
+      "attempts": 1
     },
     "komin": {
       "status": "not_updated",
