@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-17T23:38:35.221Z",
-  "runId": "50184424477",
+  "checkedAt": "2026-12-18T01:50:56.531Z",
+  "runId": "50204170642",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,23 +20,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "grant": {
-      "status": "not_updated",
-      "primaryReason": "https://www.grant.ua/: robots.txt network: page.goto: net::ERR_EMPTY_RESPONSE at https://www.grant.ua/robots.txt",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "industrial": {
       "status": "delegated",
@@ -58,19 +46,10 @@
       "reason": "no_unambiguous_rates"
     },
     "radabank": {
-      "status": "updated",
+      "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "source": "https://www.radabank.com.ua/",
-      "via": "verified-city-adapter",
-      "currencies": [
-        "USD",
-        "EUR",
-        "PLN"
-      ],
-      "branch": "Головний банк, вул. В. Мономаха, 5",
-      "rateType": "cash",
-      "rateDate": null
+      "reason": "Render collector"
     },
     "altbank": {
       "status": "delegated",
@@ -115,6 +94,6 @@
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
-  "total": 16
+  "updated": 0,
+  "total": 14
 }
