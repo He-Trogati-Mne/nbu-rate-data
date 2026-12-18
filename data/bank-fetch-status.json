@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T07:24:24.388Z",
-  "runId": "50247424054",
+  "checkedAt": "2026-12-18T08:44:10.168Z",
+  "runId": "50259032834",
   "updated": 37,
   "refreshed": 37,
   "total": 48,
@@ -66,30 +66,8 @@
         "status": "not_updated",
         "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-18T07:24:27.935Z"
+        "checkedAt": "2026-12-18T08:44:13.634Z"
       }
-    },
-    "ukrexim": {
-      "status": "updated",
-      "source": "https://www.eximb.com/ua/business/pryvatnym-klientam/pryvatnym-klientam-inshi-poslugy/obmin-valyut/kursy-valyut/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
-      ],
-      "rateDate": null
-    },
-    "ukrgas": {
-      "status": "updated",
-      "source": "https://ugb.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": "2026-12-18",
-      "rateType": "cash"
     },
     "oschad": {
       "status": "updated",
@@ -101,6 +79,17 @@
       ],
       "rateDate": "2026-12-18",
       "rateType": "online"
+    },
+    "ukrgas": {
+      "status": "updated",
+      "source": "https://ugb.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": "2026-12-18",
+      "rateType": "cash"
     },
     "lviv": {
       "status": "not_updated",
@@ -132,6 +121,17 @@
       "rateDate": "2026-12-18",
       "rateType": "cash"
     },
+    "ukrexim": {
+      "status": "updated",
+      "source": "https://www.eximb.com/ua/business/pryvatnym-klientam/pryvatnym-klientam-inshi-poslugy/obmin-valyut/kursy-valyut/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "rateDate": null
+    },
     "pravex": {
       "status": "updated",
       "source": "https://www.intesasanpaolobank.ua/kursy-valyut",
@@ -144,19 +144,6 @@
       "rateDate": "2026-12-18",
       "rateType": "cash"
     },
-    "tas": {
-      "status": "updated",
-      "source": "https://tascombank.ua/api/currencies/v2",
-      "via": "api",
-      "currencies": [
-        "GBP",
-        "USD",
-        "EUR",
-        "PLN"
-      ],
-      "rateDate": "2026-12-18",
-      "rateType": "card"
-    },
     "globus": {
       "status": "updated",
       "source": "https://globusbank.com.ua/",
@@ -168,6 +155,19 @@
       ],
       "rateDate": null,
       "rateType": "cash"
+    },
+    "tas": {
+      "status": "updated",
+      "source": "https://tascombank.ua/api/currencies/v2",
+      "via": "api",
+      "currencies": [
+        "EUR",
+        "USD",
+        "GBP",
+        "PLN"
+      ],
+      "rateDate": "2026-12-18",
+      "rateType": "card"
     },
     "idea": {
       "status": "not_updated",
@@ -185,13 +185,14 @@
       ],
       "rateDate": null
     },
-    "piraeus": {
+    "kredo": {
       "status": "updated",
-      "source": "https://www.piraeusbank.ua/",
-      "via": "browser",
+      "source": "https://kredobank.com.ua/info/kursy-valyut/commercial",
+      "via": "html",
       "currencies": [
         "USD",
-        "EUR"
+        "EUR",
+        "PLN"
       ],
       "rateDate": null
     },
@@ -208,13 +209,24 @@
       "rateType": "cash",
       "branch": "Головний офіс, Полтава"
     },
-    "kredo": {
+    "piraeus": {
       "status": "updated",
-      "source": "https://kredobank.com.ua/info/kursy-valyut/commercial",
-      "via": "html",
+      "source": "https://www.piraeusbank.ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
+    },
+    "ukrcapital": {
+      "status": "updated",
+      "source": "https://www.ukrcapital.com.ua/",
+      "via": "browser",
       "currencies": [
         "USD",
         "EUR",
+        "GBP",
         "PLN"
       ],
       "rateDate": null
@@ -230,28 +242,6 @@
       ],
       "rateDate": "2026-12-18"
     },
-    "ukrcapital": {
-      "status": "updated",
-      "source": "https://www.ukrcapital.com.ua/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP",
-        "PLN"
-      ],
-      "rateDate": null
-    },
-    "alliance": {
-      "status": "updated",
-      "source": "https://alb.ua/uk",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
-    },
     "bank34": {
       "status": "updated",
       "source": "https://bank34.ua/",
@@ -260,6 +250,16 @@
         "USD",
         "EUR",
         "GBP"
+      ],
+      "rateDate": null
+    },
+    "alliance": {
+      "status": "updated",
+      "source": "https://www.alb.ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR"
       ],
       "rateDate": null
     },
@@ -273,7 +273,7 @@
         "status": "not_updated",
         "reason": "https://industrialbank.ua/ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-18T07:24:29.941Z"
+        "checkedAt": "2026-12-18T08:44:15.318Z"
       }
     },
     "grant": {
@@ -361,9 +361,9 @@
       "rateDate": "2026-12-18",
       "rateType": "online"
     },
-    "accord": {
+    "unex": {
       "status": "updated",
-      "source": "https://accordbank.com.ua/",
+      "source": "https://unexbank.ua/",
       "via": "html",
       "currencies": [
         "USD",
@@ -381,12 +381,12 @@
         "status": "not_updated",
         "reason": "https://altbank.ua/: robots.txt HTTP 500",
         "attempts": 1,
-        "checkedAt": "2026-12-18T07:24:32.628Z"
+        "checkedAt": "2026-12-18T08:44:18.317Z"
       }
     },
-    "unex": {
+    "accord": {
       "status": "updated",
-      "source": "https://unexbank.ua/",
+      "source": "https://accordbank.com.ua/",
       "via": "html",
       "currencies": [
         "USD",
@@ -416,7 +416,7 @@
         "status": "not_updated",
         "reason": "https://avgd.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-18T07:24:34.426Z"
+        "checkedAt": "2026-12-18T08:44:19.722Z"
       }
     },
     "bizbank": {
@@ -440,9 +440,9 @@
       "rateDate": "2026-12-18",
       "rateType": "cash"
     },
-    "metabank": {
+    "oksi": {
       "status": "updated",
-      "source": "https://www.mbank.com.ua/",
+      "source": "https://oxibank.ua/",
       "via": "html",
       "currencies": [
         "USD",
@@ -460,7 +460,7 @@
         "status": "not_updated",
         "reason": "https://www.fbank.com.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-18T07:24:35.924Z"
+        "checkedAt": "2026-12-18T08:44:21.224Z"
       }
     },
     "trust-capital": {
@@ -473,7 +473,7 @@
         "status": "not_updated",
         "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-18T07:24:37.331Z"
+        "checkedAt": "2026-12-18T08:44:22.937Z"
       }
     },
     "clearing": {
@@ -485,19 +485,31 @@
         "EUR",
         "GBP"
       ],
-      "rateDate": "2026-12-17",
+      "rateDate": "2026-12-18",
       "rateType": "cash",
       "branch": "Головний офіс, м. Київ, вул. Борисоглібська, 5-A"
     },
-    "oksi": {
+    "metabank": {
       "status": "updated",
-      "source": "https://oxibank.ua/",
+      "source": "https://www.mbank.com.ua/",
       "via": "html",
       "currencies": [
         "USD",
         "EUR"
       ],
       "rateDate": null
+    },
+    "sky": {
+      "status": "updated",
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates",
+      "via": "api",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null,
+      "rateType": "cash",
+      "branch": "Київське відділення №1"
     },
     "pinbank": {
       "status": "updated",
@@ -510,20 +522,6 @@
       ],
       "rateDate": null
     },
-    "sky": {
-      "status": "updated",
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates",
-      "via": "reserve-render",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null,
-      "rateType": "cash",
-      "branch": "Київське відділення №1",
-      "primaryReason": "fetch failed",
-      "localFallback": null
-    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms",
@@ -533,7 +531,7 @@
         "status": "not_updated",
         "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms",
         "attempts": 1,
-        "checkedAt": "2026-12-18T07:25:27.459Z"
+        "checkedAt": "2026-12-18T08:45:11.926Z"
       }
     },
     "krystal": {
@@ -561,7 +559,7 @@
     "komin": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms"
   },
   "note": "Жодні попередні JSON не видаляються та не отримуються зі сторонніх агрегаторів.",
-  "primaryUpdated": 33,
+  "primaryUpdated": 34,
   "fallbackUpdated": 1,
-  "reserveUpdated": 3
+  "reserveUpdated": 2
 }
