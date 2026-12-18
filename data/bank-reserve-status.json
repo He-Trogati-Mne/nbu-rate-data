@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T18:05:04.969Z",
-  "runId": "50355825502",
+  "checkedAt": "2026-12-18T18:53:04.484Z",
+  "runId": "50364680760",
   "updated": 0,
   "banks": {
     "raif": {
@@ -19,12 +19,21 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "poltava": {
+      "status": "not_updated",
+      "reason": "Reserve HTTP 502",
+      "attempts": 2
+    },
     "polikom": {
       "status": "not_updated",
       "reason": "Reserve HTTP 502",
       "attempts": 2
     },
     "industrial": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "radabank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },

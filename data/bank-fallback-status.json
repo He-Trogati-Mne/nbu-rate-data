@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T18:05:04.937Z",
-  "runId": "50355825502",
+  "checkedAt": "2026-12-18T18:53:04.435Z",
+  "runId": "50364680760",
   "banks": {
     "raif": {
       "status": "not_updated",
@@ -25,6 +25,12 @@
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "poltava": {
+      "status": "not_updated",
+      "primaryReason": "https://poltavabank.com/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "polikom": {
       "status": "not_updated",
@@ -52,6 +58,12 @@
       "branch": "Центральне відділення, Одеса",
       "rateType": "cash",
       "rateDate": null
+    },
+    "radabank": {
+      "status": "not_updated",
+      "primaryReason": "https://www.radabank.com.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "altbank": {
       "status": "not_updated",
@@ -97,5 +109,5 @@
     }
   },
   "updated": 1,
-  "total": 14
+  "total": 16
 }
