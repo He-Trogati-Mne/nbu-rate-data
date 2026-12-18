@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-18T13:46:19.744Z",
-  "runId": "50307626026",
+  "checkedAt": "2026-12-18T14:56:10.146Z",
+  "runId": "50320176170",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -59,15 +59,15 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "universal": {
       "status": "not_updated",
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
