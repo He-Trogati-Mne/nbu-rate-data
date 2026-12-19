@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T15:15:28.119Z",
-  "runId": "50503348691",
+  "checkedAt": "2026-12-19T15:40:10.954Z",
+  "runId": "50505807629",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -38,6 +38,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "https://www.grant.ua/: robots.txt network: page.goto: net::ERR_EMPTY_RESPONSE at https://www.grant.ua/robots.txt",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "mtb": {
       "status": "updated",
       "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
@@ -54,10 +60,19 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "altbank": {
       "status": "delegated",
@@ -115,6 +130,6 @@
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
-  "total": 16
+  "updated": 2,
+  "total": 17
 }
