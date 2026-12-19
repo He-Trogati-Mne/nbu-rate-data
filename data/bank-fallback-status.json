@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T16:36:53.277Z",
-  "runId": "50511694301",
+  "checkedAt": "2026-12-19T19:20:18.201Z",
+  "runId": "50528721934",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -71,6 +71,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "avangard": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
     "agroprosperis": {
       "status": "not_updated",
       "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: готівкові курси USD/EUR неповні або не пройшли перевірку",
@@ -83,12 +89,6 @@
         }
       ],
       "reason": "no_unambiguous_rates"
-    },
-    "avangard": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
     },
     "family": {
       "status": "delegated",
