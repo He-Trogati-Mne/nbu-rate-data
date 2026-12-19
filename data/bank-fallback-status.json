@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T07:10:23.614Z",
-  "runId": "50457986705",
+  "checkedAt": "2026-12-19T08:24:45.490Z",
+  "runId": "50464621770",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -32,15 +32,27 @@
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
+    "grant": {
+      "status": "not_updated",
+      "primaryReason": "https://www.grant.ua/: robots.txt network: page.goto: net::ERR_EMPTY_RESPONSE at https://www.grant.ua/robots.txt",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
     },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "mtb": {
       "status": "updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "primaryReason": "https://mtb.ua/currency: HTTP 504",
       "attempts": [],
       "source": "https://mtb.ua/currency",
       "via": "verified-city-adapter",
@@ -54,10 +66,19 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "unex": {
       "status": "not_updated",
@@ -121,6 +142,6 @@
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
-  "total": 17
+  "updated": 2,
+  "total": 19
 }

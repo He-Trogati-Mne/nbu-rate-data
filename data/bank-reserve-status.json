@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-19T07:10:27.741Z",
-  "runId": "50457986705",
-  "updated": 2,
+  "checkedAt": "2026-12-19T08:24:49.650Z",
+  "runId": "50464621770",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -18,12 +18,6 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
-    },
-    "radabank": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -57,6 +51,18 @@
       "status": "not_updated",
       "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
       "attempts": 1
+    },
+    "grant": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.grant.ua/"
+    },
+    "globus": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://globusbank.com.ua/"
     },
     "unex": {
       "status": "skipped",
