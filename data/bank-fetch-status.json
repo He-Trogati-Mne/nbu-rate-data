@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T10:36:14.080Z",
-  "runId": "50476639735",
+  "checkedAt": "2026-12-19T10:45:07.088Z",
+  "runId": "50477568956",
   "updated": 34,
   "refreshed": 34,
   "total": 48,
@@ -66,7 +66,7 @@
         "status": "not_updated",
         "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-19T10:36:21.584Z"
+        "checkedAt": "2026-12-19T10:45:14.289Z"
       }
     },
     "ukrgas": {
@@ -79,17 +79,6 @@
       ],
       "rateDate": "2026-12-19",
       "rateType": "cash"
-    },
-    "ukrexim": {
-      "status": "updated",
-      "source": "https://www.eximb.com/ua/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
-      ],
-      "rateDate": null
     },
     "oschad": {
       "status": "updated",
@@ -132,6 +121,18 @@
       "rateDate": "2026-12-18",
       "rateType": "cash"
     },
+    "globus": {
+      "status": "updated",
+      "source": "https://globusbank.com.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "rateDate": null,
+      "rateType": "cash"
+    },
     "pravex": {
       "status": "updated",
       "source": "https://www.intesasanpaolobank.ua/kursy-valyut",
@@ -143,6 +144,17 @@
       ],
       "rateDate": "2026-12-19",
       "rateType": "cash"
+    },
+    "ukrexim": {
+      "status": "updated",
+      "source": "https://www.eximb.com/ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "rateDate": null
     },
     "tas": {
       "status": "updated",
@@ -157,32 +169,26 @@
       "rateDate": "2026-12-19",
       "rateType": "card"
     },
-    "otp": {
+    "idea": {
+      "status": "not_updated",
+      "reason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
+      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
+      "previousSource": "minfin.com.ua"
+    },
+    "piraeus": {
       "status": "updated",
-      "source": "https://www.otpbank.com.ua/",
-      "via": "html",
+      "source": "https://www.piraeusbank.ua/",
+      "via": "browser",
       "currencies": [
         "USD",
         "EUR"
       ],
       "rateDate": null
     },
-    "globus": {
+    "otp": {
       "status": "updated",
-      "source": "https://globusbank.com.ua/",
+      "source": "https://www.otpbank.com.ua/",
       "via": "html",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
-      ],
-      "rateDate": null,
-      "rateType": "cash"
-    },
-    "piraeus": {
-      "status": "updated",
-      "source": "https://www.piraeusbank.ua/",
-      "via": "browser",
       "currencies": [
         "USD",
         "EUR"
@@ -222,14 +228,8 @@
         "status": "not_updated",
         "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
         "attempts": 1,
-        "checkedAt": "2026-12-19T10:36:54.684Z"
+        "checkedAt": "2026-12-19T10:45:46.889Z"
       }
-    },
-    "idea": {
-      "status": "not_updated",
-      "reason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
-      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
-      "previousSource": "minfin.com.ua"
     },
     "ukrcapital": {
       "status": "updated",
@@ -275,18 +275,8 @@
         "status": "not_updated",
         "reason": "https://industrialbank.ua/ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-19T10:36:23.491Z"
+        "checkedAt": "2026-12-19T10:45:15.801Z"
       }
-    },
-    "alliance": {
-      "status": "updated",
-      "source": "https://alb.ua/uk",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
     },
     "asvio": {
       "status": "updated",
@@ -298,6 +288,16 @@
       ],
       "rateDate": null,
       "rateType": "cash"
+    },
+    "alliance": {
+      "status": "updated",
+      "source": "https://www.alb.ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
     },
     "mtb": {
       "status": "updated",
@@ -378,7 +378,7 @@
         "status": "not_updated",
         "reason": "https://altbank.ua/: robots.txt HTTP 500",
         "attempts": 1,
-        "checkedAt": "2026-12-19T10:36:26.283Z"
+        "checkedAt": "2026-12-19T10:45:18.987Z"
       }
     },
     "universal": {
@@ -414,12 +414,6 @@
           }
         ],
         "reason": "no_unambiguous_rates"
-      },
-      "reserve": {
-        "status": "not_updated",
-        "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: готівкові курси USD/EUR неповні або не пройшли перевірку",
-        "attempts": 1,
-        "checkedAt": "2026-12-19T10:37:46.484Z"
       }
     },
     "avangard": {
@@ -432,7 +426,7 @@
         "status": "not_updated",
         "reason": "https://avgd.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-19T10:36:27.787Z"
+        "checkedAt": "2026-12-19T10:45:20.597Z"
       }
     },
     "bizbank": {
@@ -475,7 +469,7 @@
         "status": "not_updated",
         "reason": "https://www.fbank.com.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-19T10:36:29.192Z"
+        "checkedAt": "2026-12-19T10:45:22.097Z"
       }
     },
     "trust-capital": {
@@ -488,7 +482,7 @@
         "status": "not_updated",
         "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-19T10:36:30.498Z"
+        "checkedAt": "2026-12-19T10:45:23.488Z"
       }
     },
     "clearing": {
@@ -536,7 +530,7 @@
         "status": "not_updated",
         "reason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: Timeout 15000ms exceeded.",
         "attempts": 1,
-        "checkedAt": "2026-12-19T10:38:30.890Z"
+        "checkedAt": "2026-12-19T10:46:30.398Z"
       }
     },
     "komin": {
@@ -548,7 +542,7 @@
         "status": "not_updated",
         "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms",
         "attempts": 1,
-        "checkedAt": "2026-12-19T10:39:19.794Z"
+        "checkedAt": "2026-12-19T10:47:19.099Z"
       }
     },
     "krystal": {
@@ -565,8 +559,8 @@
   "errors": {
     "pivdenny": "https://bank.com.ua/currency-metals-rates: HTTP 403",
     "lviv": "https://banklviv.ua/exchages: HTTP 403",
-    "polikom": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
     "idea": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
+    "polikom": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
     "industrial": "https://industrialbank.ua/ua/: HTTP 403",
     "unex": "https://unexbank.ua/: HTTP 403",
     "altbank": "https://altbank.ua/: robots.txt HTTP 500",
