@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-19T19:20:18.201Z",
-  "runId": "50528721934",
+  "checkedAt": "2026-12-19T19:58:38.052Z",
+  "runId": "50532554038",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -17,6 +17,12 @@
     "lviv": {
       "status": "not_updated",
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -71,12 +77,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "avangard": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
     "agroprosperis": {
       "status": "not_updated",
       "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: готівкові курси USD/EUR неповні або не пройшли перевірку",
@@ -89,6 +89,12 @@
         }
       ],
       "reason": "no_unambiguous_rates"
+    },
+    "avangard": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "family": {
       "status": "delegated",
@@ -116,5 +122,5 @@
     }
   },
   "updated": 1,
-  "total": 16
+  "total": 17
 }
