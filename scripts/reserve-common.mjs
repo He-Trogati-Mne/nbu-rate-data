@@ -25,7 +25,7 @@ export async function planCollectors(env=process.env, request=fetch){
  }
 }
 export const restricted=s=>/robots\.txt (?:disallows|unexpected|HTTP)|\b(?:401|403|429)\b|captcha|access.denied|access.restricted|forbidden/i.test(String(s||''));
-export const eligible=(id,v)=>Object.hasOwn(sources,id)&&sources[id].length>0&&v?.status!=='updated'&&!restricted(v?.reason)&&!restricted(v?.reserve?.reason)&&!v?.fallback?.attempts?.some(a=>[401,403,429].includes(a.http)||restricted(a.reason));
+export const eligible=(id,v)=>Object.hasOwn(sources,id)&&sources[id].length>0&&v?.status!=='updated'&&v?.reasonCode!=='no_cash_quotes'&&!restricted(v?.reason)&&!restricted(v?.reserve?.reason)&&!v?.fallback?.attempts?.some(a=>[401,403,429].includes(a.http)||restricted(a.reason));
 export const temporaryFailure = s => !restricted(s) &&
  /robots\.txt network:|timeout|timed out|ERR_(?:CONNECTION_(?:TIMED_OUT|RESET|CLOSED)|NAME_NOT_RESOLVED)|ETIMEDOUT|ENOTFOUND|ECONNRESET|EAI_AGAIN|ERR_CERT_|fetch failed|Network\.getResponseBody|Protocol error/i.test(s||'');
 export function scheduledRetries(banks, filter='') {
