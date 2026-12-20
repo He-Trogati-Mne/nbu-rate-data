@@ -9,31 +9,30 @@ export function parseRobots(text,url){
 
 export async function readCib(url, timeout) {
  if(!['https://cib.com.ua/robots.txt','https://cib.com.ua/uk/converter-valut'].includes(url))throw Error('Unexpected CIB URL');
- const {get}=await import('node:https');
- return new Promise((resolve,reject)=>{
-  const req=get(url,{headers:{'User-Agent':BOT},signal:AbortSignal.timeout(timeout)},res=>{
-   const status=res.statusCode;
-   if(status!==200){res.resume();resolve({status,url});return;}
-   const chunks=[];
-   let bytes=0;
-   res.on('error',reject);
-   res.on('data',chunk=>{
-    bytes+=chunk.length;
-    if(bytes>2000000){res.destroy(Error('CIB response too large'));return;}
-    chunks.push(chunk);
-   });
-   res.on('end',()=>resolve({status,url,text:async()=>Buffer.concat(chunks).toString('utf8')}));
-  });
-  req.on('error',e=>reject(e.name==='AbortError'?Error('CIB timeout after '+timeout+'ms'):e));
- });
+ const limit=url.endsWith('/robots.txt')?512000:2000000;
+ const res=await fetch(url,{headers:{'User-Agent':BOT,'Accept-Language':'uk-UA,uk;q=0.9'},
+  signal:AbortSignal.timeout(timeout),redirect:'manual'});
+ const status=res.status;
+ if(status!==200){await res.body?.cancel();return {status,url};}
+ if(!res.body)throw Error('Empty CIB response');
+ const chunks=[];
+ let bytes=0;
+ for await (const chunk of res.body) {
+  bytes+=chunk.byteLength;
+  if(bytes>limit)throw Error('CIB response too large');
+  chunks.push(chunk);
+ }
+ if(!bytes)throw Error('Empty CIB response');
+ return {status,url,text:async()=>Buffer.concat(chunks).toString('utf8')};
 }
 async function loadPolicy(origin, page) {
  const url=origin+'/robots.txt';
- const timeout=origin==='https://globusbank.com.ua'?30000:15000;
+ const timeout=['https://globusbank.com.ua','https://www.policombank.com','https://www.ii-bank.com.ua'].includes(origin)
+  ?30000:origin==='https://cib.com.ua'?22000:15000;
  try {
   const response=page
    ? await page.goto(url,{waitUntil:'domcontentloaded',timeout})
-   : origin==='https://cib.com.ua' ? await readCib(url,48000)
+   : origin==='https://cib.com.ua' ? await readCib(url,timeout)
    : await fetch(url,{headers:{'User-Agent':BOT},signal:AbortSignal.timeout(timeout),redirect:'error'});
   if(!response)throw Error('robots.txt unexpected empty response');
   const final=new URL(page?response.url():response.url||url);
@@ -51,6 +50,7 @@ async function loadPolicy(origin, page) {
   }else{
    text=await response.text();
   }
+  if(origin==='https://cib.com.ua' && text.trim() && !/^\s*user-agent\s*:/im.test(text))throw Error('robots.txt unexpected document');
   if(/<(?:!doctype\s+html|html|iframe|script)\b/i.test(text))throw Error('robots.txt unexpected HTML');
   return text;
  }catch(e){
@@ -78,7 +78,7 @@ export async function checkRobots(url,page) {
 export async function checkBankRobots(url,page) {
  try {await checkRobots(url,page);}
  catch(e){
-  if(e.message!=='robots.txt HTTP 403')throw e;
+  if(e.message!=='robots.txt HTTP 403' || new URL(url).hostname==='cib.com.ua')throw e;
   console.log('bank policy:',new URL(url).hostname,'robots.txt HTTP 403 (unavailable)');
  }
 }
