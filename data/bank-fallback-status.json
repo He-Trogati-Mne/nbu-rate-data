@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T11:21:07.583Z",
-  "runId": "50618172448",
+  "checkedAt": "2026-12-20T11:57:56.794Z",
+  "runId": "50621666158",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -77,11 +77,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "agroprosperis": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-20 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-20 банк не опублікував готівкові курси USD/EUR (прочерки)"
+      "reason": "Could not verify robots.txt"
     },
     "avangard": {
       "status": "delegated",
@@ -89,11 +89,11 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
+    "agroprosperis": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-20 банк не опублікував готівкові курси USD/EUR (прочерки)",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-20 банк не опублікував готівкові курси USD/EUR (прочерки)"
     },
     "family": {
       "status": "delegated",
