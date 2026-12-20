@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-20T21:08:33.224274+00:00",
-  "runId": "50680117572",
-  "updated": 5,
+  "checkedAt": "2026-12-20T21:30:50.527802+00:00",
+  "runId": "50682435902",
+  "updated": 6,
   "total": 10,
-  "quoteRows": 46,
+  "quoteRows": 49,
   "settlements": 12,
-  "failed": 5,
+  "failed": 4,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -53,9 +53,12 @@
       "source": "https://www.policombank.com/kurs-valjut"
     },
     "radabank": {
-      "status": "error",
-      "reason": "robots.txt HTTP 403; source skipped",
-      "source": "https://www.radabank.com.ua/"
+      "status": "updated",
+      "rows": 3,
+      "source": "https://www.radabank.com.ua/",
+      "settlements": [
+        "Дніпро"
+      ]
     },
     "kredo": {
       "status": "updated",

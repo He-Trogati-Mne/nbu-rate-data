@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T21:11:39.781Z",
-  "runId": "50680117572",
+  "checkedAt": "2026-12-20T21:33:22.003Z",
+  "runId": "50682435902",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -28,7 +28,7 @@
     },
     "polikom": {
       "status": "not_updated",
-      "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: net::ERR_ADDRESS_UNREACHABLE at https://www.policombank.com/robots.txt",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
@@ -53,11 +53,26 @@
       "rateType": "cash",
       "rateDate": null
     },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "unex": {
       "status": "not_updated",
@@ -109,11 +124,11 @@
     },
     "mib": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: net::ERR_ADDRESS_UNREACHABLE at https://www.ii-bank.com.ua/robots.txt",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
-  "total": 17
+  "updated": 2,
+  "total": 18
 }
