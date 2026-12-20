@@ -145,6 +145,20 @@ function tableRows(table) {
         [...r[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c=>stripHtmlTags(c[1])));
 }
 
+// Some days the bank explicitly publishes dashes in both cash rows.
+// A card or online quote on the same page must never replace a cash quote.
+export function emptyAgroCashDate(html, now=new Date()) {
+    const text=stripHtmlTags(html.replace(/<template\b[^>]*>[^]*?<\/template>/gi,' '))
+        .replace(/&(?:ndash|mdash|minus|#8211|#8212|#45);/gi,'–');
+    const stamp=text.match(/на сьогодні[,:]?\s*(\d{2}\.\d{2}\.\d{4})\b/i);
+    const date=stamp && pageDate(stamp[1]);
+    if (!date || !isFreshDate(date,now)) return null;
+    const parts=text.split(/Курс валют для готівкових операцій/i);
+    if(parts.length!==2)return null;
+    const cash=parts[1].split(/Відділення банку|Курс валют (?:для|в)\s/i)[0];
+    return /Валюта\s+(?:Код\s+)?Купівля\s+Продаж\s+долар США\s+(?:USD\s+)?[-–—−]\s+[-–—−]\s+євро\s+(?:EUR\s+)?[-–—−]\s+[-–—−]\s*$/i.test(cash) ? date : null;
+}
+
 export function parseBankWidget(id, html, anchors, now = new Date()) {
     if (!widgetBanks.has(id) || typeof html !== 'string') return null;
     const data = {};
@@ -320,6 +334,8 @@ export function parseBankWidget(id, html, anchors, now = new Date()) {
                 rows(stripHtmlTags(card),pairRow);
         }
         if (!usableRates(data)) {
+            // A header must supply its own pair. Never splice it into a partial cash table.
+            if (Object.keys(data).length) return null;
             const header = html.match(/<a\b[^>]*class=["'][^"']*\bheader-exchange\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/i)?.[1];
             if (!header) return null;
             for (const [,li] of header.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)) {
