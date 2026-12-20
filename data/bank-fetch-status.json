@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T13:16:53.395Z",
-  "runId": "50629772564",
+  "checkedAt": "2026-12-20T15:29:54.436Z",
+  "runId": "50643730810",
   "updated": 34,
   "refreshed": 34,
   "total": 48,
@@ -43,15 +43,13 @@
       "rateDate": "2026-12-20",
       "rateType": "cash"
     },
-    "pumb": {
+    "ukrgas": {
       "status": "updated",
-      "source": "https://about.pumb.ua/info/currency_converter",
+      "source": "https://ugb.ua/",
       "via": "html",
       "currencies": [
-        "USD",
         "EUR",
-        "GBP",
-        "PLN"
+        "USD"
       ],
       "rateDate": "2026-12-20",
       "rateType": "cash"
@@ -66,16 +64,18 @@
         "status": "not_updated",
         "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-20T13:16:57.465Z"
+        "checkedAt": "2026-12-20T15:29:57.712Z"
       }
     },
-    "ukrgas": {
+    "pumb": {
       "status": "updated",
-      "source": "https://ugb.ua/",
+      "source": "https://about.pumb.ua/info/currency_converter",
       "via": "html",
       "currencies": [
+        "USD",
         "EUR",
-        "USD"
+        "GBP",
+        "PLN"
       ],
       "rateDate": "2026-12-20",
       "rateType": "cash"
@@ -97,17 +97,6 @@
       "previousUpdatedAt": null,
       "previousSource": null
     },
-    "a-bank": {
-      "status": "updated",
-      "source": "https://a-bank.com.ua/backend/api/v1/rates",
-      "via": "api",
-      "currencies": [
-        "EUR",
-        "USD"
-      ],
-      "rateDate": "2026-12-20",
-      "rateType": "cash"
-    },
     "credit-agricole": {
       "status": "updated",
       "source": "https://credit-agricole.ua/kurs-valyut",
@@ -119,6 +108,17 @@
         "PLN"
       ],
       "rateDate": "2026-12-18",
+      "rateType": "cash"
+    },
+    "a-bank": {
+      "status": "updated",
+      "source": "https://a-bank.com.ua/backend/api/v1/rates",
+      "via": "api",
+      "currencies": [
+        "EUR",
+        "USD"
+      ],
+      "rateDate": "2026-12-20",
       "rateType": "cash"
     },
     "ukrexim": {
@@ -169,12 +169,6 @@
       "rateDate": null,
       "rateType": "cash"
     },
-    "idea": {
-      "status": "not_updated",
-      "reason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
-      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
-      "previousSource": "minfin.com.ua"
-    },
     "otp": {
       "status": "updated",
       "source": "https://www.otpbank.com.ua/",
@@ -184,6 +178,12 @@
         "EUR"
       ],
       "rateDate": null
+    },
+    "idea": {
+      "status": "not_updated",
+      "reason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
+      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
+      "previousSource": "minfin.com.ua"
     },
     "piraeus": {
       "status": "updated",
@@ -206,6 +206,18 @@
       ],
       "rateDate": null
     },
+    "polikom": {
+      "status": "not_updated",
+      "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "previousUpdatedAt": "2026-12-18T14:54:35.809Z",
+      "previousSource": "www.policombank.com",
+      "reserve": {
+        "status": "not_updated",
+        "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+        "attempts": 1,
+        "checkedAt": "2026-12-20T15:30:46.840Z"
+      }
+    },
     "poltava": {
       "status": "updated",
       "source": "https://poltavabank.com/",
@@ -218,18 +230,6 @@
       "rateDate": "2026-12-20",
       "rateType": "cash",
       "branch": "Головний офіс, Полтава"
-    },
-    "polikom": {
-      "status": "not_updated",
-      "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "previousUpdatedAt": "2026-12-18T14:54:35.809Z",
-      "previousSource": "www.policombank.com",
-      "reserve": {
-        "status": "not_updated",
-        "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-        "attempts": 1,
-        "checkedAt": "2026-12-20T13:17:43.774Z"
-      }
     },
     "ukrcapital": {
       "status": "updated",
@@ -274,7 +274,7 @@
         "status": "not_updated",
         "reason": "https://industrialbank.ua/ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-20T13:16:59.063Z"
+        "checkedAt": "2026-12-20T15:29:59.204Z"
       }
     },
     "grant": {
@@ -378,7 +378,7 @@
         "status": "not_updated",
         "reason": "https://altbank.ua/: robots.txt HTTP 500",
         "attempts": 1,
-        "checkedAt": "2026-12-20T13:17:01.666Z"
+        "checkedAt": "2026-12-20T15:30:01.841Z"
       }
     },
     "universal": {
@@ -415,7 +415,7 @@
         "status": "not_updated",
         "reason": "https://avgd.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-20T13:17:03.063Z"
+        "checkedAt": "2026-12-20T15:30:03.506Z"
       }
     },
     "bizbank": {
@@ -437,7 +437,7 @@
         "status": "not_updated",
         "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
         "attempts": 1,
-        "checkedAt": "2026-12-20T13:18:24.453Z"
+        "checkedAt": "2026-12-20T15:31:26.416Z"
       }
     },
     "metabank": {
@@ -460,7 +460,7 @@
         "status": "not_updated",
         "reason": "https://www.fbank.com.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-20T13:17:04.465Z"
+        "checkedAt": "2026-12-20T15:30:05.318Z"
       }
     },
     "trust-capital": {
@@ -473,7 +473,7 @@
         "status": "not_updated",
         "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-20T13:17:06.059Z"
+        "checkedAt": "2026-12-20T15:30:06.812Z"
       }
     },
     "clearing": {
@@ -531,7 +531,7 @@
         "status": "not_updated",
         "reason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: Timeout 30000ms exceeded.",
         "attempts": 1,
-        "checkedAt": "2026-12-20T13:19:22.764Z"
+        "checkedAt": "2026-12-20T15:32:25.010Z"
       }
     },
     "krystal": {
