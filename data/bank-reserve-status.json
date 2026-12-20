@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T01:28:15.181Z",
-  "runId": "50564772948",
+  "checkedAt": "2026-12-20T03:56:43.755Z",
+  "runId": "50577888915",
   "updated": 2,
   "banks": {
     "raif": {
@@ -45,9 +45,30 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "polikom": {
       "status": "not_updated",
       "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": 1
+    },
+    "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "agroprosperis": {
+      "status": "not_updated",
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: готівкові курси USD/EUR неповні або не пройшли перевірку",
       "attempts": 1
     },
     "mib": {
