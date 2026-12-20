@@ -303,3 +303,40 @@ for (const [id,url] of Object.entries({
    'trust-capital':'https://tc-bank.com/ua/kursy-valyut.html',industrial:'https://industrialbank.ua/ua/'
 })) assert.ok(sources[id].includes(url));
 console.log('Idea Bank cash-only data and v8 approved URLs passed');
+
+const {emptyAgroCashDate}=await import('./bank-widgets.mjs');
+const missingAP=apFull.replace('45.22','&ndash;').replace('45.59','–').replace('48.40','—').replace('49.05','-');
+assert.equal(emptyAgroCashDate(missingAP,now),'2026-12-16');
+assert.equal(parse('agroprosperis',missingAP),null);
+assert.equal(emptyAgroCashDate(compact.replace('45,10 45,60','– –').replace('48,70 49,20','– –'),now),'2026-12-16');
+for (const html of [apFull,missingAP.replace('16.12','07.11'),missingAP.replace('&ndash;','45.22'),missingAP.replace('готівкових','карткових')])
+    assert.equal(emptyAgroCashDate(html,now),null);
+assert.equal(eligible('agroprosperis',{status:'not_updated',reasonCode:'no_cash_quotes'}),false);
+const cityPolikom=[...cityRows,{...cityRows[0],currency:'PLN',...pln}].map(r=>({...r,
+    provider:'polikom',settlement:'Чернігів',scope:'branch',branch:'м. Чернігів, проспект Перемоги, 39',
+    source:'https://www.policombank.com/kurs-valjut',publishedPrecision:'date'}));
+const pcFallback=rows=>currentBranch('polikom',{data:{chernihiv:rows}},{sources:{polikom:{status:'updated'}},checkedAt},start,anchors,
+    {data:{...base,PLN:pln},rateDate:'2026-12-15'},now);
+assert.deepEqual(pcFallback(cityPolikom)?.data,{...base,PLN:pln});
+assert.equal(pcFallback(cityPolikom.slice(0,2)),null);
+for(const edit of [{state:'saved'},{publishedAt:null},{branch:'Other'},{checkedAt:start},{scope:'city'},{source:'https://example.invalid/'}])
+    assert.equal(pcFallback(cityPolikom.map(r=>({...r,...edit}))),null);
+const cibUrl='https://cib.com.ua/uk/converter-valut';
+const beforeCib=globalThis.fetch;
+try {
+    for (const code of [200,301,403,429,500]) {
+        globalThis.fetch=async (url,opts)=>{
+            assert.equal(url,cibUrl);assert.equal(opts.redirect,'manual');
+            return new Response(cib,{status:code});
+        };
+        const r=await readCib(cibUrl,1500);
+        assert.equal(r.status,code);
+        if (code===200) assert.deepEqual(parse('komin',await r.text()).data,all);
+        else assert.equal(r.text,undefined);
+    }
+    globalThis.fetch=async()=>new Response('a'.repeat(2000001));
+    await assert.rejects(readCib(cibUrl,1500),/too large/);
+    globalThis.fetch=async()=>new Response('Denied',{status:403});
+    await assert.rejects(checkBankRobots(cibUrl),/HTTP 403/);
+} finally {globalThis.fetch=beforeCib;}
+console.log('Verified CIB fetch, AP cash gaps and Polikom same-run branch fallback');
