@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T15:29:54.521Z",
-  "runId": "50643730810",
+  "checkedAt": "2026-12-20T15:57:25.427Z",
+  "runId": "50646628439",
   "updated": 2,
   "banks": {
     "raif": {
@@ -58,6 +58,11 @@
       "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": 1
     },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
+    },
     "unex": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -69,11 +74,6 @@
     "agroprosperis": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
     },
     "mib": {
       "status": "not_updated",
