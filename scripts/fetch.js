@@ -1,6 +1,6 @@
 import {
     BANK_CURRENCIES, stripHtmlTags, strictNumber, validDate, pageDate, sourceDate,
-    isFreshDate, usableRates, putPair, parseBankWidget, widgetBanks
+    isFreshDate, usableRates, putPair, parseBankWidget, widgetBanks, emptyAgroCashDate
 } from './bank-widgets.mjs';
 import {checkBankRobots as checkRobots,BOT,readOschadPage,readCib} from './robots-policy.mjs';
 import fs from 'node:fs/promises';
@@ -392,6 +392,10 @@ function parseOfficialTextVariants(id, html, anchors, isPlain = false) {
 
 function bankPageRates(id, html, anchors, isPlain = false) {
     const dedicated = parseDedicatedBankHtml(id, html, anchors, isPlain);
+    if (id === 'polikom') {
+        // Only the explicitly dated cash section, never a card table on the same page.
+        return dedicated && usableRates(dedicated) && publishedBankDate(id,html) ? dedicated : null;
+    }
     if (dedicated) return dedicated;
     const officialText = parseOfficialTextVariants(id, html, anchors, isPlain);
     if (officialText) return officialText;
@@ -581,6 +585,10 @@ async function saveOfficialBanks() {
     const statusFile = process.env.NBU_BANK_STATUS_FILE || 'bank-fetch-status.json';
     console.log(`banks   : перевіряємо ${selected.length} банків, тільки офіційні сайти`);
 
+    const noCash = (source,date) => ({
+        status:'not_updated', source, reasonCode:'no_cash_quotes',
+        reason:source+': на '+date+' банк не опублікував готівкові курси USD/EUR (прочерки)'
+    });
     const persist = async (bank, result, url, via, html, meta = {}) => {
         const rateDate = meta.rateDate ?? publishedBankDate(bank.id, html);
         if (rateDate) {
@@ -592,7 +600,11 @@ async function saveOfficialBanks() {
                 return false;
             }
         }
-        if (widgetBanks.has(bank.id)) {
+        if (bank.id === 'polikom') {
+            if (!isFreshDate(rateDate) || !usableRates(result)) return false;
+            meta.rateType = 'cash';
+        }
+        if (widgetBanks.has(bank.id) || bank.id === 'polikom') {
             const old = await readJson(bank.id);
             const lost = Object.keys(old?.data || {}).filter(c => BANK_CURRENCIES.includes(c) && !result[c]);
             if (lost.length || (old?.rateDate && (!rateDate || rateDate < old.rateDate))) {
@@ -630,7 +642,7 @@ async function saveOfficialBanks() {
         }
         let error = 'Не знайдено перевірених курсів у HTML';
         let hadAccessiblePage = false;
-        let hadForbiddenPage = false;
+        let hadForbiddenPage = false, cibNetworkError = false;
         const pageErrors = [];
         for (const url of bank.urls) {
             try {
@@ -641,7 +653,7 @@ async function saveOfficialBanks() {
                 } else {
                     await checkRobots(url);
                     if (bank.id === 'komin') {
-                        const response = await readCib(url, 40000);
+                        const response = await readCib(url, 22000);
                         if (response.status !== 200) throw Error('HTTP '+response.status);
                         html = await response.text();
                     } else {
@@ -651,6 +663,11 @@ async function saveOfficialBanks() {
                 hadAccessiblePage = true;
                 if (widgetBanks.has(bank.id)) {
                     const parsed = parseBankWidget(bank.id, html, anchors);
+                    if (!parsed && bank.id === 'agroprosperis') {
+                        const date = emptyAgroCashDate(html);
+                        // Give a dynamically refreshed table one chance to publish real prices.
+                        if (date) statuses[bank.id] = noCash(url,date);
+                    }
                     if (parsed) {
                         const {data, ...meta} = parsed;
                         if (await persist(bank, data, url, url === apiPath ? 'api' : 'html', html, meta)) return;
@@ -661,6 +678,8 @@ async function saveOfficialBanks() {
                 if (parsed && await persist(bank, parsed, url, 'html', html)) return;
             } catch (e) {
                 pageErrors.push(url + ": " + errorText(e));
+                // Only retry transient network failures, never an HTTP denial.
+                if (bank.id === 'komin') cibNetworkError = /timeout|timed out|fetch failed|ETIMEDOUT|ECONNRESET|EAI_AGAIN|aborted/i.test(errorText(e));
                 if (/HTTP (?:403|401|429)|robots\.txt (?:HTTP|disallows|unexpected)/i.test(e.message)) {
                     hadForbiddenPage = true;
                     break;
@@ -668,8 +687,8 @@ async function saveOfficialBanks() {
             }
         }
         error = hadForbiddenPage ? pageErrors.at(-1) : hadAccessiblePage ? 'Сторінку завантажено, але курси не розпізнані' : (pageErrors.join('; ') || error);
-        statuses[bank.id] = { status: 'not_updated', reason: statuses[bank.id]?.reason || error };
-        if (!hadForbiddenPage && bank.id !== 'oschad' && (bank.id !== 'komin' || hadAccessiblePage)) pendingPlaywright.push({ ...bank, urls: bank.urls.filter(u => u !== apiPath) });
+        statuses[bank.id] ??= { status: 'not_updated', reason: error };
+        if (!hadForbiddenPage && bank.id !== 'oschad' && (bank.id !== 'komin' || hadAccessiblePage || cibNetworkError)) pendingPlaywright.push({ ...bank, urls: bank.urls.filter(u => u !== apiPath) });
         else console.log(`bank    : ${bank.id} → ${error}, старий JSON збережено`);
     });
 
@@ -690,7 +709,7 @@ async function saveOfficialBanks() {
                         for (const url of bank.urls) {
                             try {
                                 await checkRobots(url, page);
-                                const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: ['altbank','komin','globus'].includes(bank.id) ? 35000 : 22000 });
+                                const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: ['altbank','globus'].includes(bank.id) ? 35000 : 22000 });
                                 if (!response || !response.ok()) {
                                     error = `${url}: HTTP ${response?.status() ?? 'unknown'}`;
                                     if([401,403,429].includes(response?.status()))break;
@@ -709,12 +728,18 @@ async function saveOfficialBanks() {
                                         const grid = page.locator('table.s-exchange-page-table').first();
                                         await grid.scrollIntoViewIfNeeded({timeout:3000}).catch(()=>{});
                                     }
-                                    const deadline = Date.now() + (['agroprosperis','poltava'].includes(bank.id) ? 20000 : 8500);
+                                    const renderStart = Date.now();
+                                    const deadline = renderStart + (['agroprosperis','poltava'].includes(bank.id) ? 20000 : 8500);
                                     error = url + ': немає повної перевіреної пари купівлі та продажу USD/EUR';
                                     do {
                                         const html = await page.content();
                                         let parsed = parseBankWidget(bank.id, html, anchors);
                                         if (bank.id === 'agroprosperis' && !parsed) {
+                                            const emptyDate = emptyAgroCashDate(html);
+                                            if (emptyDate && Date.now()-renderStart >= 3000) {
+                                                statuses[bank.id] = noCash(url,emptyDate);
+                                                return;
+                                            }
                                             const plain = stripHtmlTags(html);
                                             const reason = !/на сьогодні[,:]?\s*\d{2}\.\d{2}\.\d{4}/i.test(plain)
                                                 ? 'не знайдено дату курсу'
