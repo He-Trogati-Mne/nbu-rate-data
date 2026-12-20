@@ -62,6 +62,7 @@ export function parseRaif(rows,anchors){
  return complete(data)?{data,rateDate:null,rateType:'cash'}:null;
 }
 const citySources = {
+ polikom: ['Чернігів','https://www.policombank.com/kurs-valjut'],
  mtb: ['Одеса','https://mtb.ua/currency'],
  poltava: ['Полтава','https://poltavabank.com/'],
  radabank: ['Дніпро','https://www.radabank.com.ua/']
@@ -78,6 +79,8 @@ export function currentBranch(id,local,status,start,anchors,old,now=new Date()){
   r.state==='updated' && r.kind==='bank' && r.source===url && r.rateType==='cash' && Date.parse(r.checkedAt)===rowTime);
  const first=rows[0];
  if(!first?.branch)return null;
+ if(id==='polikom' && (!first.publishedAt || !/^м\.\s*Чернігів,\s*проспект Перемоги,\s*39$/i.test(first.branch)
+    || rows.some(r=>r.scope!=='branch' || r.publishedPrecision!=='date')))return null;
  const data={};
  for(const r of rows){
   if(r.branch!==first.branch || r.checkedAt!==first.checkedAt || r.publishedAt!==first.publishedAt || data[r.currency])return null;
@@ -103,6 +106,7 @@ async function main(){
  try{
   for(const [id,primary] of pending){
    const entry={status:'not_updated',primaryReason:primary.reason,attempts:[]};report.banks[id]=entry;
+   if(primary.reasonCode==='no_cash_quotes'){entry.reason=primary.reason;continue;}
    if(citySources[id]){
     const old=await read('data/'+id+'.json').catch(e=>{if(e.code!=='ENOENT')throw e;});
     const payload=currentBranch(id,local,localStatus,start,anchors,old);
