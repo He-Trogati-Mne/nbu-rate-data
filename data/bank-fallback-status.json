@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T05:07:58.586Z",
-  "runId": "50583997701",
+  "checkedAt": "2026-12-20T05:48:37.380Z",
+  "runId": "50587515016",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -28,7 +28,7 @@
     },
     "polikom": {
       "status": "not_updated",
-      "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
@@ -79,22 +79,21 @@
     },
     "agroprosperis": {
       "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: готівкові курси USD/EUR неповні або не пройшли перевірку",
-      "attempts": [
-        {
-          "url": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
-          "http": 200,
-          "tables": 1,
-          "status": "no_unambiguous_rates"
-        }
-      ],
-      "reason": "no_unambiguous_rates"
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-20 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "attempts": [],
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-20 банк не опублікував готівкові курси USD/EUR (прочерки)"
     },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "family": {
       "status": "delegated",
@@ -110,13 +109,7 @@
     },
     "mib": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: Timeout 15000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     }

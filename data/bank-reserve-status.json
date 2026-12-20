@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T05:08:02.748Z",
-  "runId": "50583997701",
+  "checkedAt": "2026-12-20T05:48:37.422Z",
+  "runId": "50587515016",
   "updated": 2,
   "banks": {
     "raif": {
@@ -55,7 +55,7 @@
     },
     "polikom": {
       "status": "not_updated",
-      "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": 1
     },
     "unex": {
@@ -67,18 +67,17 @@
       "reason": "restricted or no approved source"
     },
     "agroprosperis": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "komin": {
       "status": "not_updated",
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: готівкові курси USD/EUR неповні або не пройшли перевірку",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
     },
     "mib": {
       "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: Timeout 15000ms exceeded.",
-      "attempts": 1
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: CIB timeout after 48000ms",
+      "reason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": 1
     }
   },
