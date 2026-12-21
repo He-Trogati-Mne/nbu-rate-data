@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-21T23:05:25.685Z",
-  "runId": "50920643681",
-  "updated": 3,
+  "checkedAt": "2026-12-21T23:35:37.108Z",
+  "runId": "50926069097",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -18,6 +18,12 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
+    },
+    "radabank": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -39,47 +45,10 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
-    "lviv": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "pravex": {
-      "status": "not_updated",
-      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": 1
-    },
-    "idea": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "globus": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://globusbank.com.ua/"
-    },
-    "grant": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.grant.ua/"
-    },
-    "unex": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
-    },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
     }
   },
   "status": "finished"
