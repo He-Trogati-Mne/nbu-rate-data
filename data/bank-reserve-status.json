@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21T22:06:23.344Z",
-  "runId": "50909780132",
+  "checkedAt": "2026-12-21T23:05:25.685Z",
+  "runId": "50920643681",
   "updated": 3,
   "banks": {
     "raif": {
@@ -58,16 +58,11 @@
       "attempts": 1,
       "source": "https://globusbank.com.ua/"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
-    },
-    "poltava": {
+    "grant": {
       "status": "updated",
       "reason": null,
       "attempts": 1,
-      "source": "https://poltavabank.com/"
+      "source": "https://www.grant.ua/"
     },
     "unex": {
       "status": "skipped",
@@ -76,6 +71,11 @@
     "universal": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
     },
     "mib": {
       "status": "skipped",

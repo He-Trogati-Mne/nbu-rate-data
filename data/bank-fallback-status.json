@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21T22:06:23.310Z",
-  "runId": "50909780132",
+  "checkedAt": "2026-12-21T23:05:25.650Z",
+  "runId": "50920643681",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -44,9 +44,9 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
+    "grant": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://www.grant.ua/: robots.txt network: page.goto: net::ERR_EMPTY_RESPONSE at https://www.grant.ua/robots.txt",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
@@ -80,12 +80,6 @@
       "rateType": "cash",
       "rateDate": null
     },
-    "poltava": {
-      "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "unex": {
       "status": "not_updated",
       "primaryReason": "https://unexbank.ua/: HTTP 403",
@@ -103,6 +97,12 @@
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "mib": {
       "status": "not_updated",
