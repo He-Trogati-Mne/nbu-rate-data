@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21T07:15:39.380Z",
-  "runId": "50749159220",
+  "checkedAt": "2026-12-21T08:25:22.028Z",
+  "runId": "50759325158",
   "updated": 2,
   "banks": {
     "raif": {
@@ -18,6 +18,12 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
+    },
+    "radabank": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -39,15 +45,39 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
-    "globus": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://globusbank.com.ua/"
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
+    },
+    "pinbank": {
+      "status": "not_updated",
+      "reason": "https://www.pinbank.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": 1
+    },
+    "oksi": {
+      "status": "not_updated",
+      "reason": "https://www.oxibank.ua/: robots.txt network: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.oxibank.ua/robots.txt",
       "attempts": 1
     }
   },

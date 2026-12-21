@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-21T07:13:03.172972+00:00",
-  "runId": "50749159220",
+  "checkedAt": "2026-12-21T08:22:44.699550+00:00",
+  "runId": "50759325158",
   "updated": 6,
   "total": 10,
   "quoteRows": 49,
-  "settlements": 12,
+  "settlements": 13,
   "failed": 4,
   "sources": {
     "piraeus": {
@@ -48,17 +48,17 @@
       ]
     },
     "polikom": {
-      "status": "error",
-      "reason": "robots.txt HTTP 502; source skipped",
-      "source": "https://www.policombank.com/kurs-valjut"
-    },
-    "radabank": {
       "status": "updated",
       "rows": 3,
-      "source": "https://www.radabank.com.ua/",
+      "source": "https://www.policombank.com/kurs-valjut",
       "settlements": [
-        "Дніпро"
+        "Чернігів"
       ]
+    },
+    "radabank": {
+      "status": "error",
+      "reason": "robots.txt HTTP 403; source skipped",
+      "source": "https://www.radabank.com.ua/"
     },
     "kredo": {
       "status": "updated",
