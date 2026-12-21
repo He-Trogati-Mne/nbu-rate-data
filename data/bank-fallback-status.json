@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20T22:23:18.355Z",
-  "runId": "50687289650",
+  "checkedAt": "2026-12-21T00:46:43.100Z",
+  "runId": "50702704939",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -19,12 +19,6 @@
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -83,11 +77,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "agroprosperis": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-21 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-21 банк не опублікував готівкові курси USD/EUR (прочерки)"
+      "reason": "Source access restricted; no retry"
     },
     "avangard": {
       "status": "delegated",
@@ -101,6 +95,12 @@
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
+    "agroprosperis": {
+      "status": "not_updated",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-21 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "attempts": [],
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-21 банк не опублікував готівкові курси USD/EUR (прочерки)"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -112,20 +112,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "https://api.sky.bank/currency/get-offices-currency-rates: HTTP 500",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 17
 }
