@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21T08:25:21.985Z",
-  "runId": "50759325158",
+  "checkedAt": "2026-12-21T09:41:46.971Z",
+  "runId": "50771890249",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -83,6 +83,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -94,26 +100,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "pinbank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.pinbank.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "oksi": {
-      "status": "not_updated",
-      "primaryReason": "https://oxibank.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 17
+  "total": 15
 }
