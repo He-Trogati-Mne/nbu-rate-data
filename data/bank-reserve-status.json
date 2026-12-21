@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21T10:34:56.620Z",
-  "runId": "50781066435",
+  "checkedAt": "2026-12-21T11:27:18.521Z",
+  "runId": "50789901591",
   "updated": 2,
   "banks": {
     "raif": {
@@ -53,11 +53,6 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
-    },
     "unex": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -69,6 +64,21 @@
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
+    },
+    "pinbank": {
+      "status": "not_updated",
+      "reason": "https://www.pinbank.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": 1
+    },
+    "oksi": {
+      "status": "not_updated",
+      "reason": "https://oxibank.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": 1
     }
   },
   "status": "finished"
