@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21T09:41:46.971Z",
-  "runId": "50771890249",
+  "checkedAt": "2026-12-21T10:34:56.573Z",
+  "runId": "50781066435",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -47,6 +47,12 @@
       "rateType": "cash",
       "rateDate": null
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "radabank": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -71,23 +77,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
