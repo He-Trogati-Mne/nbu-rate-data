@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-22T15:39:29.557Z",
-  "runId": "51097627038",
-  "updated": 4,
+  "checkedAt": "2026-12-22T16:04:52.803Z",
+  "runId": "51103521432",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -18,6 +18,12 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
+    },
+    "radabank": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -39,12 +45,6 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
-    "credit-agricole": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://credit-agricole.ua/kurs-valyut"
-    },
     "lviv": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -52,22 +52,6 @@
     "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "grant": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.grant.ua/"
-    },
-    "asvio": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "globus": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://globusbank.com.ua/"
     },
     "unex": {
       "status": "skipped",
@@ -85,6 +69,12 @@
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"

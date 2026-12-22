@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T15:39:29.523Z",
-  "runId": "51097627038",
+  "checkedAt": "2026-12-22T16:04:52.770Z",
+  "runId": "51103521432",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -14,12 +14,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "credit-agricole": {
-      "status": "not_updated",
-      "primaryReason": "https://credit-agricole.ua/kurs-valyut: robots.txt network: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://credit-agricole.ua/robots.txt",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "lviv": {
       "status": "not_updated",
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
@@ -32,29 +26,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "grant": {
-      "status": "not_updated",
-      "primaryReason": "https://www.grant.ua/: robots.txt network: page.goto: net::ERR_EMPTY_RESPONSE at https://www.grant.ua/robots.txt",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "asvio": {
-      "status": "not_updated",
-      "primaryReason": "https://asviobank.ua/api/exchange-rate: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "globus": {
-      "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -72,19 +48,10 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "updated",
+      "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "source": "https://www.radabank.com.ua/",
-      "via": "verified-city-adapter",
-      "currencies": [
-        "USD",
-        "EUR",
-        "PLN"
-      ],
-      "branch": "Головний банк, вул. В. Мономаха, 5",
-      "rateType": "cash",
-      "rateDate": null
+      "reason": "Render collector"
     },
     "unex": {
       "status": "not_updated",
@@ -110,17 +77,17 @@
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
@@ -133,8 +100,14 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
-  "updated": 2,
-  "total": 19
+  "updated": 1,
+  "total": 16
 }
