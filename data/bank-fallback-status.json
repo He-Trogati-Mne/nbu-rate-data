@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T18:17:53.173Z",
-  "runId": "51133303597",
+  "checkedAt": "2026-12-22T19:44:42.419Z",
+  "runId": "51151854456",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -22,7 +22,7 @@
     },
     "a-bank": {
       "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -32,23 +32,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "alliance": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "globus": {
-      "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -64,6 +52,12 @@
       "branch": "Центральне відділення, Одеса",
       "rateType": "cash",
       "rateDate": null
+    },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "radabank": {
       "status": "updated",
@@ -98,12 +92,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
@@ -115,6 +103,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "family": {
       "status": "delegated",
@@ -130,5 +124,5 @@
     }
   },
   "updated": 2,
-  "total": 18
+  "total": 17
 }

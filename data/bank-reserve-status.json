@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T18:17:53.210Z",
-  "runId": "51133303597",
+  "checkedAt": "2026-12-22T19:44:42.450Z",
+  "runId": "51151854456",
   "updated": 2,
   "banks": {
     "raif": {
@@ -39,11 +39,35 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "a-bank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "globus": {
       "status": "updated",
       "reason": null,
       "attempts": 1,
       "source": "https://globusbank.com.ua/"
+    },
+    "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",
