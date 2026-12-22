@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T16:40:06.291Z",
-  "runId": "51111524042",
+  "checkedAt": "2026-12-22T17:38:59.019Z",
+  "runId": "51124791275",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,17 +26,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "industrial": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
     "globus": {
       "status": "not_updated",
       "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
+    },
+    "industrial": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "mtb": {
       "status": "updated",
@@ -80,15 +80,21 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "universal": {
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
-    "universal": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -97,12 +103,6 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
