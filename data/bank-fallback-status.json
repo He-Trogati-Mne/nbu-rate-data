@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T19:44:42.419Z",
-  "runId": "51151854456",
+  "checkedAt": "2026-12-22T20:48:24.316Z",
+  "runId": "51165403115",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -17,12 +17,6 @@
     "lviv": {
       "status": "not_updated",
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "a-bank": {
-      "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -53,26 +47,11 @@
       "rateType": "cash",
       "rateDate": null
     },
-    "globus": {
-      "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "radabank": {
-      "status": "updated",
+      "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "source": "https://www.radabank.com.ua/",
-      "via": "verified-city-adapter",
-      "currencies": [
-        "USD",
-        "EUR",
-        "PLN"
-      ],
-      "branch": "Головний банк, вул. В. Мономаха, 5",
-      "rateType": "cash",
-      "rateDate": null
+      "reason": "Render collector"
     },
     "unex": {
       "status": "not_updated",
@@ -104,12 +83,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -121,8 +94,14 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 2,
-  "total": 17
+  "updated": 1,
+  "total": 15
 }
