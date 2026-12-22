@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T17:38:59.019Z",
-  "runId": "51124791275",
+  "checkedAt": "2026-12-22T18:17:53.173Z",
+  "runId": "51133303597",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,23 +20,35 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "globus": {
+    "alliance": {
       "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "No fallback configured"
     },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -118,5 +130,5 @@
     }
   },
   "updated": 2,
-  "total": 16
+  "total": 18
 }
