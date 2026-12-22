@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T04:14:24.655Z",
-  "runId": "50969706966",
+  "checkedAt": "2026-12-22T08:44:37.881Z",
+  "runId": "51013285373",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -77,23 +77,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "avangard": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
-    "agroprosperis": {
-      "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-22 банк не опублікував готівкові курси USD/EUR (прочерки)",
-      "attempts": [],
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-22 банк не опублікував готівкові курси USD/EUR (прочерки)"
-    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
+    },
+    "avangard": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "family": {
       "status": "delegated",
@@ -106,6 +100,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
