@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T02:15:01.869Z",
-  "runId": "50951581976",
+  "checkedAt": "2026-12-22T04:14:24.655Z",
+  "runId": "50969706966",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -83,6 +83,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "agroprosperis": {
+      "status": "not_updated",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-22 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "attempts": [],
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-22 банк не опублікував готівкові курси USD/EUR (прочерки)"
+    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
@@ -103,5 +109,5 @@
     }
   },
   "updated": 1,
-  "total": 15
+  "total": 16
 }
