@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-22T01:05:51.622Z",
-  "runId": "50940826868",
+  "checkedAt": "2026-12-22T01:45:30.020Z",
+  "runId": "50947112944",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -71,6 +71,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
@@ -94,12 +100,6 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
