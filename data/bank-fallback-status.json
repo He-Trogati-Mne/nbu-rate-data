@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-23T10:56:45.792Z",
-  "runId": "51314346702",
+  "checkedAt": "2026-12-23T13:52:39.465Z",
+  "runId": "51348062113",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -83,12 +83,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -100,6 +94,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
