@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-23T22:32:09.063Z",
-  "runId": "51453494242",
+  "checkedAt": "2026-12-23T22:54:25.434Z",
+  "runId": "51457368189",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -17,6 +17,12 @@
     "lviv": {
       "status": "not_updated",
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -106,12 +112,6 @@
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "https://api.sky.bank/currency/get-offices-currency-rates: HTTP 500",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 1,
