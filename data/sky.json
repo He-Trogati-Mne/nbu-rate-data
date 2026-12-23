@@ -1,1 +1,31 @@
-{"updatedAt":"2026-12-23T03:39:51.430Z","source":"api.sky.bank","via":"api","rateType":"cash","branch":"Київське відділення №1","ratesByType":{"card":{"USD":{"buy":44.8,"sell":45.8},"EUR":{"buy":47.85,"sell":48.85}}},"data":{"USD":{"buy":44.95,"sell":45.33},"EUR":{"buy":48.15,"sell":48.6}}}
+{
+  "updatedAt": "2026-12-23T07:57:03.507Z",
+  "source": "api.sky.bank",
+  "via": "reserve-render",
+  "rateType": "cash",
+  "branch": "Київське відділення №1",
+  "ratesByType": {
+    "card": {
+      "USD": {
+        "buy": 44.7,
+        "sell": 45.7
+      },
+      "EUR": {
+        "buy": 47.8,
+        "sell": 48.8
+      }
+    }
+  },
+  "data": {
+    "USD": {
+      "buy": 44.95,
+      "sell": 45.3
+    },
+    "EUR": {
+      "buy": 48.2,
+      "sell": 48.65
+    }
+  },
+  "sourceUrl": "https://api.sky.bank/currency/get-offices-currency-rates",
+  "parserVia": "api"
+}
