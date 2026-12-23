@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-23T20:14:23.849Z",
-  "runId": "51427443984",
+  "checkedAt": "2026-12-23T21:02:11.789Z",
+  "runId": "51436676802",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -17,6 +17,12 @@
     "lviv": {
       "status": "not_updated",
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -53,6 +59,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "credit-dnipro": {
+      "status": "not_updated",
+      "primaryReason": "https://creditdnepr.com.ua/currency: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "unex": {
       "status": "not_updated",
       "primaryReason": "https://unexbank.ua/: HTTP 403",
@@ -71,23 +83,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "Source access restricted; no retry"
     },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
@@ -100,8 +106,14 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 15
+  "total": 17
 }

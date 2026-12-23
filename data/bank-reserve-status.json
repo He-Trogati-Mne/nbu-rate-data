@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-23T20:14:23.888Z",
-  "runId": "51427443984",
-  "updated": 2,
+  "checkedAt": "2026-12-23T21:02:11.835Z",
+  "runId": "51436676802",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -49,9 +49,19 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "a-bank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "credit-dnipro": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://creditdnepr.com.ua/currency"
     },
     "unex": {
       "status": "skipped",
@@ -61,14 +71,14 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
-    },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
     }
   },
   "status": "finished"
