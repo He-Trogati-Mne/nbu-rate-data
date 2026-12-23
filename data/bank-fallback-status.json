@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-23T21:45:23.067Z",
-  "runId": "51444863880",
+  "checkedAt": "2026-12-23T22:32:09.063Z",
+  "runId": "51453494242",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,11 +20,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "a-bank": {
+    "pravex": {
       "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -106,8 +106,14 @@
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "https://api.sky.bank/currency/get-offices-currency-rates: HTTP 500",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 16
+  "total": 17
 }

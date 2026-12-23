@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-23T21:45:23.113Z",
-  "runId": "51444863880",
-  "updated": 2,
+  "checkedAt": "2026-12-23T22:32:09.109Z",
+  "runId": "51453494242",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -49,9 +49,10 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "a-bank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "pravex": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": 1
     },
     "idea": {
       "status": "skipped",
@@ -73,6 +74,12 @@
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
+    },
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"
