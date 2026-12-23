@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-23T19:44:36.949Z",
-  "runId": "51421679885",
+  "checkedAt": "2026-12-23T20:14:23.849Z",
+  "runId": "51427443984",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -71,11 +71,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Could not verify robots.txt"
     },
     "avangard": {
       "status": "delegated",
@@ -83,11 +83,11 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
