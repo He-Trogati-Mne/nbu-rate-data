@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-23T22:54:25.434Z",
-  "runId": "51457368189",
+  "checkedAt": "2026-12-23T22:59:30.851Z",
+  "runId": "51458282118",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -17,12 +17,6 @@
     "lviv": {
       "status": "not_updated",
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "a-bank": {
-      "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -95,6 +89,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -106,14 +106,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 17
+  "total": 16
 }
