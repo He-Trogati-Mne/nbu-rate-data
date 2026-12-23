@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-23T16:31:29.977Z",
-  "runId": "51381771699",
+  "checkedAt": "2026-12-23T17:44:23.207Z",
+  "runId": "51397119697",
   "updated": 36,
   "refreshed": 36,
   "total": 48,
@@ -43,13 +43,15 @@
       "rateDate": "2026-12-23",
       "rateType": "cash"
     },
-    "ukrgas": {
+    "pumb": {
       "status": "updated",
-      "source": "https://ugb.ua/",
+      "source": "https://about.pumb.ua/info/currency_converter",
       "via": "html",
       "currencies": [
+        "USD",
         "EUR",
-        "USD"
+        "GBP",
+        "PLN"
       ],
       "rateDate": "2026-12-23",
       "rateType": "cash"
@@ -64,21 +66,19 @@
         "status": "not_updated",
         "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-23T16:31:33.403Z"
+        "checkedAt": "2026-12-23T17:44:26.511Z"
       }
     },
-    "pumb": {
+    "ukrexim": {
       "status": "updated",
-      "source": "https://about.pumb.ua/info/currency_converter",
-      "via": "html",
+      "source": "https://www.eximb.com/ua/business/pryvatnym-klientam/pryvatnym-klientam-inshi-poslugy/obmin-valyut/kursy-valyut/",
+      "via": "browser",
       "currencies": [
         "USD",
         "EUR",
-        "GBP",
-        "PLN"
+        "GBP"
       ],
-      "rateDate": "2026-12-23",
-      "rateType": "cash"
+      "rateDate": null
     },
     "oschad": {
       "status": "updated",
@@ -91,11 +91,33 @@
       "rateDate": "2026-12-23",
       "rateType": "online"
     },
+    "ukrgas": {
+      "status": "updated",
+      "source": "https://ugb.ua/",
+      "via": "html",
+      "currencies": [
+        "EUR",
+        "USD"
+      ],
+      "rateDate": "2026-12-23",
+      "rateType": "cash"
+    },
     "lviv": {
       "status": "not_updated",
       "reason": "https://banklviv.ua/exchages: HTTP 403",
       "previousUpdatedAt": null,
       "previousSource": null
+    },
+    "a-bank": {
+      "status": "updated",
+      "source": "https://a-bank.com.ua/backend/api/v1/rates",
+      "via": "api",
+      "currencies": [
+        "EUR",
+        "USD"
+      ],
+      "rateDate": "2026-12-23",
+      "rateType": "cash"
     },
     "credit-agricole": {
       "status": "updated",
@@ -109,28 +131,6 @@
       ],
       "rateDate": "2026-12-23",
       "rateType": "cash"
-    },
-    "a-bank": {
-      "status": "updated",
-      "source": "https://a-bank.com.ua/backend/api/v1/rates",
-      "via": "api",
-      "currencies": [
-        "EUR",
-        "USD"
-      ],
-      "rateDate": "2026-12-23",
-      "rateType": "cash"
-    },
-    "ukrexim": {
-      "status": "updated",
-      "source": "https://www.eximb.com/ua/business/pryvatnym-klientam/pryvatnym-klientam-inshi-poslugy/obmin-valyut/kursy-valyut/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
-      ],
-      "rateDate": null
     },
     "pravex": {
       "status": "updated",
@@ -243,16 +243,6 @@
       ],
       "rateDate": null
     },
-    "alliance": {
-      "status": "updated",
-      "source": "https://www.alb.ua/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
-    },
     "bank34": {
       "status": "updated",
       "source": "https://bank34.ua/",
@@ -261,6 +251,16 @@
         "USD",
         "EUR",
         "GBP"
+      ],
+      "rateDate": null
+    },
+    "alliance": {
+      "status": "updated",
+      "source": "https://alb.ua/uk",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR"
       ],
       "rateDate": null
     },
@@ -274,7 +274,7 @@
         "status": "not_updated",
         "reason": "https://industrialbank.ua/ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-23T16:31:34.796Z"
+        "checkedAt": "2026-12-23T17:44:28.001Z"
       }
     },
     "grant": {
@@ -378,7 +378,7 @@
         "status": "not_updated",
         "reason": "https://altbank.ua/: robots.txt HTTP 500",
         "attempts": 1,
-        "checkedAt": "2026-12-23T16:31:37.596Z"
+        "checkedAt": "2026-12-23T17:44:31.103Z"
       }
     },
     "universal": {
@@ -386,12 +386,6 @@
       "reason": "https://www.universalbank.com.ua/: HTTP 403",
       "previousUpdatedAt": "2026-11-24T22:39:14.106Z",
       "previousSource": "www.universalbank.com.ua"
-    },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "previousUpdatedAt": "2026-12-03T16:26:22.561Z",
-      "previousSource": "ii-bank.com.ua"
     },
     "accord": {
       "status": "updated",
@@ -403,6 +397,12 @@
       ],
       "rateDate": null
     },
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "previousUpdatedAt": "2026-12-03T16:26:22.561Z",
+      "previousSource": "ii-bank.com.ua"
+    },
     "avangard": {
       "status": "not_updated",
       "collector": "render",
@@ -413,7 +413,7 @@
         "status": "not_updated",
         "reason": "https://avgd.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-23T16:31:39.206Z"
+        "checkedAt": "2026-12-23T17:44:32.809Z"
       }
     },
     "bizbank": {
@@ -446,7 +446,7 @@
         "status": "not_updated",
         "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
         "attempts": 1,
-        "checkedAt": "2026-12-23T16:32:22.595Z"
+        "checkedAt": "2026-12-23T17:45:18.905Z"
       }
     },
     "family": {
@@ -459,7 +459,7 @@
         "status": "not_updated",
         "reason": "https://www.fbank.com.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-23T16:31:40.603Z"
+        "checkedAt": "2026-12-23T17:44:34.512Z"
       }
     },
     "trust-capital": {
@@ -472,7 +472,7 @@
         "status": "not_updated",
         "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-23T16:31:42.012Z"
+        "checkedAt": "2026-12-23T17:44:36.104Z"
       }
     },
     "clearing": {
