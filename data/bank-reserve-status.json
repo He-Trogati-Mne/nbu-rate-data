@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-23T21:02:11.835Z",
-  "runId": "51436676802",
-  "updated": 3,
+  "checkedAt": "2026-12-23T21:21:10.198Z",
+  "runId": "51440167069",
+  "updated": 4,
   "banks": {
     "raif": {
       "status": "updated",
@@ -18,12 +18,6 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
-    },
-    "radabank": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -49,6 +43,12 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "credit-agricole": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://credit-agricole.ua/kurs-valyut"
+    },
     "a-bank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -57,15 +57,30 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "credit-dnipro": {
+    "grant": {
       "status": "updated",
       "reason": null,
       "attempts": 1,
-      "source": "https://creditdnepr.com.ua/currency"
+      "source": "https://www.grant.ua/"
+    },
+    "asvio": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "globus": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://globusbank.com.ua/"
     },
     "unex": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
     },
     "universal": {
       "status": "skipped",
@@ -74,11 +89,6 @@
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
     }
   },
   "status": "finished"
