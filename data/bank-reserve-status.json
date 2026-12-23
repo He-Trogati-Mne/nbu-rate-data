@@ -1,64 +1,54 @@
 {
-  "checkedAt": "2026-12-23T08:47:49.107Z",
-  "runId": "51289805926",
-  "updated": 0,
+  "checkedAt": "2026-12-23T10:56:45.836Z",
+  "runId": "51314346702",
+  "updated": 2,
   "banks": {
     "raif": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://raiffeisen.ua/currency"
     },
     "pivdenny": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "lviv": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "idea": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+      "status": "not_updated",
+      "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
+      "attempts": 1
     },
     "industrial": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+      "status": "not_updated",
+      "reason": "https://industrialbank.ua/ua/: HTTP 403",
+      "attempts": 1
     },
     "radabank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
     },
-    "unex": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "altbank": {
+      "status": "not_updated",
+      "reason": "https://altbank.ua/: robots.txt HTTP 500",
+      "attempts": 1
+    },
+    "avangard": {
+      "status": "not_updated",
+      "reason": "https://avgd.ua/: HTTP 403",
+      "attempts": 1
+    },
+    "family": {
+      "status": "not_updated",
+      "reason": "https://www.fbank.com.ua/: HTTP 403",
+      "attempts": 1
+    },
+    "trust-capital": {
+      "status": "not_updated",
+      "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
+      "attempts": 1
     },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
-    },
-    "altbank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "avangard": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "family": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "trust-capital": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
     }
   },
   "status": "finished"

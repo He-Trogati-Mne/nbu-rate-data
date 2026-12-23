@@ -1,18 +1,18 @@
 {
-  "checkedAt": "2026-12-23T08:47:49.059Z",
-  "runId": "51289805926",
+  "checkedAt": "2026-12-23T10:56:45.792Z",
+  "runId": "51314346702",
   "banks": {
     "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "pivdenny": {
-      "status": "not_updated",
-      "primaryReason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "lviv": {
       "status": "not_updated",
@@ -27,10 +27,10 @@
       "reason": "Source access restricted; no retry"
     },
     "industrial": {
-      "status": "not_updated",
-      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "mtb": {
       "status": "updated",
@@ -48,10 +48,10 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.radabank.com.ua/: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "unex": {
       "status": "not_updated",
@@ -59,17 +59,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "altbank": {
-      "status": "not_updated",
-      "primaryReason": "https://altbank.ua/: robots.txt HTTP 500",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "Render collector"
     },
     "universal": {
       "status": "not_updated",
@@ -84,22 +78,28 @@
       "reason": "Source access restricted; no retry"
     },
     "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "trust-capital": {
-      "status": "not_updated",
-      "primaryReason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     }
   },
   "updated": 1,
