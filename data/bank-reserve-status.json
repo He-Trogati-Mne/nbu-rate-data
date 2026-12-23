@@ -1,55 +1,17 @@
 {
-  "checkedAt": "2026-12-23T07:56:07.899Z",
-  "runId": "51280399631",
-  "updated": 3,
+  "checkedAt": "2026-12-23T08:47:49.107Z",
+  "runId": "51289805926",
+  "updated": 0,
   "banks": {
     "raif": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://raiffeisen.ua/currency"
-    },
-    "pivdenny": {
-      "status": "not_updated",
-      "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
-      "attempts": 1
-    },
-    "industrial": {
-      "status": "not_updated",
-      "reason": "https://industrialbank.ua/ua/: HTTP 403",
-      "attempts": 1
-    },
-    "radabank": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.radabank.com.ua/"
-    },
-    "altbank": {
-      "status": "not_updated",
-      "reason": "https://altbank.ua/: robots.txt HTTP 500",
-      "attempts": 1
-    },
-    "avangard": {
-      "status": "not_updated",
-      "reason": "https://avgd.ua/: HTTP 403",
-      "attempts": 1
-    },
-    "family": {
-      "status": "not_updated",
-      "reason": "https://www.fbank.com.ua/: HTTP 403",
-      "attempts": 1
-    },
-    "trust-capital": {
-      "status": "not_updated",
-      "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
-      "attempts": 1
-    },
-    "lviv": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "a-bank": {
+    "pivdenny": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "lviv": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -57,7 +19,24 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "industrial": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "radabank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
+    },
+    "altbank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -69,16 +48,17 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
+    "avangard": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
-    "sky": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
+    "family": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "trust-capital": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     }
   },
   "status": "finished"

@@ -1,28 +1,22 @@
 {
-  "checkedAt": "2026-12-23T07:56:07.854Z",
-  "runId": "51280399631",
+  "checkedAt": "2026-12-23T08:47:49.059Z",
+  "runId": "51289805926",
   "banks": {
     "raif": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
+      "status": "not_updated",
+      "primaryReason": "https://raiffeisen.ua/currency: HTTP 403",
       "attempts": [],
-      "reason": "Render collector"
+      "reason": "Source access restricted; no retry"
     },
     "pivdenny": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
+      "status": "not_updated",
+      "primaryReason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
       "attempts": [],
-      "reason": "Render collector"
+      "reason": "Source access restricted; no retry"
     },
     "lviv": {
       "status": "not_updated",
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "a-bank": {
-      "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -33,10 +27,10 @@
       "reason": "Source access restricted; no retry"
     },
     "industrial": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
+      "status": "not_updated",
+      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": [],
-      "reason": "Render collector"
+      "reason": "Source access restricted; no retry"
     },
     "mtb": {
       "status": "updated",
@@ -54,10 +48,10 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
+      "status": "not_updated",
+      "primaryReason": "https://www.radabank.com.ua/: HTTP 403",
       "attempts": [],
-      "reason": "Render collector"
+      "reason": "Source access restricted; no retry"
     },
     "unex": {
       "status": "not_updated",
@@ -65,11 +59,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "altbank": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
-      "reason": "Render collector"
+      "reason": "Could not verify robots.txt"
+    },
+    "altbank": {
+      "status": "not_updated",
+      "primaryReason": "https://altbank.ua/: robots.txt HTTP 500",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "universal": {
       "status": "not_updated",
@@ -84,36 +84,24 @@
       "reason": "Source access restricted; no retry"
     },
     "avangard": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
+      "status": "not_updated",
+      "primaryReason": "https://avgd.ua/: HTTP 403",
       "attempts": [],
-      "reason": "Render collector"
+      "reason": "Source access restricted; no retry"
     },
     "family": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
+      "status": "not_updated",
+      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
       "attempts": [],
-      "reason": "Render collector"
+      "reason": "Source access restricted; no retry"
     },
     "trust-capital": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
-    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     }
   },
   "updated": 1,
-  "total": 17
+  "total": 15
 }
