@@ -1,12 +1,18 @@
 {
-  "checkedAt": "2026-12-24T19:56:14.814Z",
-  "runId": "51656496201",
+  "checkedAt": "2026-12-24T20:33:01.599Z",
+  "runId": "51661743300",
   "banks": {
     "raif": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "sense": {
+      "status": "not_updated",
+      "primaryReason": "https://sensebank.ua/currency-exchange: HTTP 502",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "pivdenny": {
       "status": "delegated",
@@ -83,6 +89,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -94,14 +106,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 15
+  "total": 16
 }

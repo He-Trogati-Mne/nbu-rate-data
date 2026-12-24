@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-24T19:56:14.861Z",
-  "runId": "51656496201",
-  "updated": 2,
+  "checkedAt": "2026-12-24T20:33:01.636Z",
+  "runId": "51661743300",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -44,6 +44,12 @@
       "status": "not_updated",
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
+    },
+    "sense": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://sensebank.ua/currency-exchange"
     },
     "lviv": {
       "status": "skipped",
