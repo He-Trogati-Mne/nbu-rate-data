@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-24T22:48:05.741Z",
-  "runId": "51680559870",
+  "checkedAt": "2026-12-24T23:49:10.110Z",
+  "runId": "51688760169",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -37,6 +37,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -106,8 +112,20 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "oksi": {
+      "status": "not_updated",
+      "primaryReason": "https://oxibank.ua/: HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "pinbank": {
+      "status": "not_updated",
+      "primaryReason": "https://www.pinbank.ua/: robots.txt HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     }
   },
   "updated": 1,
-  "total": 16
+  "total": 19
 }

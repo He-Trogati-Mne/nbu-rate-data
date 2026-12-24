@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-24T22:48:05.779Z",
-  "runId": "51680559870",
-  "updated": 2,
+  "checkedAt": "2026-12-24T23:49:10.146Z",
+  "runId": "51688760169",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -58,6 +58,12 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "globus": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://globusbank.com.ua/"
+    },
     "unex": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -74,6 +80,14 @@
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
+    },
+    "oksi": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "pinbank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     }
   },
   "status": "finished"
