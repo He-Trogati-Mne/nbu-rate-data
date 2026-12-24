@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-24T16:45:32.705Z",
-  "runId": "51627278493",
+  "checkedAt": "2026-12-24T17:29:29.080Z",
+  "runId": "51634199760",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,6 +20,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
@@ -33,16 +39,19 @@
       "reason": "Render collector"
     },
     "mtb": {
-      "status": "not_updated",
-      "primaryReason": "https://mtb.ua/currency: HTTP 504",
-      "attempts": [
-        {
-          "url": "https://mtb.ua/currency",
-          "status": "error",
-          "reason": "page.goto: Timeout 18000ms exceeded."
-        }
+      "status": "updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "source": "https://mtb.ua/currency",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
       ],
-      "reason": "error"
+      "branch": "Центральне відділення, Одеса",
+      "rateType": "cash",
+      "rateDate": null
     },
     "radabank": {
       "status": "delegated",
@@ -99,6 +108,6 @@
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 0,
-  "total": 15
+  "updated": 1,
+  "total": 16
 }
