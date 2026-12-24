@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-24T11:55:45.045Z",
-  "runId": "51579138509",
-  "updated": 3,
+  "checkedAt": "2026-12-24T12:34:15.037Z",
+  "runId": "51585412752",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -18,6 +18,12 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
+    },
+    "radabank": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -47,15 +53,9 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "globus": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://globusbank.com.ua/"
-    },
-    "komin": {
+    "poltava": {
       "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "reason": "https://poltavabank.com/: немає повної перевіреної пари купівлі та продажу USD/EUR",
       "attempts": 1
     },
     "unex": {
@@ -70,11 +70,10 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "bank34": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://bank34.ua/"
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
     }
   },
   "status": "finished"
