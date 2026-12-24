@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-24T16:12:08.651Z",
-  "runId": "51621553345",
-  "updated": 3,
+  "checkedAt": "2026-12-24T16:45:51.761Z",
+  "runId": "51627278493",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -18,6 +18,12 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
+    },
+    "radabank": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -47,17 +53,10 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "grant": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.grant.ua/"
-    },
-    "globus": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://globusbank.com.ua/"
+    "mtb": {
+      "status": "not_updated",
+      "reason": "https://mtb.ua/currency: HTTP 504",
+      "attempts": 1
     },
     "unex": {
       "status": "skipped",
