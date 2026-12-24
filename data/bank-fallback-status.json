@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-24T10:25:27.908Z",
-  "runId": "51564758648",
+  "checkedAt": "2026-12-24T11:55:45.014Z",
+  "runId": "51579138509",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,11 +26,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -48,10 +60,19 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "unex": {
       "status": "not_updated",
@@ -95,13 +116,13 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
+    "bank34": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://bank34.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
-  "total": 15
+  "updated": 2,
+  "total": 17
 }
