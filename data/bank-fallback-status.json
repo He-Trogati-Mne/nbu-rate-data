@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-24T22:14:03.483Z",
-  "runId": "51676047291",
+  "checkedAt": "2026-12-24T22:48:05.741Z",
+  "runId": "51680559870",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -53,23 +53,11 @@
       "rateType": "cash",
       "rateDate": null
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "radabank": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "poltava": {
-      "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "unex": {
       "status": "not_updated",
@@ -89,17 +77,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
     },
-    "mib": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Could not verify robots.txt"
     },
     "family": {
       "status": "delegated",
@@ -112,14 +106,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 18
+  "total": 16
 }
