@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-24T20:52:46.619Z",
-  "runId": "51664643957",
+  "checkedAt": "2026-12-24T22:04:38.146Z",
+  "runId": "51674560449",
   "updated": 2,
   "banks": {
     "raif": {
@@ -18,12 +18,6 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
-    },
-    "radabank": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -49,9 +43,20 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "pravex": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": 1
+    },
     "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "globus": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://globusbank.com.ua/"
     },
     "unex": {
       "status": "skipped",
@@ -61,14 +66,14 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     }
   },
   "status": "finished"
