@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-24T12:34:15.037Z",
-  "runId": "51585412752",
-  "updated": 2,
+  "checkedAt": "2026-12-24T14:54:17.669Z",
+  "runId": "51608516461",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -49,14 +49,23 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "a-bank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "poltava": {
-      "status": "not_updated",
-      "reason": "https://poltavabank.com/: немає повної перевіреної пари купівлі та продажу USD/EUR",
-      "attempts": 1
+    "globus": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://globusbank.com.ua/"
+    },
+    "mtb": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "unex": {
       "status": "skipped",

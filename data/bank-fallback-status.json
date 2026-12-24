@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-24T12:34:14.997Z",
-  "runId": "51585412752",
+  "checkedAt": "2026-12-24T14:54:17.017Z",
+  "runId": "51608516461",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,17 +20,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "poltava": {
-      "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: немає повної перевіреної пари купівлі та продажу USD/EUR",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "industrial": {
       "status": "delegated",
@@ -38,20 +38,23 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "mtb": {
-      "status": "updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": [],
-      "source": "https://mtb.ua/currency",
-      "via": "verified-city-adapter",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
+      "reason": "Could not verify robots.txt"
+    },
+    "mtb": {
+      "status": "not_updated",
+      "primaryReason": "https://mtb.ua/currency: HTTP 504",
+      "attempts": [
+        {
+          "url": "https://mtb.ua/currency",
+          "status": "error",
+          "reason": "robots.txt HTTP 502"
+        }
       ],
-      "branch": "Центральне відділення, Одеса",
-      "rateType": "cash",
-      "rateDate": null
+      "reason": "error"
     },
     "radabank": {
       "status": "delegated",
@@ -83,6 +86,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -100,14 +109,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
-  "total": 16
+  "updated": 0,
+  "total": 17
 }
