@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-24T14:54:17.669Z",
-  "runId": "51608516461",
-  "updated": 3,
+  "checkedAt": "2026-12-24T15:39:48.461Z",
+  "runId": "51616242605",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -49,23 +49,14 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "a-bank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
     "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "globus": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://globusbank.com.ua/"
-    },
-    "mtb": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
     },
     "unex": {
       "status": "skipped",
@@ -78,11 +69,6 @@
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
     }
   },
   "status": "finished"

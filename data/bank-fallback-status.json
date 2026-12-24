@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-24T14:54:17.017Z",
-  "runId": "51608516461",
+  "checkedAt": "2026-12-24T15:39:48.419Z",
+  "runId": "51616242605",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,12 +20,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "a-bank": {
-      "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
@@ -38,23 +32,26 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "globus": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
     "mtb": {
-      "status": "not_updated",
-      "primaryReason": "https://mtb.ua/currency: HTTP 504",
-      "attempts": [
-        {
-          "url": "https://mtb.ua/currency",
-          "status": "error",
-          "reason": "robots.txt HTTP 502"
-        }
+      "status": "updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "source": "https://mtb.ua/currency",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
       ],
-      "reason": "error"
+      "branch": "Центральне відділення, Одеса",
+      "rateType": "cash",
+      "rateDate": null
     },
     "radabank": {
       "status": "delegated",
@@ -86,12 +83,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -111,6 +102,6 @@
       "reason": "Render collector"
     }
   },
-  "updated": 0,
-  "total": 17
+  "updated": 1,
+  "total": 15
 }
