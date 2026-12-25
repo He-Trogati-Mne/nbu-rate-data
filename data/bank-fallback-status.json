@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-25T22:25:12.227Z",
-  "runId": "51856789976",
+  "checkedAt": "2026-12-25T23:47:16.070Z",
+  "runId": "51866051306",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -38,9 +38,9 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "globus": {
+    "poltava": {
       "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "primaryReason": "https://poltavabank.com/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
@@ -59,20 +59,17 @@
       "rateType": "cash",
       "rateDate": null
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "radabank": {
-      "status": "updated",
+      "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "source": "https://www.radabank.com.ua/",
-      "via": "verified-city-adapter",
-      "currencies": [
-        "USD",
-        "EUR",
-        "PLN"
-      ],
-      "branch": "Головний банк, вул. В. Мономаха, 5",
-      "rateType": "cash",
-      "rateDate": null
+      "reason": "Render collector"
     },
     "unex": {
       "status": "not_updated",
@@ -92,23 +89,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "Source access restricted; no retry"
     },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
@@ -121,8 +112,14 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
-  "updated": 2,
-  "total": 17
+  "updated": 1,
+  "total": 18
 }

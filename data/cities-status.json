@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-25T22:22:58.842021+00:00",
-  "runId": "51856789976",
-  "updated": 6,
+  "checkedAt": "2026-12-25T23:44:50.271117+00:00",
+  "runId": "51866051306",
+  "updated": 5,
   "total": 10,
-  "quoteRows": 18,
-  "settlements": 5,
-  "failed": 4,
+  "quoteRows": 15,
+  "settlements": 4,
+  "failed": 5,
   "sources": {
     "piraeus": {
       "status": "error",
@@ -14,7 +14,7 @@
     },
     "poltava": {
       "status": "error",
-      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "reason": "<urlopen error timed out>",
       "source": "https://poltavabank.com/"
     },
     "accord": {
@@ -42,12 +42,9 @@
       ]
     },
     "radabank": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.radabank.com.ua/",
-      "settlements": [
-        "Дніпро"
-      ]
+      "status": "error",
+      "reason": "robots.txt HTTP 403; source skipped",
+      "source": "https://www.radabank.com.ua/"
     },
     "kredo": {
       "status": "updated",
