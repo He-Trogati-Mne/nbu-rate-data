@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-25T11:27:57.442Z",
-  "runId": "51777413640",
+  "checkedAt": "2026-12-25T14:55:50.991Z",
+  "runId": "51802674102",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,17 +20,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "a-bank": {
-      "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "piraeus": {
+      "status": "not_updated",
+      "primaryReason": "https://www.piraeusbank.ua/ua/kursy-valyut-dlya-operatsiy-iz-platizhnymy-kartkamy: HTTP 404",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "industrial": {
       "status": "delegated",

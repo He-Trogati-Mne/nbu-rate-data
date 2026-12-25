@@ -1,30 +1,16 @@
 {
-  "checkedAt": "2026-12-25T11:24:59.892561+00:00",
-  "runId": "51777413640",
-  "updated": 6,
+  "checkedAt": "2026-12-25T14:52:59.104364+00:00",
+  "runId": "51802674102",
+  "updated": 5,
   "total": 10,
-  "quoteRows": 49,
-  "settlements": 13,
-  "failed": 4,
+  "quoteRows": 15,
+  "settlements": 4,
+  "failed": 5,
   "sources": {
     "piraeus": {
-      "status": "updated",
-      "rows": 34,
-      "source": "https://www.piraeusbank.ua/ua/home/kursy-valyut",
-      "settlements": [
-        "Івано-Франківськ",
-        "Ірпінь",
-        "Вінниця",
-        "Дніпро",
-        "Житомир",
-        "Київ",
-        "Львів",
-        "Одеса",
-        "Харків",
-        "Хмельницький",
-        "Черкаси",
-        "Шпола"
-      ]
+      "status": "error",
+      "reason": "no verified branch rows",
+      "source": "https://www.piraeusbank.ua/ua/home/kursy-valyut"
     },
     "poltava": {
       "status": "error",
