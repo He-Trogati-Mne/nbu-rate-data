@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-25T02:36:09.087Z",
-  "runId": "51710160051",
+  "checkedAt": "2026-12-25T09:32:01.498Z",
+  "runId": "51763111297",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -17,6 +17,12 @@
     "lviv": {
       "status": "not_updated",
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -103,5 +109,5 @@
     }
   },
   "updated": 1,
-  "total": 15
+  "total": 16
 }
