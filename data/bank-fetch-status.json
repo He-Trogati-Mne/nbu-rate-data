@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-25T02:25:30.203Z",
-  "runId": "51708800688",
+  "checkedAt": "2026-12-25T02:36:09.017Z",
+  "runId": "51710160051",
   "updated": 36,
   "refreshed": 36,
   "total": 48,
@@ -43,13 +43,15 @@
       "rateDate": "2026-12-25",
       "rateType": "cash"
     },
-    "ukrgas": {
+    "pumb": {
       "status": "updated",
-      "source": "https://ugb.ua/",
+      "source": "https://about.pumb.ua/info/currency_converter",
       "via": "html",
       "currencies": [
         "USD",
-        "EUR"
+        "EUR",
+        "GBP",
+        "PLN"
       ],
       "rateDate": "2026-12-25",
       "rateType": "cash"
@@ -64,8 +66,36 @@
         "status": "not_updated",
         "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-25T02:25:34.381Z"
+        "checkedAt": "2026-12-25T02:36:12.870Z"
       }
+    },
+    "ukrexim": {
+      "status": "updated",
+      "source": "https://www.eximb.com/ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "rateDate": null
+    },
+    "ukrgas": {
+      "status": "updated",
+      "source": "https://ugb.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": "2026-12-25",
+      "rateType": "cash"
+    },
+    "lviv": {
+      "status": "not_updated",
+      "reason": "https://banklviv.ua/exchages: HTTP 403",
+      "previousUpdatedAt": null,
+      "previousSource": null
     },
     "oschad": {
       "status": "updated",
@@ -77,6 +107,17 @@
       ],
       "rateDate": "2026-12-25",
       "rateType": "online"
+    },
+    "a-bank": {
+      "status": "updated",
+      "source": "https://a-bank.com.ua/backend/api/v1/rates",
+      "via": "api",
+      "currencies": [
+        "EUR",
+        "USD"
+      ],
+      "rateDate": "2026-12-25",
+      "rateType": "cash"
     },
     "credit-agricole": {
       "status": "updated",
@@ -91,48 +132,6 @@
       "rateDate": "2026-12-24",
       "rateType": "cash"
     },
-    "lviv": {
-      "status": "not_updated",
-      "reason": "https://banklviv.ua/exchages: HTTP 403",
-      "previousUpdatedAt": null,
-      "previousSource": null
-    },
-    "ukrexim": {
-      "status": "updated",
-      "source": "https://www.eximb.com/ua/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
-      ],
-      "rateDate": null
-    },
-    "pumb": {
-      "status": "updated",
-      "source": "https://about.pumb.ua/info/currency_converter",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP",
-        "PLN"
-      ],
-      "rateDate": "2026-12-25",
-      "rateType": "cash"
-    },
-    "globus": {
-      "status": "updated",
-      "source": "https://globusbank.com.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
-      ],
-      "rateDate": null,
-      "rateType": "cash"
-    },
     "pravex": {
       "status": "updated",
       "source": "https://www.intesasanpaolobank.ua/kursy-valyut",
@@ -141,17 +140,6 @@
         "USD",
         "EUR",
         "GBP"
-      ],
-      "rateDate": "2026-12-25",
-      "rateType": "cash"
-    },
-    "a-bank": {
-      "status": "updated",
-      "source": "https://a-bank.com.ua/backend/api/v1/rates",
-      "via": "api",
-      "currencies": [
-        "EUR",
-        "USD"
       ],
       "rateDate": "2026-12-25",
       "rateType": "cash"
@@ -168,6 +156,18 @@
       ],
       "rateDate": "2026-12-25",
       "rateType": "card"
+    },
+    "globus": {
+      "status": "updated",
+      "source": "https://globusbank.com.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "rateDate": null,
+      "rateType": "cash"
     },
     "idea": {
       "status": "not_updated",
@@ -195,6 +195,17 @@
       ],
       "rateDate": null
     },
+    "kredo": {
+      "status": "updated",
+      "source": "https://kredobank.com.ua/info/kursy-valyut/commercial",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "rateDate": null
+    },
     "poltava": {
       "status": "updated",
       "source": "https://poltavabank.com/",
@@ -208,13 +219,14 @@
       "rateType": "cash",
       "branch": "Головний офіс, Полтава"
     },
-    "kredo": {
+    "ukrcapital": {
       "status": "updated",
-      "source": "https://kredobank.com.ua/info/kursy-valyut/commercial",
-      "via": "html",
+      "source": "https://www.ukrcapital.com.ua/",
+      "via": "browser",
       "currencies": [
         "USD",
         "EUR",
+        "GBP",
         "PLN"
       ],
       "rateDate": null
@@ -231,15 +243,14 @@
       "rateDate": "2026-12-25",
       "rateType": "cash"
     },
-    "ukrcapital": {
+    "bank34": {
       "status": "updated",
-      "source": "https://www.ukrcapital.com.ua/",
-      "via": "browser",
+      "source": "https://bank34.ua/",
+      "via": "html",
       "currencies": [
         "USD",
         "EUR",
-        "GBP",
-        "PLN"
+        "GBP"
       ],
       "rateDate": null
     },
@@ -253,17 +264,6 @@
       ],
       "rateDate": null
     },
-    "bank34": {
-      "status": "updated",
-      "source": "https://bank34.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP"
-      ],
-      "rateDate": null
-    },
     "industrial": {
       "status": "not_updated",
       "collector": "render",
@@ -274,7 +274,7 @@
         "status": "not_updated",
         "reason": "https://industrialbank.ua/ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-25T02:25:35.680Z"
+        "checkedAt": "2026-12-25T02:36:14.476Z"
       }
     },
     "grant": {
@@ -378,7 +378,7 @@
         "status": "not_updated",
         "reason": "https://altbank.ua/: robots.txt HTTP 500",
         "attempts": 1,
-        "checkedAt": "2026-12-25T02:25:38.085Z"
+        "checkedAt": "2026-12-25T02:36:16.902Z"
       }
     },
     "universal": {
@@ -393,15 +393,16 @@
       "previousUpdatedAt": "2026-12-03T16:26:22.561Z",
       "previousSource": "ii-bank.com.ua"
     },
-    "accord": {
+    "agroprosperis": {
       "status": "updated",
-      "source": "https://accordbank.com.ua/",
+      "source": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
       "via": "html",
       "currencies": [
         "USD",
         "EUR"
       ],
-      "rateDate": null
+      "rateDate": "2026-12-25",
+      "rateType": "cash"
     },
     "avangard": {
       "status": "not_updated",
@@ -413,7 +414,7 @@
         "status": "not_updated",
         "reason": "https://avgd.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-25T02:25:39.484Z"
+        "checkedAt": "2026-12-25T02:36:18.275Z"
       }
     },
     "bizbank": {
@@ -426,16 +427,15 @@
       ],
       "rateDate": null
     },
-    "agroprosperis": {
+    "accord": {
       "status": "updated",
-      "source": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
+      "source": "https://accordbank.com.ua/",
       "via": "html",
       "currencies": [
         "USD",
         "EUR"
       ],
-      "rateDate": "2026-12-25",
-      "rateType": "cash"
+      "rateDate": null
     },
     "metabank": {
       "status": "updated",
@@ -457,7 +457,7 @@
         "status": "not_updated",
         "reason": "https://www.fbank.com.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-25T02:25:40.973Z"
+        "checkedAt": "2026-12-25T02:36:19.768Z"
       }
     },
     "trust-capital": {
@@ -470,7 +470,7 @@
         "status": "not_updated",
         "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-25T02:25:42.374Z"
+        "checkedAt": "2026-12-25T02:36:21.362Z"
       }
     },
     "clearing": {
@@ -485,18 +485,6 @@
       "rateDate": "2026-12-24",
       "rateType": "cash",
       "branch": "Головний офіс, м. Київ, вул. Борисоглібська, 5-A"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
-      "previousSource": "minfin.com.ua",
-      "reserve": {
-        "status": "not_updated",
-        "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-        "attempts": 1,
-        "checkedAt": "2026-12-25T02:26:22.380Z"
-      }
     },
     "oksi": {
       "status": "updated",
@@ -530,6 +518,18 @@
         "PLN"
       ],
       "rateDate": null
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
+      "previousSource": "minfin.com.ua",
+      "reserve": {
+        "status": "not_updated",
+        "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+        "attempts": 1,
+        "checkedAt": "2026-12-25T02:37:01.183Z"
+      }
     },
     "krystal": {
       "status": "updated",
