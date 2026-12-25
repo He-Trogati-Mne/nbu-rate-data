@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-24T23:49:10.110Z",
-  "runId": "51688760169",
+  "checkedAt": "2026-12-25T00:55:00.894Z",
+  "runId": "51697139327",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,12 +20,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
@@ -37,12 +31,6 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "globus": {
-      "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -95,12 +83,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -113,19 +95,13 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "oksi": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://oxibank.ua/: HTTP 429",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "pinbank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.pinbank.ua/: robots.txt HTTP 429",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 15
 }

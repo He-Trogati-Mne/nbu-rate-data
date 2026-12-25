@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-24T23:49:10.146Z",
-  "runId": "51688760169",
-  "updated": 3,
+  "checkedAt": "2026-12-25T00:55:00.938Z",
+  "runId": "51697139327",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -49,20 +49,9 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "pravex": {
-      "status": "not_updated",
-      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": 1
-    },
     "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "globus": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://globusbank.com.ua/"
     },
     "unex": {
       "status": "skipped",
@@ -80,14 +69,6 @@
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
-    },
-    "oksi": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "pinbank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
     }
   },
   "status": "finished"
