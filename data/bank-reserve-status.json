@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-25T16:53:20.167Z",
-  "runId": "51817290231",
-  "updated": 2,
+  "checkedAt": "2026-12-25T17:51:34.266Z",
+  "runId": "51824419202",
+  "updated": 4,
   "banks": {
     "raif": {
       "status": "updated",
@@ -45,10 +45,42 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
+    },
+    "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "poltava": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://poltavabank.com/"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"
