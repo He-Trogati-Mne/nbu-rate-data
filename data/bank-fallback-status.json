@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-25T21:58:45.624Z",
-  "runId": "51853729445",
+  "checkedAt": "2026-12-25T22:25:12.227Z",
+  "runId": "51856789976",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,6 +20,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
@@ -31,6 +37,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -48,10 +60,19 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "unex": {
       "status": "not_updated",
@@ -71,11 +92,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Could not verify robots.txt"
     },
     "avangard": {
       "status": "delegated",
@@ -83,11 +104,11 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
@@ -102,6 +123,6 @@
       "reason": "Render collector"
     }
   },
-  "updated": 1,
-  "total": 15
+  "updated": 2,
+  "total": 17
 }
