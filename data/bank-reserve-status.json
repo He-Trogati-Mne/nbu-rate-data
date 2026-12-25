@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-25T18:50:59.937Z",
-  "runId": "51831576014",
-  "updated": 3,
+  "checkedAt": "2026-12-25T20:12:39.481Z",
+  "runId": "51841276852",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -39,17 +39,7 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
-    "credit-agricole": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://credit-agricole.ua/kurs-valyut"
-    },
     "lviv": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "a-bank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -63,14 +53,14 @@
       "attempts": 1,
       "source": "https://globusbank.com.ua/"
     },
+    "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
-    },
-    "unex": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
     },
     "universal": {
       "status": "skipped",

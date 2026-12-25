@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-25T18:50:59.904Z",
-  "runId": "51831576014",
+  "checkedAt": "2026-12-25T20:12:39.447Z",
+  "runId": "51841276852",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -14,21 +14,9 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "credit-agricole": {
-      "status": "not_updated",
-      "primaryReason": "https://credit-agricole.ua/kurs-valyut: robots.txt network: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://credit-agricole.ua/robots.txt",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "lviv": {
       "status": "not_updated",
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "a-bank": {
-      "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -80,12 +68,6 @@
       "rateType": "cash",
       "rateDate": null
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "unex": {
       "status": "not_updated",
       "primaryReason": "https://unexbank.ua/: HTTP 403",
@@ -97,6 +79,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "universal": {
       "status": "not_updated",
@@ -130,5 +118,5 @@
     }
   },
   "updated": 2,
-  "total": 18
+  "total": 16
 }
