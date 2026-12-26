@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-26T00:40:00.131Z",
-  "runId": "51871849959",
+  "checkedAt": "2026-12-26T02:13:42.625Z",
+  "runId": "51882154983",
   "updated": 36,
   "refreshed": 36,
   "total": 48,
@@ -66,7 +66,7 @@
         "status": "not_updated",
         "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-26T00:40:04.502Z"
+        "checkedAt": "2026-12-26T02:13:45.793Z"
       }
     },
     "ukrgas": {
@@ -219,18 +219,6 @@
       ],
       "rateDate": null
     },
-    "ukrcapital": {
-      "status": "updated",
-      "source": "https://www.ukrcapital.com.ua/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR",
-        "GBP",
-        "PLN"
-      ],
-      "rateDate": null
-    },
     "polikom": {
       "status": "updated",
       "source": "https://www.policombank.com/kurs-valjut",
@@ -242,6 +230,18 @@
       ],
       "rateDate": "2026-12-26",
       "rateType": "cash"
+    },
+    "ukrcapital": {
+      "status": "updated",
+      "source": "https://www.ukrcapital.com.ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP",
+        "PLN"
+      ],
+      "rateDate": null
     },
     "bank34": {
       "status": "updated",
@@ -274,7 +274,7 @@
         "status": "not_updated",
         "reason": "https://industrialbank.ua/ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-26T00:40:05.916Z"
+        "checkedAt": "2026-12-26T02:13:47.095Z"
       }
     },
     "grant": {
@@ -378,7 +378,7 @@
         "status": "not_updated",
         "reason": "https://altbank.ua/: robots.txt HTTP 500",
         "attempts": 1,
-        "checkedAt": "2026-12-26T00:40:08.607Z"
+        "checkedAt": "2026-12-26T02:13:49.688Z"
       }
     },
     "universal": {
@@ -386,12 +386,6 @@
       "reason": "https://www.universalbank.com.ua/: HTTP 403",
       "previousUpdatedAt": "2026-11-24T22:39:14.106Z",
       "previousSource": "www.universalbank.com.ua"
-    },
-    "mib": {
-      "status": "not_updated",
-      "reason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "previousUpdatedAt": "2026-12-03T16:26:22.561Z",
-      "previousSource": "ii-bank.com.ua"
     },
     "accord": {
       "status": "updated",
@@ -403,6 +397,12 @@
       ],
       "rateDate": null
     },
+    "mib": {
+      "status": "not_updated",
+      "reason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "previousUpdatedAt": "2026-12-03T16:26:22.561Z",
+      "previousSource": "ii-bank.com.ua"
+    },
     "avangard": {
       "status": "not_updated",
       "collector": "render",
@@ -413,7 +413,7 @@
         "status": "not_updated",
         "reason": "https://avgd.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-26T00:40:10.211Z"
+        "checkedAt": "2026-12-26T02:13:50.992Z"
       }
     },
     "bizbank": {
@@ -457,7 +457,7 @@
         "status": "not_updated",
         "reason": "https://www.fbank.com.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-26T00:40:11.913Z"
+        "checkedAt": "2026-12-26T02:13:52.502Z"
       }
     },
     "trust-capital": {
@@ -470,7 +470,7 @@
         "status": "not_updated",
         "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-26T00:40:13.316Z"
+        "checkedAt": "2026-12-26T02:13:54.001Z"
       }
     },
     "clearing": {
@@ -486,16 +486,6 @@
       "rateType": "cash",
       "branch": "Головний офіс, м. Київ, вул. Борисоглібська, 5-A"
     },
-    "oksi": {
-      "status": "updated",
-      "source": "https://oxibank.ua/",
-      "via": "html",
-      "currencies": [
-        "USD",
-        "EUR"
-      ],
-      "rateDate": null
-    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
@@ -505,8 +495,18 @@
         "status": "not_updated",
         "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
         "attempts": 1,
-        "checkedAt": "2026-12-26T00:40:55.323Z"
+        "checkedAt": "2026-12-26T02:14:36.098Z"
       }
+    },
+    "oksi": {
+      "status": "updated",
+      "source": "https://oxibank.ua/",
+      "via": "html",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
     },
     "sky": {
       "status": "updated",
@@ -534,7 +534,7 @@
     "krystal": {
       "status": "updated",
       "source": "https://crystalbank.com.ua/",
-      "via": "html",
+      "via": "browser",
       "currencies": [
         "USD",
         "EUR"
