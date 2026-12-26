@@ -15,6 +15,11 @@ SOURCES={'piraeus': 'https://www.piraeusbank.ua/ua/home/kursy-valyut', 'poltava'
 SOURCES.update({'unex':'https://unexbank.ua/privatnim-osobam/kursi-valyut','clearing':'https://clhs.com.ua/ua/kursi-valyut','bizbank':'https://www.bisbank.com.ua/kurs-valyut/'})
 HOSTS={urlparse(u).hostname for u in SOURCES.values()} | {'piraeusbank.ua','www.poltavabank.com','www.accordbank.com.ua','www.mtb.ua','policombank.com','radabank.com.ua','www.kredobank.com.ua','www.clhs.com.ua','bisbank.com.ua'}
 REGIONS={'Київ':'kyiv','Вінниця':'vinnytsia','Луцьк':'lutsk','Дніпро':'dnipro','Житомир':'zhytomyr','Ужгород':'uzhhorod','Запоріжжя':'zaporizhzhia','Івано-Франківськ':'ivano-frankivsk','Кропивницький':'kropyvnytskyi','Львів':'lviv','Миколаїв':'mykolaiv','Одеса':'odesa','Полтава':'poltava','Рівне':'rivne','Суми':'sumy','Тернопіль':'ternopil','Харків':'kharkiv','Херсон':'kherson','Хмельницький':'khmelnytskyi','Черкаси':'cherkasy','Чернівці':'chernivtsi','Чернігів':'chernihiv','Ірпінь':'kyiv','Біла Церква':'kyiv','Ковель':'lutsk','Кременчук':'poltava','Кривий Ріг':'dnipro','Кам’янське':'dnipro','Кам’янець-Подільський':'khmelnytskyi','Умань':'cherkasy','Шпола':'cherkasy'}
+REGIONS.update({'Глухів':'sumy','Ромни':'sumy','Звягель':'zhytomyr','Мукачево':'uzhhorod'})
+NAMA_SLUGS={'Дніпро':'','Житомир':'zhytomyr','Запоріжжя':'zaporizhzhia','Івано-Франківськ':'ivano-frankivsk','Кам’янське':'kamianske','Київ':'kyiv','Кременчук':'kremenchuk','Львів':'lviv','Одеса':'odesa','Полтава':'poltava','Ужгород':'uzhhorod','Хмельницький':'khmelnytskyi','Чернівці':'chernivtsi'}
+NAMA_URLS={city:'https://'+(slug+'.' if slug else '')+'namomente.ua/rates' for city,slug in NAMA_SLUGS.items()}
+SOURCES.update({'namomente':NAMA_URLS['Дніпро'],'kit-group':'https://kit-group.kursvalut.com/'})
+HOSTS.update(urlparse(u).hostname for u in [*NAMA_URLS.values(),SOURCES['kit-group']])
 def norm(s): return unicodedata.normalize('NFC',s).replace('’',"'").replace('ʼ',"'").strip().casefold()
 NAMES={norm(k):k for k in REGIONS}
 def iso(dt): return dt.astimezone(timezone.utc).isoformat(timespec='seconds')
@@ -82,6 +87,8 @@ def allowed(r):
     expected=SOURCES.get(r.get('provider'))
     source=r.get('source','')
     same=source==expected or (r.get('provider')=='bizbank' and source in BIS_URLS.values())
+    if r.get('provider') in ('namomente','kit-group'):
+        return r.get('kind')=='exchange' and r.get('rateType')=='cash' and (source==NAMA_URLS.get(r.get('settlement')) if r['provider']=='namomente' else source==SOURCES['kit-group'])
     return expected is not None and same and r.get('kind')=='bank' and r.get('rateType')=='cash'
 
 RATE=r'(?:\d{1,3}[.,]\d{1,4}|[-–—])'
@@ -218,6 +225,48 @@ def bizbank(checked):
     if not out:raise ValueError('No city quotes: '+str(errors))
     return out,errors
 
+NAMA_LOC={'Дніпро':'Дніпрі','Житомир':'Житомирі','Запоріжжя':'Запоріжжі','Івано-Франківськ':'Івано-Франківську','Кам’янське':"Кам'янському",'Київ':'Києві','Кременчук':'Кременчуці','Львів':'Львові','Одеса':'Одесі','Полтава':'Полтаві','Ужгород':'Ужгороді','Хмельницький':'Хмельницькому','Чернівці':'Чернівцях'}
+MONTHS='січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split()
+def nama_page(page,checked,city):
+    if not any(norm(h)==norm('Курс валют у '+NAMA_LOC[city]) or norm(h)==norm('Курс валют в '+NAMA_LOC[city]) for h in page.headings):raise ValueError('City heading mismatch')
+    m=re.search(r'Курс оновлено:\s*(\d{1,2})\s+([а-яіїє]+)\s+(\d{4}),\s*(\d{2}:\d{2})',page.text,re.I)
+    if not m:raise ValueError('Missing published time')
+    published=date_at(f'{m[1]}.{MONTHS.index(m[2].lower())+1}.{m[3]} {m[4]}',checked,'%d.%m.%Y %H:%M')
+    out=[]
+    for q in re.finditer(r'\b(USD|EUR|PLN|GBP)\s*/\s*UAH\s+Купівля\s+('+NEW_RATE+r')\s+Продаж\s+('+NEW_RATE+r')',page.text[:m.start()]):
+        r=row(city,'namomente','exchange','Курс мережі у місті',q[1],q[2],q[3],NAMA_URLS[city],checked,published)
+        if r:r.update(scope='city',publishedPrecision='minute',providerName='Namomenti');out.append(r)
+    if not out or len({r['currency'] for r in out})!=len(out):raise ValueError('Missing or ambiguous cash quotes')
+    return out
+
+def namomente(checked):
+    out=[];errors={}
+    def one(city):
+        try:return city,nama_page(fetch(NAMA_URLS[city]),checked,city),None
+        except Exception as e:return city,[],str(e)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for city,rows,error in pool.map(one,NAMA_URLS):
+            out.extend(rows)
+            if error:errors[city]=error
+    if not out:raise ValueError(str(errors))
+    return out,errors
+
+def kit_page(page,checked):
+    # The source combines retail and wholesale in its raw HTML. Only accept a
+    # uniquely labelled retail-only table; never guess which duplicate is retail.
+    text=page.text
+    m=re.search(r'Роздріб\s+(\d{2}/\d{2}/\d{4})\s+Покупка\s+Продаж\s+Оновлено\s+(.*?)(?:\s+Опт\b|\s+Розгорнути|$)',text,re.S)
+    if not m:raise ValueError('Retail table not independently identifiable')
+    prefix=text[:m.start()]; city=next((c for c in REGIONS if re.search(r'(?<!\w)'+re.escape(c)+r'\s+'+re.escape(c)+r'(?=\s)',prefix)),None)
+    if not city:raise ValueError('Selected city not verified')
+    out=[]
+    for q in re.finditer(r'\b(USD|EUR|PLN|GBP)\s+('+RATE+r')\s+('+RATE+r')\s+(\d{2}:\d{2})',m[2]):
+        published=date_at(m[1]+' '+q[4],checked,'%d/%m/%Y %H:%M')
+        r=row(city,'kit-group','exchange','Курс мережі у місті',q[1],q[2],q[3],SOURCES['kit-group'],checked,published)
+        if r:r.update(scope='city',publishedPrecision='minute',providerName='КИТ Group');out.append(r)
+    if not out or len({r['currency'] for r in out})!=len(out):raise ValueError('Missing or ambiguous retail quotes')
+    return out
+
 def write(name,value):
     ROOT.mkdir(exist_ok=True);p=ROOT/name;tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');tmp.replace(p)
 def main():
@@ -237,6 +286,8 @@ def main():
     for provider,parser in [('accord',accord),('mtb',mtb),('polikom',polikom),('radabank',radabank),('kredo',kredo),('clearing',clearing)]:
         tasks[provider]=lambda provider=provider,parser=parser:parser(fetch(SOURCES[provider]),checked)
     tasks['bizbank']=lambda:bizbank(checked)
+    tasks['namomente']=lambda:namomente(checked)
+    tasks['kit-group']=lambda:kit_page(fetch(SOURCES['kit-group']),checked)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
         for key,rows,error,details in ex.map(lambda kv:attempt(*kv),tasks.items()):
             status[key]={'status':'error','reason':error,'source':SOURCES[key]} if error else {'status':'updated','rows':len(rows),'source':SOURCES[key],'settlements':sorted({r['settlement'] for r in rows})}
@@ -282,5 +333,10 @@ def test():
     q=bis_page(Page('<h1>Курс валют в місті Полтава</h1> 03.12.2026 Комерційний Курс Курс для Карткових рахунків Курс НБУ Купівля Продаж USD 45.00 45.50 EUR 49.00 49.60 EUR/USD 1.09 1.10 Купівля Продаж USD 40 60'),checked,'Полтава',BIS_URLS['Полтава']);assert len(q)==2 and q[0]['buy']==45 and allowed(q[0]);assert discover_bis(Page('<a href="/kurs-valyut/poltava/">Курс валют Полтава</a>'))=={'Полтава':BIS_URLS['Полтава']}
     assert not robots_allowed('User-agent: *\nDisallow: /',PIR)
     assert not robots_allowed('User-agent: *\nDisallow: /*.pdf$\nAllow: /','https://example.com/file.pdf')
-    print('City parser self-test passed (9 sources)')
+    q=nama_page(Page('<h1>Курс валют у Дніпрі</h1> USD /UAH Купівля 44.80 Продаж 45.15 EUR /UAH Купівля 48.45 Продаж 48.80 PLN /UAH Купівля 10.65 Продаж 10.90 Курс оновлено: 02 грудня 2026, 23:00'),checked,'Дніпро');assert len(q)==3 and allowed(q[0]) and q[0]['kind']=='exchange'
+    q=kit_page(Page('Харків Харків Дніпро Роздріб 02/12/2026 Покупка Продаж Оновлено USD 44.00 45.70 11:22 GBP 56.00 58.50 10:10 Опт USD 44.80 45.50 11:22'),checked);assert len(q)==2 and allowed(q[0])
+    try:kit_page(Page('Харків Харків Дніпро Роздріб Опт 02/12/2026 Покупка Продаж Оновлено USD 44.00 45.70 11:22'),checked)
+    except ValueError:pass
+    else:raise AssertionError('Mixed retail and wholesale accepted')
+    print('City parser self-test passed (11 sources)')
 if __name__=='__main__':test() if '--self-test' in sys.argv else main()
