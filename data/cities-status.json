@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-26T02:18:03.382052+00:00",
-  "runId": "51882790206",
+  "checkedAt": "2026-12-26T02:23:30.223669+00:00",
+  "runId": "51883435419",
   "updated": 7,
-  "total": 10,
-  "quoteRows": 52,
-  "settlements": 13,
-  "failed": 3,
+  "total": 12,
+  "quoteRows": 74,
+  "settlements": 18,
+  "failed": 5,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -56,12 +56,9 @@
       ]
     },
     "radabank": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.radabank.com.ua/",
-      "settlements": [
-        "Дніпро"
-      ]
+      "status": "error",
+      "reason": "robots.txt HTTP 403; source skipped",
+      "source": "https://www.radabank.com.ua/"
     },
     "kredo": {
       "status": "updated",
@@ -83,6 +80,33 @@
       "status": "error",
       "reason": "robots.txt HTTP 403; source skipped",
       "source": "https://www.bisbank.com.ua/kurs-valyut/"
+    },
+    "namomente": {
+      "status": "updated",
+      "rows": 25,
+      "source": "https://namomente.ua/rates",
+      "settlements": [
+        "Запоріжжя",
+        "Київ",
+        "Кременчук",
+        "Львів",
+        "Одеса",
+        "Полтава",
+        "Ужгород",
+        "Чернівці"
+      ],
+      "cityErrors": {
+        "Дніпро": "HTTP Error 500: Internal Server Error",
+        "Житомир": "HTTP Error 500: Internal Server Error",
+        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
+        "Кам’янське": "City heading mismatch",
+        "Хмельницький": "City heading mismatch"
+      }
+    },
+    "kit-group": {
+      "status": "error",
+      "reason": "Retail table not independently identifiable",
+      "source": "https://kit-group.kursvalut.com/"
     },
     "unex": {
       "status": "error",
