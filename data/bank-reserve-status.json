@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-26T23:00:36.927Z",
-  "runId": "52021442327",
-  "updated": 3,
+  "checkedAt": "2026-12-26T23:07:54.539Z",
+  "runId": "52021875540",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "updated",
@@ -44,41 +44,6 @@
       "status": "not_updated",
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
-    },
-    "lviv": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "pravex": {
-      "status": "not_updated",
-      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": 1
-    },
-    "idea": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "procredit": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile"
-    },
-    "unex": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "agroprosperis": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",
