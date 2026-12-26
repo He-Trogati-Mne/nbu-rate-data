@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-26T22:24:10.993Z",
-  "runId": "52017256912",
+  "checkedAt": "2026-12-26T23:00:36.880Z",
+  "runId": "52021442327",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -54,19 +54,10 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "updated",
+      "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "source": "https://www.radabank.com.ua/",
-      "via": "verified-city-adapter",
-      "currencies": [
-        "USD",
-        "EUR",
-        "PLN"
-      ],
-      "branch": "Головний банк, вул. В. Мономаха, 5",
-      "rateType": "cash",
-      "rateDate": null
+      "reason": "Render collector"
     },
     "procredit": {
       "status": "not_updated",
@@ -110,6 +101,12 @@
       "attempts": [],
       "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -121,20 +118,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "https://api.sky.bank/currency/get-offices-currency-rates: HTTP 500",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 2,
-  "total": 19
+  "updated": 1,
+  "total": 18
 }
