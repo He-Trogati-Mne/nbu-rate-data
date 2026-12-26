@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-26T19:45:53.144Z",
-  "runId": "51998779419",
+  "checkedAt": "2026-12-26T20:12:50.261Z",
+  "runId": "52001965270",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -32,6 +32,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "mtb": {
       "status": "updated",
       "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
@@ -47,26 +53,11 @@
       "rateType": "cash",
       "rateDate": null
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "radabank": {
-      "status": "updated",
+      "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "source": "https://www.radabank.com.ua/",
-      "via": "verified-city-adapter",
-      "currencies": [
-        "USD",
-        "EUR",
-        "PLN"
-      ],
-      "branch": "Головний банк, вул. В. Мономаха, 5",
-      "rateType": "cash",
-      "rateDate": null
+      "reason": "Render collector"
     },
     "procredit": {
       "status": "not_updated",
@@ -122,6 +113,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "polikom": {
       "status": "not_updated",
       "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
@@ -129,6 +126,6 @@
       "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 2,
-  "total": 18
+  "updated": 1,
+  "total": 19
 }

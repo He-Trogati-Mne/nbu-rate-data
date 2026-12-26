@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-26T19:43:07.085287+00:00",
-  "runId": "51998779419",
-  "updated": 7,
+  "checkedAt": "2026-12-26T20:09:59.230434+00:00",
+  "runId": "52001965270",
+  "updated": 6,
   "total": 12,
-  "quoteRows": 74,
+  "quoteRows": 71,
   "settlements": 16,
-  "failed": 5,
+  "failed": 6,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -53,12 +53,9 @@
       "source": "https://www.policombank.com/kurs-valjut"
     },
     "radabank": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.radabank.com.ua/",
-      "settlements": [
-        "Дніпро"
-      ]
+      "status": "error",
+      "reason": "robots.txt HTTP 403; source skipped",
+      "source": "https://www.radabank.com.ua/"
     },
     "kredo": {
       "status": "updated",
@@ -86,7 +83,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Дніпро",
+        "Житомир",
         "Київ",
         "Кременчук",
         "Львів",
@@ -96,7 +93,7 @@
         "Чернівці"
       ],
       "cityErrors": {
-        "Житомир": "HTTP Error 500: Internal Server Error",
+        "Дніпро": "HTTP Error 500: Internal Server Error",
         "Запоріжжя": "HTTP Error 500: Internal Server Error",
         "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
