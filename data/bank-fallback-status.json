@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-26T09:05:40.730Z",
-  "runId": "51925443829",
+  "checkedAt": "2026-12-26T12:27:26.966Z",
+  "runId": "51947240869",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -52,6 +52,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "procredit": {
+      "status": "not_updated",
+      "primaryReason": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile: HTTP 571",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "unex": {
       "status": "not_updated",
@@ -106,8 +112,14 @@
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 16
+  "total": 18
 }
