@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-26T02:13:42.748Z",
-  "runId": "51882154983",
+  "checkedAt": "2026-12-26T02:20:25.663Z",
+  "runId": "51882790206",
   "updated": 2,
   "banks": {
     "raif": {
@@ -18,12 +18,6 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
-    },
-    "radabank": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -45,25 +39,11 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
-    "lviv": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "idea": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "unex": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+    "globus": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://globusbank.com.ua/"
     },
     "komin": {
       "status": "not_updated",
