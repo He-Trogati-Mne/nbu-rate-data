@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-26T16:29:35.907Z",
-  "runId": "51975135566",
+  "checkedAt": "2026-12-26T19:22:32.907Z",
+  "runId": "51995966167",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -47,6 +47,12 @@
       "rateType": "cash",
       "rateDate": null
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "radabank": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -59,27 +65,27 @@
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "unex": {
-      "status": "not_updated",
-      "primaryReason": "https://unexbank.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "altbank": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
     },
-    "universal": {
+    "unex": {
       "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
+      "primaryReason": "https://unexbank.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "universal": {
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -107,13 +113,13 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
+    "polikom": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 17
+  "total": 18
 }
