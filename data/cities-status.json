@@ -1,20 +1,34 @@
 {
-  "checkedAt": "2026-12-25T23:44:50.271117+00:00",
-  "runId": "51866051306",
-  "updated": 5,
+  "checkedAt": "2026-12-26T00:37:30.144959+00:00",
+  "runId": "51871849959",
+  "updated": 6,
   "total": 10,
-  "quoteRows": 15,
-  "settlements": 4,
-  "failed": 5,
+  "quoteRows": 49,
+  "settlements": 13,
+  "failed": 4,
   "sources": {
     "piraeus": {
-      "status": "error",
-      "reason": "no verified branch rows",
-      "source": "https://www.piraeusbank.ua/ua/home/kursy-valyut"
+      "status": "updated",
+      "rows": 34,
+      "source": "https://www.piraeusbank.ua/ua/home/kursy-valyut",
+      "settlements": [
+        "Івано-Франківськ",
+        "Ірпінь",
+        "Вінниця",
+        "Дніпро",
+        "Житомир",
+        "Київ",
+        "Львів",
+        "Одеса",
+        "Харків",
+        "Хмельницький",
+        "Черкаси",
+        "Шпола"
+      ]
     },
     "poltava": {
       "status": "error",
-      "reason": "<urlopen error timed out>",
+      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
       "source": "https://poltavabank.com/"
     },
     "accord": {

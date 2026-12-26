@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-25T23:47:16.070Z",
-  "runId": "51866051306",
+  "checkedAt": "2026-12-26T00:40:00.197Z",
+  "runId": "51871849959",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -20,12 +20,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
@@ -37,12 +31,6 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "poltava": {
-      "status": "not_updated",
-      "primaryReason": "https://poltavabank.com/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -58,12 +46,6 @@
       "branch": "Центральне відділення, Одеса",
       "rateType": "cash",
       "rateDate": null
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "radabank": {
       "status": "delegated",
@@ -113,13 +95,13 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "sky": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "fetch failed",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 18
+  "total": 15
 }
