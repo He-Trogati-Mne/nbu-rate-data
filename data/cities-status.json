@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-26T13:29:54.106741+00:00",
-  "runId": "51954480481",
-  "updated": 8,
+  "checkedAt": "2026-12-26T15:40:04.015633+00:00",
+  "runId": "51969534781",
+  "updated": 7,
   "total": 12,
-  "quoteRows": 77,
-  "settlements": 18,
-  "failed": 4,
+  "quoteRows": 74,
+  "settlements": 17,
+  "failed": 5,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -56,12 +56,9 @@
       ]
     },
     "radabank": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.radabank.com.ua/",
-      "settlements": [
-        "Дніпро"
-      ]
+      "status": "error",
+      "reason": "robots.txt HTTP 403; source skipped",
+      "source": "https://www.radabank.com.ua/"
     },
     "kredo": {
       "status": "updated",
@@ -89,7 +86,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Запоріжжя",
+        "Житомир",
         "Київ",
         "Кременчук",
         "Львів",
@@ -100,7 +97,7 @@
       ],
       "cityErrors": {
         "Дніпро": "HTTP Error 500: Internal Server Error",
-        "Житомир": "HTTP Error 500: Internal Server Error",
+        "Запоріжжя": "HTTP Error 500: Internal Server Error",
         "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"

@@ -1,18 +1,18 @@
 {
-  "checkedAt": "2026-12-26T13:32:09.531Z",
-  "runId": "51954480481",
+  "checkedAt": "2026-12-26T15:42:38.074Z",
+  "runId": "51969534781",
   "banks": {
     "raif": {
-      "status": "not_updated",
-      "primaryReason": "https://raiffeisen.ua/currency: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "pivdenny": {
-      "status": "not_updated",
-      "primaryReason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "lviv": {
       "status": "not_updated",
@@ -27,10 +27,10 @@
       "reason": "Source access restricted; no retry"
     },
     "industrial": {
-      "status": "not_updated",
-      "primaryReason": "https://industrialbank.ua/ua/: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "mtb": {
       "status": "updated",
@@ -47,6 +47,12 @@
       "rateType": "cash",
       "rateDate": null
     },
+    "radabank": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
     "procredit": {
       "status": "not_updated",
       "primaryReason": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile: HTTP 571",
@@ -59,27 +65,15 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "altbank": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
     "universal": {
       "status": "not_updated",
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "altbank": {
-      "status": "not_updated",
-      "primaryReason": "https://altbank.ua/: robots.txt HTTP 500",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "avangard": {
-      "status": "not_updated",
-      "primaryReason": "https://avgd.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -89,6 +83,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "avangard": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
     "agroprosperis": {
       "status": "not_updated",
       "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-26 банк не опублікував готівкові курси USD/EUR (прочерки)",
@@ -96,18 +96,24 @@
       "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-26 банк не опублікував готівкові курси USD/EUR (прочерки)"
     },
     "family": {
-      "status": "not_updated",
-      "primaryReason": "https://www.fbank.com.ua/: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
     },
     "trust-capital": {
-      "status": "not_updated",
-      "primaryReason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 16
+  "total": 17
 }
