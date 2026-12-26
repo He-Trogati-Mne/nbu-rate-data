@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-26T19:22:32.957Z",
-  "runId": "51995966167",
-  "updated": 3,
+  "checkedAt": "2026-12-26T19:45:53.178Z",
+  "runId": "51998779419",
+  "updated": 1,
   "banks": {
     "raif": {
       "status": "updated",
@@ -18,12 +18,6 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
-    },
-    "radabank": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -45,40 +39,10 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
-    "lviv": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "idea": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
-    },
-    "procredit": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile"
-    },
-    "unex": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "agroprosperis": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
     },
     "polikom": {
       "status": "not_updated",
