@@ -20,13 +20,23 @@ NAMA_SLUGS={'Дніпро':'','Житомир':'zhytomyr','Запоріжжя':'
 NAMA_URLS={city:'https://'+(slug+'.' if slug else '')+'namomente.ua/rates' for city,slug in NAMA_SLUGS.items()}
 SOURCES.update({'namomente':NAMA_URLS['Дніпро'],'kit-group':'https://kit-group.kursvalut.com/'})
 HOSTS.update(urlparse(u).hostname for u in [*NAMA_URLS.values(),SOURCES['kit-group']])
+POLTAVA_OFFICES = {
+    'x-change': 'https://x-change-x.com/poltava/',
+    'kyt-poltava': 'https://kyt-obmin.pl.ua/',
+    'obmen-pl': 'https://obmen.pl.ua/',
+}
+SOURCES['komin'] = 'https://cib.com.ua/uk/converter-valut'
+HOSTS.add('cib.com.ua')
+SOURCES.update(POLTAVA_OFFICES)
+HOSTS.update(urlparse(u).hostname for u in POLTAVA_OFFICES.values())
+
 def norm(s): return unicodedata.normalize('NFC',s).replace('’',"'").replace('ʼ',"'").strip().casefold()
 NAMES={norm(k):k for k in REGIONS}
 def iso(dt): return dt.astimezone(timezone.utc).isoformat(timespec='seconds')
 def now(): return datetime.now(timezone.utc)
 class Page(HTMLParser):
     def __init__(self,html):
-        super().__init__(convert_charrefs=True);self.parts=[];self.links=[];self.headings=[];self.skip=0;self.anchor=None;self.heading=None;self.feed(html)
+        super().__init__(convert_charrefs=True);self.parts=[];self.links=[];self.headings=[];self.skip=0;self.anchor=None;self.heading=None;self.html=html;self.feed(html)
     def handle_starttag(self,tag,attrs):
         if tag in ('script','style','noscript'): self.skip+=1
         if tag=='a': self.anchor=[dict(attrs).get('href',''),[]]
@@ -81,12 +91,23 @@ def fetch(url):
     if not robots_allowed(raw,url):raise ValueError('robots.txt disallows collection')
     with urlopen(Request(url,headers={'User-Agent':UA,'Accept':'text/html','Cache-Control':'no-cache'}),timeout=15) as r:
         if urlparse(r.geturl()).hostname not in HOSTS:raise ValueError('Unexpected redirect')
-        return Page(r.read(5_000_000).decode(r.headers.get_content_charset() or 'utf-8',errors='replace'))
+        page=Page(r.read(5_000_000).decode(r.headers.get_content_charset() or 'utf-8',errors='replace'));page.final_url=r.geturl();return page
 
 def allowed(r):
+    if r.get('provider') in CITY_ROUTES:
+        cfg=CITY_ROUTES[r['provider']]
+        return (r.get('source')==cfg['url'] and r.get('settlement')==cfg['city'] and r.get('city')==REGIONS[cfg['city']]
+                and r.get('kind')=='exchange' and r.get('rateType')=='cash'
+                and (cfg['mode']!='kyt' or r.get('wholesale') is True))
+    if r.get('provider') == 'komin':
+        return False 
     expected=SOURCES.get(r.get('provider'))
     source=r.get('source','')
     same=source==expected or (r.get('provider')=='bizbank' and source in BIS_URLS.values())
+    if r.get('provider') in POLTAVA_OFFICES:
+        return (source == expected and r.get('city') == 'poltava' and r.get('settlement') == 'Полтава'
+                and r.get('kind') == 'exchange' and r.get('rateType') == 'cash'
+                and (r['provider'] != 'kyt-poltava' or r.get('wholesale') is True))
     if r.get('provider') in ('namomente','kit-group'):
         return r.get('kind')=='exchange' and r.get('rateType')=='cash' and (source==NAMA_URLS.get(r.get('settlement')) if r['provider']=='namomente' else source==SOURCES['kit-group'])
     return expected is not None and same and r.get('kind')=='bank' and r.get('rateType')=='cash'
@@ -182,9 +203,7 @@ def kredo(page,checked):
     stamp=f'{int(d[1]):02d}.{months.index(d[2].lower())+1:02d}.{d[3]}'
     return local_rows('kredo','Львів','Курси відділень Львова (не окремої каси)',[(c,b,a) for c,a,b in q],checked,date_at(stamp,checked),'date','city')
 
-# One adapter per bank, separate city endpoint for each officially linked BIS page.
 BIS_SLUGS={'Київ':'kyyiv','Полтава':'poltava'}
-# Additional URLs must be discovered from official city links, not guessed.
 BIS_URLS={city:SOURCES['bizbank']+slug+'/' for city,slug in BIS_SLUGS.items()}
 def clearing(page,checked):
     m=re.search(r'Курс валют в касі банку станом на (\d{2}\.\d{2}\.\d{4})\s*-\s*(Головний офіс,\s*м\.\s*Київ,.*?)\s+Валюти\s+Купівля\s+Продаж\s+НБУ\s+(.*?)\s+Курс конвертації по карткам',page.text,re.I)
@@ -252,8 +271,7 @@ def namomente(checked):
     return out,errors
 
 def kit_page(page,checked):
-    # The source combines retail and wholesale in its raw HTML. Only accept a
-    # uniquely labelled retail-only table; never guess which duplicate is retail.
+
     text=page.text
     m=re.search(r'Роздріб\s+(\d{2}/\d{2}/\d{4})\s+Покупка\s+Продаж\s+Оновлено\s+(.*?)(?:\s+Опт\b|\s+Розгорнути|$)',text,re.S)
     if not m:raise ValueError('Retail table not independently identifiable')
@@ -267,11 +285,617 @@ def kit_page(page,checked):
     if not out or len({r['currency'] for r in out})!=len(out):raise ValueError('Missing or ambiguous retail quotes')
     return out
 
+def poltava_office(page, checked, provider):
+    """Only explicit Poltava prices. Keep each desk and wholesale terms separate."""
+    url = POLTAVA_OFFICES[provider]
+    out = {}
+    def add(name, address, currency, bid, ask, date=None, minimum=None):
+        if currency not in ('USD', 'EUR', 'PLN', 'GBP'):
+            return
+        rec = row('Полтава', provider, 'exchange', address, currency, str(bid), str(ask), url, checked, date)
+        if not rec:
+            return
+        rec.update(providerName=name, scope='branch', address=address)
+        if date:
+            rec['publishedPrecision'] = 'day'
+        if minimum is not None:
+            rec.update(wholesale=True, minimumAmount=minimum, onlineBooking=True)
+        key = address, currency
+        if key in out:
+            raise ValueError('Ambiguous Poltava price')
+        out[key] = rec
+
+    if provider == 'kyt-poltava':
+        # Read the same public desk prices as the page, never execute embedded JS.
+        match = re.search(r"""WUJS\.Load\(\s*['"]app-container['"]\s*,\s*""", page.html)
+        if not match:
+            raise ValueError('Missing KIT data')
+        obj, _ = json.JSONDecoder().raw_decode(page.html[match.end():])
+        if obj['kit_region']['regionName'] != 'Полтава' or obj['office']['officeSaleMode'] != 'opt':
+            raise ValueError('Unexpected KIT city or sale mode')
+        desks = {}
+        for d in obj['desks']:
+            label = d['deskName']
+            if not re.search(r'\bПолтава\b', label):
+                continue
+            address = d['deskAddress'].strip()
+            detail = re.search(r'\(([^()]+)\)', label)
+            if detail and detail[1].startswith(address):
+                address = detail[1]
+            if address:
+                desks[d['deskID']] = address
+        for rate in obj['rates']:
+            desk = rate.get('deskID')
+            if desk is None or desk not in desks or rate['currencyQuoted'] != 'UAH' or not rate['pairIsPublic']:
+                continue
+            minimum = float(rate['currencyAmountOpt'])
+            if not 0 < minimum <= 1000000:
+                raise ValueError('Missing KIT threshold')
+            add('КИТ Group', desks[desk], rate['currencyBase'], rate['rateBidOpt'], rate['rateAskOpt'], minimum=minimum)
+    else:
+        text = page.text
+        if provider == 'x-change':
+            name = 'X-Change'
+            location = re.search(r'Полтава Адреса: (вул\. [^()]{1,80}?, (?:б\. )?\d+[а-яА-Я/0-9]*)\s', text)
+            head = re.search(r'Курс валют у місті Полтава На (\d{2}\.\d{2}\.\d{4}) Валюта Купівля Продаж ', text)
+        else:
+            name = 'Obmen.pl.ua'
+            location = re.search(r'Актуальні курси валют «[^»]+» (.{3,85}?) в Полтаві на ', text)
+            head = re.search(r'в Полтаві на (\d{2}\.\d{2}\.\d{4}) Купівля Продаж ', text)
+        if not head or not location:
+            raise ValueError('Missing Poltava cash table or address')
+        date = date_at(head[1], checked)
+        prices = re.compile(r'([A-Z]{3})\s*/\s*[A-Z]{3}\s+('+NEW_RATE+r')\s+('+NEW_RATE+r')(?=\s|$)', re.I)
+        pos = head.end()
+        while (q := prices.match(text, pos)):
+            if re.match(r'[A-Z]{3}\s*/\s*UAH\b', q[0], re.I):
+                add(name, location[1], q[1].upper(), q[2], q[3], date)
+            pos = q.end() + 1
+    if not out:
+        raise ValueError('No valid Poltava UAH prices')
+    return list(out.values())
+
+def komin_reference(page, checked):
+    """COMINBANK explicitly warns that actual branch rates can differ."""
+    date = re.search(r'Актуальний курс валют на (\d{2}\.\d{2}\.\d{4})', page.text)
+    cash = re.search(r"""\bid=["']cashBlock["'](.*?)\bid=["']cardBlock["']""", page.html, re.S)
+    if not date or not cash:
+        raise ValueError('Missing COMINBANK date or cash table')
+    published = date_at(date[1], checked)
+    rates = {}
+    for code,bid,ask in re.findall(r'\b(USD|EUR|PLN|GBP)/UAH\s+('+NEW_RATE+r')\s*/\s*('+NEW_RATE+r')(?=\s|$)', Page(cash[1]).text):
+        buy, sell = float(bid.replace(',', '.')), float(ask.replace(',', '.'))
+        low, high = {'USD':(10,150),'EUR':(10,180),'GBP':(10,200),'PLN':(1,50)}[code]
+        if code in rates or not (low <= buy <= sell <= high and sell/buy <= 1.3):
+            raise ValueError('Ambiguous COMINBANK cash rates')
+        rates[code] = {'buy':buy, 'sell':sell}
+    if not rates:
+        raise ValueError('No COMINBANK cash rates')
+    return dict(provider='komin', bankMfo='322540', scope='national', rateType='cash',
+                source=SOURCES['komin'], publishedDate=date[1], checkedAt=iso(checked), rates=rates)
+
 def write(name,value):
     ROOT.mkdir(exist_ok=True);p=ROOT/name;tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');tmp.replace(p)
+
+CITY_SOURCES = [{'id': 'obmenka-11',
+  'url': 'https://www.obmenka.kharkiv.ua/uk/home/',
+  'name': 'Оптимальний курс',
+  'city': 'Харків',
+  'cityProof': 'Обмін Валют Харків',
+  'table': '(?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Купівля Продаж (?P<rates>.*?)\\s+\\* Курс',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns',
+  'condition': 'terms'},
+ {'id': 'obmenka-12',
+  'url': 'https://obmenka.sumy.ua/',
+  'name': 'Obminka Sumy',
+  'city': 'Суми',
+  'cityProof': 'Обмін валют у Сумах',
+  'table': 'Курси оновлено (?P<date>\\d{2}\\.\\d{2}\\.\\d{4} о \\d{2}:\\d{2}) До гривні Купівля Продаж (?P<rates>.*?) Крос-курси',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+[А-Яа-яІіЇїЄєҐґ '
+         ']{2,24}\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns'},
+ {'id': 'obmen-valut-9',
+  'url': 'https://obmen-valut.kharkov.ua/',
+  'name': 'Під Градусником',
+  'city': 'Харків',
+  'cityProof': 'Обмін валют у Харкові',
+  'table': 'Оновлено: (?P<date>\\d{2}\\.\\d{2}\\.\\d{4} \\d{2}:\\d{2}).*?Мінімальна комісія (?P<rates>.*?) Вигідний обмін',
+  'row': '(?<!\\w)(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s*/\\s*(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+\\+0\\.12%',
+  'mode': 'columns',
+  'condition': 'terms',
+  'fee': 0.12},
+ {'id': 'thebitok-14',
+  'url': 'https://thebitok.com/',
+  'name': 'TheBitok',
+  'city': 'Біла Церква',
+  'cityProof': 'Обмін валют у Білій Церкві',
+  'table': 'Купівля Продаж Валюта Купівля Продаж (?P<rates>.*?) Обмін валют у Білій Церкві',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)(?: від 1 000 '
+         '[\\$€])?\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'tiers',
+  'minimum': {'USD': 1000, 'EUR': 1000},
+  'condition': 'terms'},
+ {'id': 'obmen-20',
+  'url': 'https://www.obmen.zp.ua/',
+  'name': 'Obmen ZP',
+  'city': 'Запоріжжя',
+  'cityProof': 'Обмін валют у Запоріжжі',
+  'table': 'Оновлено · (?P<date>\\d{2}\\.\\d{2}\\.\\d{4} \\d{2}:\\d{2}) \\(Київ\\) Валюта Пункт купує Пункт продає (?P<rates>.*?) '
+           'Запитати оптовий курс',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+(?:Долар США · новий зразок|Євро|Польський '
+         'злотий)\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns',
+  'condition': 'terms'},
+ {'id': 'grand-24',
+  'url': 'https://grand.volyn.ua/',
+  'name': 'Grand Volyn',
+  'city': 'Луцьк',
+  'cityProof': 'Обмін Валют у Луцьку',
+  'table': '(?P<date>\\d{1,2} [А-Яа-яіїєІЇЄ]+ \\d{4})(?: Курс у відділенні може відрізнятися)? Курси Нацбанку купівля продаж '
+           '(?P<rates>.*?) Крос-курс',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns',
+  'address': 'пр. Волі, 42',
+  'condition': 'terms'},
+ {'id': 'luchesk-26',
+  'url': 'https://luchesk.lutsk.ua/',
+  'name': 'Luchesk',
+  'city': 'Луцьк',
+  'cityProof': 'Обмін Валют у Луцьку',
+  'table': '(?P<date>\\d{1,2} [А-Яа-яіїєІЇЄ]+ \\d{4})(?: Курс у відділенні може відрізнятися)? Курси Нацбанку купівля продаж '
+           '(?P<rates>.*?) Крос-курс',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns',
+  'address': 'пр. Відродження',
+  'condition': 'terms'},
+ {'id': 'salut-25',
+  'url': 'https://salut.exchange/',
+  'name': 'SALUT',
+  'city': 'Луцьк',
+  'cityProof': 'м\\.Луцьк',
+  'table': '(?P<date>\\d{2}\\.\\d{2}\\.\\d{4} \\d{2}:\\d{2}) Валюта Купівля Продаж (?P<rates>.*?) На сайті вказані оптові курси',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns',
+  'minimum': {'USD': 1000, 'EUR': 1000, 'PLN': 2000},
+  'condition': 'terms'},
+ {'id': 'gost-29',
+  'url': 'https://gost.lutsk.ua/',
+  'name': 'Gost',
+  'city': 'Луцьк',
+  'cityProof': 'Обмін Валют у Луцьку',
+  'table': 'Курс на сайті відповідає оптовим курсам від: \\$ - 1000, € - 1000, Zlt - 2000 Курси Нацбанку купівля продаж '
+           '(?P<rates>.*?) Крос-курс',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns',
+  'minimum': {'USD': 1000, 'EUR': 1000, 'PLN': 2000},
+  'condition': 'terms',
+  'address': 'пр. Соборності, 11л'},
+ {'id': 'obminka-30',
+  'url': 'https://obminka.lutsk.ua/',
+  'name': 'OBMINKA',
+  'city': 'Луцьк',
+  'cityProof': 'Курс валют ТЦ "Салют" OBMINKA',
+  'table': '(?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Валюта Купівля Продаж (?P<rates>.*?) \\(ТЦ "Салют"\\)',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns',
+  'condition': 'terms'},
+ {'id': 'miniai-28',
+  'url': 'https://miniai.com.ua/',
+  'name': 'MINIAI',
+  'city': 'Луцьк',
+  'cityProof': 'MINIAI - Обмін валют',
+  'table': 'Курс валют станом на (?P<date>\\d{2}\\.\\d{2}\\.\\d{4} \\d{2}:\\d{2}) Оптовий курс від 2000.*?Валюта Купівля Продаж '
+           '(?P<rates>.*?) Інформація щодо курсу',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns',
+  'condition': 'wholesale-units-unknown',
+  'address': 'Проспект Соборності 45'},
+ {'id': 'rdfexchange-36',
+  'url': 'https://rdfexchange.cv.ua/',
+  'name': 'RDF Exchange',
+  'city': 'Чернівці',
+  'cityProof': 'Курс валют у Чернівцях',
+  'table': 'Готівковий курс до 1 000 USD · (?P<date>\\d{2}\\.\\d{2}\\.\\d{4} о \\d{2}:\\d{2}) (?P<rates>.*?) Курс долара',
+  'row': '(?<!\\w)(?P<code>USD|EUR|PLN|GBP) · Ви здаєте — (?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?) грн · Ви купуєте — '
+         '(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?) грн',
+  'mode': 'columns',
+  'address': 'вул. Садова, 22',
+  'condition': 'terms'},
+ {'id': 'cash47-38',
+  'url': 'https://cash47.com.ua/',
+  'name': 'Cash47',
+  'city': 'Мукачево',
+  'cityProof': 'Cash47 — Обмін валют Мукачево',
+  'table': 'Оновлено (?P<date>\\d{2}\\.\\d{2}\\.\\d{4} о \\d{2}:\\d{2}).*?Валюта Купівля Продаж Спред (?P<rates>.*?) Без гривні '
+           'посередині',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+[А-Яа-яІіЇїЄєҐґ '
+         ']{2,26}\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'columns',
+  'condition': 'terms'},
+ {'id': 'kyt-kyt-obmin-kh-ua',
+  'city': 'Харків',
+  'url': 'https://kyt-obmin.kh.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Харьков']},
+ {'id': 'kyt-kyt-obmin-bc-com-ua',
+  'city': 'Біла Церква',
+  'url': 'https://kyt-obmin-bc.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Белая Церковь']},
+ {'id': 'kyt-obmenka-vinnica-ua',
+  'city': 'Вінниця',
+  'url': 'https://kyt-obmin.vn.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Винница']},
+ {'id': 'kyt-kyt-obmin-gluhiv-com-ua',
+  'city': 'Глухів',
+  'url': 'https://kyt-obmin-glh.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Глухов']},
+ {'id': 'kyt-obmen-dp-ua',
+  'city': 'Дніпро',
+  'url': 'https://kyt-obmin.dp.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Днепр']},
+ {'id': 'kyt-obmin-zt-ua', 'city': 'Житомир', 'url': 'https://kyt-obmin.zt.ua/', 'name': 'КИТ Group', 'mode': 'kyt', 'aliases': []},
+ {'id': 'kyt-obmen-zaporizhzhe-ua',
+  'city': 'Запоріжжя',
+  'url': 'https://kyt-obmin.zp.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Запорожье']},
+ {'id': 'kyt-kyt-obmin-zviahel-com-ua',
+  'city': 'Звягель',
+  'url': 'https://kyt-obmin-zvh.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': []},
+ {'id': 'kyt-obmin24-if-ua',
+  'city': 'Івано-Франківськ',
+  'url': 'https://kyt-obmin.if.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Ивано-Франковск']},
+ {'id': 'kyt-kyt-obmin-irpn-com-ua',
+  'city': 'Ірпінь',
+  'url': 'https://kyt-obmin-irpn.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Ирпень']},
+ {'id': 'kyt-kyt-obmin-kamianske-com-ua',
+  'city': 'Кам’янське',
+  'url': 'https://kyt-obmin-kmn.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Каменское']},
+ {'id': 'kyt-obmenka24-kiev-ua',
+  'city': 'Київ',
+  'url': 'https://obmenka24.kiev.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Киев']},
+ {'id': 'kyt-obmenka-kremen-com-ua',
+  'city': 'Кременчук',
+  'url': 'https://kyt-obmin-krm.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Кременчуг']},
+ {'id': 'kyt-obmenkr-com-ua',
+  'city': 'Кривий Ріг',
+  'url': 'https://kyt-obmin-kr.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Кривой Рог']},
+ {'id': 'kyt-obmenka24-kr-ua',
+  'city': 'Кропивницький',
+  'url': 'https://kyt-obmin.kr.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Кропивницкий']},
+ {'id': 'kyt-obmin-lutsk-ua',
+  'city': 'Луцьк',
+  'url': 'https://kyt-obmin.lt.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Луцк']},
+ {'id': 'kyt-obmen-lviv-ua',
+  'city': 'Львів',
+  'url': 'https://kyt-obmin.lviv.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Львов']},
+ {'id': 'kyt-obmenka24-mk-ua',
+  'city': 'Миколаїв',
+  'url': 'https://kyt-obmin.mk.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Николаев']},
+ {'id': 'kyt-kyt-obmin-mukachevo-com-ua',
+  'city': 'Мукачево',
+  'url': 'https://kyt-obmin-mkc.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Мукачево']},
+ {'id': 'kyt-obmenka-od-ua',
+  'city': 'Одеса',
+  'url': 'https://kyt-obmin.od.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Одесса']},
+ {'id': 'kyt-obmin-rivne-ua',
+  'city': 'Рівне',
+  'url': 'https://kyt-obmin.rv.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Ровно']},
+ {'id': 'kyt-kyt-obmin-romny-com-ua',
+  'city': 'Ромни',
+  'url': 'https://kyt-obmin-rmn.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': []},
+ {'id': 'kyt-obmenka24-sm-ua', 'city': 'Суми', 'url': 'https://kyt-obmin.sm.ua/', 'name': 'КИТ Group', 'mode': 'kyt', 'aliases': []},
+ {'id': 'kyt-obmin-te-ua',
+  'city': 'Тернопіль',
+  'url': 'https://kyt-obmin.te.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Тернопiль']},
+ {'id': 'kyt-obmin-uzhgorod-ua',
+  'city': 'Ужгород',
+  'url': 'https://kyt-obmin.uz.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Ужгород']},
+ {'id': 'kyt-kyt-obmin-uman-com-ua',
+  'city': 'Умань',
+  'url': 'https://kyt-obmin-uman.com.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Умань']},
+ {'id': 'kyt-obmin-khmelnitskiy-ua',
+  'city': 'Хмельницький',
+  'url': 'https://kyt-obmin.km.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Хмельницкий']},
+ {'id': 'kyt-obmin24-ck-ua', 'city': 'Черкаси', 'url': 'https://kyt-obmin.ck.ua/', 'name': 'КИТ Group', 'mode': 'kyt', 'aliases': []},
+ {'id': 'kyt-obmenka-cn-ua',
+  'city': 'Чернігів',
+  'url': 'https://kyt-obmin.cn.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Чернигов']},
+ {'id': 'kyt-obmin-chernivtsi-ua',
+  'city': 'Чернівці',
+  'url': 'https://kyt-obmin.cv.ua/',
+  'name': 'КИТ Group',
+  'mode': 'kyt',
+  'aliases': ['Черновцы']},
+ {'id': 'x-change-kropyvnytskyi',
+  'city': 'Кропивницький',
+  'url': 'https://x-change-x.com/kropyvnytskyi/',
+  'name': 'X-Change',
+  'cityProof': 'Курс валют у місті Кропивницький',
+  'table': 'Курс валют у місті Кропивницький На (?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Валюта Купівля Продаж (?P<rates>.*?) Побачити усі '
+           'валюти',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'xchange'},
+ {'id': 'x-change-kyiv',
+  'city': 'Київ',
+  'url': 'https://x-change-x.com/',
+  'name': 'X-Change',
+  'cityProof': 'Курс валют у місті Київ',
+  'table': 'Курс валют у місті Київ На (?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Валюта Купівля Продаж (?P<rates>.*?) Побачити усі валюти',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'xchange'},
+ {'id': 'x-change-zhytomyr',
+  'city': 'Житомир',
+  'url': 'https://x-change-x.com/zhytomyr/',
+  'name': 'X-Change',
+  'cityProof': 'Курс валют у місті Житомир',
+  'table': 'Курс валют у місті Житомир На (?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Валюта Купівля Продаж (?P<rates>.*?) Побачити усі валюти',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'xchange'},
+ {'id': 'x-change-vinnitsa',
+  'city': 'Вінниця',
+  'url': 'https://x-change-x.com/vinnitsa/',
+  'name': 'X-Change',
+  'cityProof': 'Курс валют у місті Вінниця',
+  'table': 'Курс валют у місті Вінниця На (?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Валюта Купівля Продаж (?P<rates>.*?) Побачити усі валюти',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'xchange'},
+ {'id': 'x-change-chernivtsi',
+  'city': 'Чернівці',
+  'url': 'https://x-change-x.com/chernivtsi/',
+  'name': 'X-Change',
+  'cityProof': 'Курс валют у місті Чернівці',
+  'table': 'Курс валют у місті Чернівці На (?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Валюта Купівля Продаж (?P<rates>.*?) Побачити усі '
+           'валюти',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'xchange'},
+ {'id': 'x-change-khmelnytskyi',
+  'city': 'Хмельницький',
+  'url': 'https://x-change-x.com/khmelnytskyi/',
+  'name': 'X-Change',
+  'cityProof': 'Курс валют у місті Хмельницький',
+  'table': 'Курс валют у місті Хмельницький На (?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Валюта Купівля Продаж (?P<rates>.*?) Побачити усі '
+           'валюти',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'xchange'},
+ {'id': 'x-change-ternopil',
+  'city': 'Тернопіль',
+  'url': 'https://x-change-x.com/ternopil/',
+  'name': 'X-Change',
+  'cityProof': 'Курс валют у місті Тернопіль',
+  'table': 'Курс валют у місті Тернопіль На (?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Валюта Купівля Продаж (?P<rates>.*?) Побачити усі '
+           'валюти',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'xchange'},
+ {'id': 'x-change-rivne',
+  'city': 'Рівне',
+  'url': 'https://x-change-x.com/rivne/',
+  'name': 'X-Change',
+  'cityProof': 'Курс валют у місті Рівне',
+  'table': 'Курс валют у місті Рівне На (?P<date>\\d{2}\\.\\d{2}\\.\\d{4}) Валюта Купівля Продаж (?P<rates>.*?) Побачити усі валюти',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)/UAH\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)(?=\\s|$)',
+  'mode': 'xchange'},
+ {'id': 'ifs-kyiv',
+  'city': 'Київ',
+  'url': 'https://obminvalut.com.ua/',
+  'name': 'IFS',
+  'cityProof': 'Обмін валют Київ',
+  'table': 'Актуальні курси валют .*?Валюта Купівля Продаж Бронювання курсу (?P<rates>.*?)Останнє оновлення:',
+  'row': '(?<!\\w)(?P<code>USD|EUR|PLN|GBP) Купівля (?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?) Продаж (?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)',
+  'mode': 'columns',
+  'condition': 'booking'},
+ {'id': 'ifs-lviv',
+  'city': 'Львів',
+  'url': 'https://obminvalut.com.ua/lviv/',
+  'name': 'IFS',
+  'cityProof': 'Обмін валют Львів',
+  'table': 'Актуальні курси валют .*?Валюта Купівля Продаж Бронювання курсу (?P<rates>.*?)Останнє оновлення:',
+  'row': '(?<!\\w)(?P<code>USD|EUR|PLN|GBP) Купівля (?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?) Продаж (?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?)',
+  'mode': 'columns',
+  'condition': 'booking'},
+ {'id': 'garant-kyiv',
+  'city': 'Київ',
+  'url': 'https://garant.money/uk-UA/gorod-kursov-valiut/kyiv',
+  'name': 'GARANT',
+  'mode': 'garant',
+  'cityHeading': 'Обмін валюти в Києві',
+  'cityProof': 'Курс валют',
+  'table': 'Кращий курс від 3000 Оновлено (?P<date>\\d{2}\\.\\d{2}\\.\\d{4} \\d{2}:\\d{2}) Валюта Адреса каси Купівля Адреса каси '
+           'Продаж Мінімальна сума (?P<rates>.*?)$',
+  'row': ''},
+ {'id': 'garant-irpin',
+  'city': 'Ірпінь',
+  'url': 'https://garant.money/uk-UA/gorod-kursov-valiut/irpen',
+  'name': 'GARANT',
+  'mode': 'garant',
+  'cityHeading': 'Обмін валюти в Ірпіні',
+  'cityProof': 'Курс валют',
+  'table': 'Кращий курс від 3000 Оновлено (?P<date>\\d{2}\\.\\d{2}\\.\\d{4} \\d{2}:\\d{2}) Валюта Адреса каси Купівля Адреса каси '
+           'Продаж Мінімальна сума (?P<rates>.*?)$',
+  'row': ''},
+ {'id': 'topobmin-if',
+  'city': 'Івано-Франківськ',
+  'url': 'https://topobmin.com/',
+  'name': 'TopObmin',
+  'mode': 'columns',
+  'cityProof': 'Курс валют (?:в )?Івано-Франківськ(?:у)? сьогодні',
+  'table': 'Перейдіть на вкладку "Оптовий курс"\\..*?Валюта Купівля Продаж Заявка (?P<rates>.*?) Перейдіть на вкладку "Оптовий '
+           'курс"\\.',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|PLN|GBP)\\s+(?P<buy>\\d{1,3}(?:[.,]\\d{1,4})?)\\s+(?P<sell>\\d{1,3}(?:[.,]\\d{1,4})?) Заявка',
+  'condition': 'terms'},
+ {'id': 'obmenka-kharkov',
+  'city': 'Харків',
+  'url': 'https://kharkov.obmenka.ua/',
+  'name': 'Обменка Харків',
+  'mode': 'columns',
+  'cityProof': 'Обменка Харьков, пл\\.Розы Люксембург',
+  'table': 'Купівля Продаж (?P<rates>UAH BTC .*?) EUR (?:UAH|USD) December',
+  'row': '(?<![\\w/])(?P<code>USD|EUR|GBP|PLN) UAH (?P<buy>\\d+) \\.(?P<bfrac>\\d+) (?P<sell>\\d+) \\.(?P<sfrac>\\d+)',
+  'condition': 'terms'}]
+CITY_ROUTES = {r['id']: r for r in CITY_SOURCES}
+SOURCES.update({k:r['url'] for k,r in CITY_ROUTES.items()})
+HOSTS.update(urlparse(r['url']).hostname for r in CITY_SOURCES)
+
+CITY_MONTHS={'січня':1,'лютого':2,'березня':3,'квітня':4,'травня':5,'червня':6,'липня':7,'серпня':8,'вересня':9,'жовтня':10,'листопада':11,'грудня':12}
+CODES=('USD','EUR','PLN','GBP')
+def city_date(value, checked):
+    value=value.strip().lower().replace(',',' ').replace(' о ',' ').replace(' — ',' ').strip()
+    m=re.fullmatch(r'(\d{1,2})\s+([а-яіїє]+)\s+(\d{4})(?:\s+(\d{2}:\d{2}))?',value)
+    if m:
+        value=f'{int(m[1]):02d}.{CITY_MONTHS[m[2]]:02d}.{m[3]}'+(' '+m[4] if m[4] else '')
+    value=' '.join(value.split())
+    return date_at(value, checked, '%d.%m.%Y %H:%M' if ':' in value else '%d.%m.%Y')
+
+def city_network(page,checked,cfg):
+    city, url, ident, mode=cfg['city'],cfg['url'],cfg['id'],cfg['mode']
+    text=page.text
+    if hasattr(page,'final_url'):
+        a,b=urlparse(page.final_url),urlparse(url)
+        if a.scheme!='https' or a.hostname!=b.hostname or a.path.rstrip('/')!=b.path.rstrip('/') or a.query!=b.query:
+            raise ValueError('Unexpected city endpoint redirect')
+    out={}
+    def add(code,buy,sell,address='',published=None,precision=None,minimum=None,condition=None,fees=None):
+        if code not in CODES:return
+        branch=address or 'Курс мережі у місті'
+        rec=row(city,ident,'exchange',branch,code,str(buy),str(sell),url,checked,published)
+        if not rec:return
+        rec.update(providerName=cfg['name'],scope='branch' if address else 'city')
+        if address:rec['address']=address
+        if precision:rec['publishedPrecision']=precision
+        if minimum:
+            rec.update(wholesale=True,minimumAmount=minimum)
+        if condition:rec.update(comparisonExcluded=True,condition=condition)
+        if fees is not None:rec.update(comparisonExcluded=True,commissionPercent=fees)
+        key=(branch,code)
+        if key in out and (out[key]['buy'],out[key]['sell'])!=(rec['buy'],rec['sell']):
+            raise ValueError('Ambiguous rate or duplicated price tiers')
+        out[key]=rec
+
+    if mode=='kyt':
+        match=re.search(r"""WUJS\.Load\(\s*['"]app-container['"]\s*,\s*""",page.html)
+        if not match:raise ValueError('No KIT data')
+        obj,_=json.JSONDecoder().raw_decode(page.html[match.end():])
+        if norm(obj['kit_region']['regionName']) not in {norm(v) for v in [city]+cfg.get('aliases',[])} or obj['office']['officeSaleMode'] not in ('opt','both'):
+            raise ValueError('Wrong city or sale mode')
+        aliases=[city]+cfg.get('aliases',[])
+        for d in obj['desks']:
+            label=d['deskName']
+            if not any(re.search(r'(?<!\w)'+re.escape(norm(v))+r'(?!\w)',norm(label)) for v in aliases):continue
+            address=d['deskAddress'].strip()
+            details=re.findall(r'\(([^()]+)\)',label)
+            if details and (not address or address in details[-1]):address=details[-1]
+            if not address:continue
+            for rate in obj['rates']:
+                if rate.get('deskID')!=d['deskID'] or rate['currencyQuoted']!='UAH' or not rate['pairIsPublic']:continue
+                minimum=float(rate['currencyAmountOpt'])
+                if not 0<minimum<=1000000:raise ValueError('Invalid wholesale minimum')
+                add(rate['currencyBase'],rate['rateBidOpt'],rate['rateAskOpt'],address,minimum=minimum,condition='booking')
+    else:
+        if cfg.get('cityHeading') and cfg['cityHeading'] not in page.headings:raise ValueError('City heading mismatch')
+        if not re.search(cfg['cityProof'],text[:1800],re.I):
+            raise ValueError('City heading missing')
+        m=re.search(cfg['table'],text,re.I|re.S)
+        if not m:raise ValueError('Expected cash price section missing')
+        block=m.group('rates')
+        d=m.groupdict().get('date')
+        published=city_date(d,checked) if d else None
+        precision=('minute' if ':' in d else 'day') if d else None
+        if mode=='xchange':
+            a=re.search(re.escape(city)+r' Адреса: (вул\. [^()]{1,80}?, (?:б\. )?\d+[а-яА-Я/0-9]*)\s',text)
+            address=a[1] if a else ''
+        else:address=cfg.get('address','')
+        if address and cfg.get('address') and address not in text:
+            raise ValueError('Branch address changed')
+        if mode in ('columns','xchange'):
+            for q in re.finditer(cfg['row'],block,re.I):
+                code=q['code'].upper();minima=cfg.get('minimum',{})
+                add(code,q['buy']+('.'+q['bfrac'] if q.groupdict().get('bfrac') else ''),q['sell']+('.'+q['sfrac'] if q.groupdict().get('sfrac') else ''),address,published,precision,minima.get(code,minima.get('*')),cfg.get('condition'),cfg.get('fee'))
+        elif mode=='tiers':
+            for q in re.finditer(cfg['row'],block,re.I):
+                code=q['code'].upper()
+                add(code,q['buy'],q['sell'],address,published,precision,cfg.get('minimum',{}).get(code),cfg.get('condition'))
+        elif mode=='garant':
+            for q in re.finditer(r'(?<!\w)(USD|EUR|PLN|GBP) (.{2,180}?) Бронь ('+NEW_RATE+r') Купівля (.{2,180}?) Бронь ('+NEW_RATE+r') Продаж Мінімальна сума від 3 000 \1',block):
+                if norm(q[2])==norm(q[4]):
+                    add(q[1],q[3],q[5],q[2],published,precision,minimum=3000,condition='booking')
+        else:raise ValueError('Unknown source adapter')
+    if not out:raise ValueError('No unambiguous UAH cash price')
+    return list(out.values())
+
+
 def main():
     checked=now();oldpath=ROOT/'cities.json';old=json.loads(oldpath.read_text(encoding='utf-8')) if oldpath.exists() else {'data':{}}
-    # Existing BIS records are accepted only from validated canonical city paths; all other providers retain exact URL allowlist.
     for rows in old['data'].values():
         for r in rows:
             if r.get('provider')=='bizbank' and r.get('settlement') in REGIONS and re.fullmatch(r'https://www\.bisbank\.com\.ua/kurs-valyut/[a-z-]+/',r.get('source','')):BIS_URLS[r['settlement']]=r['source']
@@ -288,8 +912,21 @@ def main():
     tasks['bizbank']=lambda:bizbank(checked)
     tasks['namomente']=lambda:namomente(checked)
     tasks['kit-group']=lambda:kit_page(fetch(SOURCES['kit-group']),checked)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    for provider in POLTAVA_OFFICES:
+        tasks[provider] = lambda provider=provider: poltava_office(fetch(SOURCES[provider]), checked, provider)
+    for ident,cfg in CITY_ROUTES.items():
+        tasks[ident]=lambda cfg=cfg:city_network(fetch(cfg['url']),checked,cfg)
+    tasks['komin'] = lambda: [komin_reference(fetch(SOURCES['komin']), checked)]
+    references = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as ex:
         for key,rows,error,details in ex.map(lambda kv:attempt(*kv),tasks.items()):
+            if key == 'komin':
+                if rows:
+                    references[key] = rows[0]
+                status[key] = dict(source=SOURCES[key], scope='national', status='error' if error else 'updated',
+                                   **({'reason':error} if error else {'rows':len(rows[0]['rates'])}))
+                print(key, status[key])
+                continue
             status[key]={'status':'error','reason':error,'source':SOURCES[key]} if error else {'status':'updated','rows':len(rows),'source':SOURCES[key],'settlements':sorted({r['settlement'] for r in rows})}
             if details:status[key]['cityErrors']=details
             print(key,status[key]);out.extend(rows)
@@ -302,7 +939,7 @@ def main():
             fresh[key(r)]={**r,'state':'saved'}
     data={}
     for r in fresh.values():data.setdefault(r['city'],[]).append(r)
-    write('cities.json',{'schemaVersion':1,'updatedAt':iso(checked),'data':data})
+    write('cities.json',{'schemaVersion':1,'bankReferences':references,'updatedAt':iso(checked),'data':data})
     write('cities-status.json',{'checkedAt':checked.isoformat(),'runId':os.environ.get('GITHUB_RUN_ID'),'updated':sum(x['status']=='updated' for x in status.values()),'total':len(status),'quoteRows':len(out),'settlements':len({r['settlement'] for r in out}),'failed':sum(x['status']=='error' for x in status.values()),'sources':status})
     print(f'Local quotes: {len(out)} new observations, {len(fresh)} saved rows')
     if not out:raise SystemExit('No city source succeeded; previous records preserved.')
@@ -338,5 +975,28 @@ def test():
     try:kit_page(Page('Харків Харків Дніпро Роздріб Опт 02/12/2026 Покупка Продаж Оновлено USD 44.00 45.70 11:22'),checked)
     except ValueError:pass
     else:raise AssertionError('Mixed retail and wholesale accepted')
-    print('City parser self-test passed (11 sources)')
+    sample = Page('Полтава Адреса: вул. Соборності, б. 46 (093) Курс валют у місті Полтава На 03.12.2026 Валюта Купівля Продаж USD/UAH 44 45 EUR/USD 1.05 1.1 PLN/UAH 11 10')
+    x = poltava_office(sample, checked, 'x-change')
+    assert len(x) == 1 and allowed(x[0]) and not allowed(dict(x[0], city='kyiv'))
+    sample = Page('Актуальні курси валют «готель київ» Сінна вулиця, 2/49 в Полтаві на 03.12.2026 Купівля Продаж usd/uah 44,55 45,25')
+    assert poltava_office(sample, checked, 'obmen-pl')[0]['buy'] == 44.55
+    desk = dict(deskID=1, currencyBase='USD', currencyQuoted='UAH', pairIsPublic=1, currencyAmountOpt='500', rateBidOpt='44', rateAskOpt='45')
+    obj = dict(kit_region=dict(regionName='Полтава'), office=dict(officeSaleMode='opt'), desks=[dict(deskID=1, deskName='Полтава', deskAddress='вул. Соборності, 46')], rates=[dict(desk, deskID=None), desk])
+    kit = poltava_office(Page("WUJS.Load('app-container', " + json.dumps(obj) + ")"), checked, 'kyt-poltava')
+    assert len(kit) == 1 and kit[0]['minimumAmount'] == 500 and kit[0]['wholesale'] and allowed(kit[0])
+    html = 'Актуальний курс валют на 03.12.2026 <div id="cashBlock"><b>USD/UAH</b>44.70/45.29</div><div id="cardBlock">USD/UAH 44/46</div>'
+    ref = komin_reference(Page(html), checked)
+    assert ref['rates']['USD']['sell'] == 45.29 and ref['scope'] == 'national' and not allowed(ref)
+    cfg=next(v for v in CITY_SOURCES if v['mode']=='kyt' and v['city']=='Харків')
+    obj=dict(kit_region=dict(regionName='Харків'),office=dict(officeSaleMode='opt'),
+             desks=[dict(deskID=8,deskName='Харків (вул. Тестова, 1)',deskAddress=''),dict(deskID=9,deskName='Ізюм',deskAddress='вул. Інша, 2')],
+             rates=[dict(deskID=i,currencyQuoted='UAH',currencyBase='USD',pairIsPublic=1,currencyAmountOpt='500',rateBidOpt='44.9',rateAskOpt='45.4') for i in (8,9)])
+    result=city_network(Page("WUJS.Load('app-container', "+json.dumps(obj)+")"),checked,cfg)
+    assert len(result)==1 and result[0]['wholesale'] and result[0]['comparisonExcluded'] and allowed(result[0])
+    assert not allowed(dict(result[0],settlement='Київ'))
+    obj['kit_region']['regionName']='Київ'
+    try:city_network(Page("WUJS.Load('app-container', "+json.dumps(obj)+")"),checked,cfg)
+    except ValueError:pass
+    else:raise AssertionError('Wrong city accepted')
+    print('City parser self-test passed')
 if __name__=='__main__':test() if '--self-test' in sys.argv else main()
