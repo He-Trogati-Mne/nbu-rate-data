@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27T00:07:56.917Z",
-  "runId": "52028976834",
+  "checkedAt": "2026-12-27T00:52:26.628Z",
+  "runId": "52033836763",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -89,17 +89,17 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "agroprosperis": {
       "status": "not_updated",
       "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)",
       "attempts": [],
       "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "family": {
       "status": "delegated",
