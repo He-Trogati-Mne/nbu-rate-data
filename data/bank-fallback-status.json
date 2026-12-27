@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27T02:34:44.469Z",
-  "runId": "52044747286",
+  "checkedAt": "2026-12-27T02:58:13.134Z",
+  "runId": "52047137572",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,23 +26,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "alliance": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -58,6 +46,12 @@
       "branch": "Центральне відділення, Одеса",
       "rateType": "cash",
       "rateDate": null
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "radabank": {
       "status": "delegated",
@@ -95,17 +89,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "agroprosperis": {
-      "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)",
-      "attempts": [],
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)"
-    },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "agroprosperis": {
+      "status": "not_updated",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "attempts": [],
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)"
     },
     "family": {
       "status": "delegated",
@@ -127,5 +121,5 @@
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 18
 }
