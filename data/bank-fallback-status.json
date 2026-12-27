@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27T16:41:07.477Z",
-  "runId": "52138750243",
+  "checkedAt": "2026-12-27T17:24:04.193Z",
+  "runId": "52144134268",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -32,6 +32,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "mtb": {
       "status": "updated",
       "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
@@ -46,12 +52,6 @@
       "branch": "Центральне відділення, Одеса",
       "rateType": "cash",
       "rateDate": null
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "radabank": {
       "status": "delegated",

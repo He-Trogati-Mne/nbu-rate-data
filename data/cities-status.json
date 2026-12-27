@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-27T16:37:16.628114+00:00",
-  "runId": "52138750243",
-  "updated": 62,
+  "checkedAt": "2026-12-27T17:20:56.651446+00:00",
+  "runId": "52144134268",
+  "updated": 65,
   "total": 73,
-  "quoteRows": 564,
-  "settlements": 31,
-  "failed": 11,
+  "quoteRows": 571,
+  "settlements": 32,
+  "failed": 8,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -431,9 +431,12 @@
       ]
     },
     "kyt-kyt-obmin-uman-com-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin-uman.com.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-uman.com.ua/",
+      "settlements": [
+        "Умань"
+      ]
     },
     "kyt-obmin-khmelnitskiy-ua": {
       "status": "updated",
@@ -548,9 +551,12 @@
       ]
     },
     "garant-kyiv": {
-      "status": "error",
-      "reason": "No unambiguous UAH cash price",
-      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv"
+      "status": "updated",
+      "rows": 1,
+      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv",
+      "settlements": [
+        "Київ"
+      ]
     },
     "garant-irpin": {
       "status": "updated",
@@ -569,9 +575,12 @@
       ]
     },
     "obmenka-kharkov": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://kharkov.obmenka.ua/"
+      "status": "updated",
+      "rows": 2,
+      "source": "https://kharkov.obmenka.ua/",
+      "settlements": [
+        "Харків"
+      ]
     },
     "komin": {
       "source": "https://cib.com.ua/uk/converter-valut",
