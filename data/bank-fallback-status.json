@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27T19:51:00.151Z",
-  "runId": "52162032798",
+  "checkedAt": "2026-12-27T21:02:29.900Z",
+  "runId": "52170585897",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,11 +26,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -71,21 +83,15 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
+    "universal": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "Source access restricted; no retry"
     },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -95,17 +101,17 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "bizbank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.bisbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "agroprosperis": {
       "status": "not_updated",
       "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)",
       "attempts": [],
       "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)"
+    },
+    "oksi": {
+      "status": "not_updated",
+      "primaryReason": "https://oxibank.ua/: robots.txt HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
@@ -119,11 +125,11 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "sky": {
+    "pinbank": {
       "status": "not_updated",
-      "primaryReason": "fetch failed",
+      "primaryReason": "https://www.pinbank.ua/: robots.txt HTTP 429",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Source access restricted; no retry"
     },
     "polikom": {
       "status": "not_updated",
@@ -133,5 +139,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 21
 }

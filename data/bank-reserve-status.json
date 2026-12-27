@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-27T19:51:00.201Z",
-  "runId": "52162032798",
-  "updated": 4,
+  "checkedAt": "2026-12-27T21:02:29.938Z",
+  "runId": "52170585897",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -45,50 +45,16 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
-    "lviv": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "idea": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "procredit": {
+    "globus": {
       "status": "updated",
       "reason": null,
       "attempts": 1,
-      "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile"
-    },
-    "unex": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
+      "source": "https://globusbank.com.ua/"
     },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
-    },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "bizbank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "agroprosperis": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "sky": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     },
     "polikom": {
       "status": "not_updated",
