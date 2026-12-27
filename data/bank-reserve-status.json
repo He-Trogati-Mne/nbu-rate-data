@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-27T01:33:44.350Z",
-  "runId": "52038286646",
-  "updated": 3,
+  "checkedAt": "2026-12-27T02:23:31.975Z",
+  "runId": "52043531087",
+  "updated": 4,
   "banks": {
     "raif": {
       "status": "updated",
@@ -53,6 +53,11 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
+    },
     "procredit": {
       "status": "updated",
       "reason": null,
@@ -75,9 +80,15 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "komin": {
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
+    },
+    "polikom": {
       "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": 1
     }
   },
