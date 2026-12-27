@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-27T00:49:33.500057+00:00",
-  "runId": "52033836763",
-  "updated": 7,
-  "total": 12,
-  "quoteRows": 74,
-  "settlements": 18,
-  "failed": 5,
+  "checkedAt": "2026-12-27T01:30:51.247778+00:00",
+  "runId": "52038286646",
+  "updated": 66,
+  "total": 73,
+  "quoteRows": 577,
+  "settlements": 32,
+  "failed": 7,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -107,6 +107,489 @@
       "status": "error",
       "reason": "Retail table not independently identifiable",
       "source": "https://kit-group.kursvalut.com/"
+    },
+    "x-change": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://x-change-x.com/poltava/",
+      "settlements": [
+        "Полтава"
+      ]
+    },
+    "kyt-poltava": {
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.pl.ua/",
+      "settlements": [
+        "Полтава"
+      ]
+    },
+    "obmen-pl": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obmen.pl.ua/",
+      "settlements": [
+        "Полтава"
+      ]
+    },
+    "obmenka-11": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://www.obmenka.kharkiv.ua/uk/home/",
+      "settlements": [
+        "Харків"
+      ]
+    },
+    "obmenka-12": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obmenka.sumy.ua/",
+      "settlements": [
+        "Суми"
+      ]
+    },
+    "obmen-valut-9": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obmen-valut.kharkov.ua/",
+      "settlements": [
+        "Харків"
+      ]
+    },
+    "thebitok-14": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://thebitok.com/",
+      "settlements": [
+        "Біла Церква"
+      ]
+    },
+    "obmen-20": {
+      "status": "updated",
+      "rows": 3,
+      "source": "https://www.obmen.zp.ua/",
+      "settlements": [
+        "Запоріжжя"
+      ]
+    },
+    "grand-24": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://grand.volyn.ua/",
+      "settlements": [
+        "Луцьк"
+      ]
+    },
+    "luchesk-26": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://luchesk.lutsk.ua/",
+      "settlements": [
+        "Луцьк"
+      ]
+    },
+    "salut-25": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://salut.exchange/",
+      "settlements": [
+        "Луцьк"
+      ]
+    },
+    "gost-29": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://gost.lutsk.ua/",
+      "settlements": [
+        "Луцьк"
+      ]
+    },
+    "obminka-30": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obminka.lutsk.ua/",
+      "settlements": [
+        "Луцьк"
+      ]
+    },
+    "miniai-28": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://miniai.com.ua/",
+      "settlements": [
+        "Луцьк"
+      ]
+    },
+    "rdfexchange-36": {
+      "status": "updated",
+      "rows": 2,
+      "source": "https://rdfexchange.cv.ua/",
+      "settlements": [
+        "Чернівці"
+      ]
+    },
+    "cash47-38": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://cash47.com.ua/",
+      "settlements": [
+        "Мукачево"
+      ]
+    },
+    "kyt-kyt-obmin-kh-ua": {
+      "status": "updated",
+      "rows": 92,
+      "source": "https://kyt-obmin.kh.ua/",
+      "settlements": [
+        "Харків"
+      ]
+    },
+    "kyt-kyt-obmin-bc-com-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-bc.com.ua/",
+      "settlements": [
+        "Біла Церква"
+      ]
+    },
+    "kyt-obmenka-vinnica-ua": {
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.vn.ua/",
+      "settlements": [
+        "Вінниця"
+      ]
+    },
+    "kyt-kyt-obmin-gluhiv-com-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-glh.com.ua/",
+      "settlements": [
+        "Глухів"
+      ]
+    },
+    "kyt-obmen-dp-ua": {
+      "status": "updated",
+      "rows": 24,
+      "source": "https://kyt-obmin.dp.ua/",
+      "settlements": [
+        "Дніпро"
+      ]
+    },
+    "kyt-obmin-zt-ua": {
+      "status": "updated",
+      "rows": 64,
+      "source": "https://kyt-obmin.zt.ua/",
+      "settlements": [
+        "Житомир"
+      ]
+    },
+    "kyt-obmen-zaporizhzhe-ua": {
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.zp.ua/",
+      "settlements": [
+        "Запоріжжя"
+      ]
+    },
+    "kyt-kyt-obmin-zviahel-com-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-zvh.com.ua/",
+      "settlements": [
+        "Звягель"
+      ]
+    },
+    "kyt-obmin24-if-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin.if.ua/",
+      "settlements": [
+        "Івано-Франківськ"
+      ]
+    },
+    "kyt-kyt-obmin-irpn-com-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-irpn.com.ua/",
+      "settlements": [
+        "Ірпінь"
+      ]
+    },
+    "kyt-kyt-obmin-kamianske-com-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-kmn.com.ua/",
+      "settlements": [
+        "Кам’янське"
+      ]
+    },
+    "kyt-obmenka24-kiev-ua": {
+      "status": "updated",
+      "rows": 36,
+      "source": "https://obmenka24.kiev.ua/",
+      "settlements": [
+        "Київ"
+      ]
+    },
+    "kyt-obmenka-kremen-com-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-krm.com.ua/",
+      "settlements": [
+        "Кременчук"
+      ]
+    },
+    "kyt-obmenkr-com-ua": {
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin-kr.com.ua/",
+      "settlements": [
+        "Кривий Ріг"
+      ]
+    },
+    "kyt-obmenka24-kr-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin.kr.ua/",
+      "settlements": [
+        "Кропивницький"
+      ]
+    },
+    "kyt-obmin-lutsk-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin.lt.ua/",
+      "settlements": [
+        "Луцьк"
+      ]
+    },
+    "kyt-obmen-lviv-ua": {
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.lviv.ua/",
+      "settlements": [
+        "Львів"
+      ]
+    },
+    "kyt-obmenka24-mk-ua": {
+      "status": "updated",
+      "rows": 20,
+      "source": "https://kyt-obmin.mk.ua/",
+      "settlements": [
+        "Миколаїв"
+      ]
+    },
+    "kyt-kyt-obmin-mukachevo-com-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-mkc.com.ua/",
+      "settlements": [
+        "Мукачево"
+      ]
+    },
+    "kyt-obmenka-od-ua": {
+      "status": "updated",
+      "rows": 16,
+      "source": "https://kyt-obmin.od.ua/",
+      "settlements": [
+        "Одеса"
+      ]
+    },
+    "kyt-obmin-rivne-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin.rv.ua/",
+      "settlements": [
+        "Рівне"
+      ]
+    },
+    "kyt-kyt-obmin-romny-com-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-rmn.com.ua/",
+      "settlements": [
+        "Ромни"
+      ]
+    },
+    "kyt-obmenka24-sm-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin.sm.ua/",
+      "settlements": [
+        "Суми"
+      ]
+    },
+    "kyt-obmin-te-ua": {
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.te.ua/",
+      "settlements": [
+        "Тернопіль"
+      ]
+    },
+    "kyt-obmin-uzhgorod-ua": {
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.uz.ua/",
+      "settlements": [
+        "Ужгород"
+      ]
+    },
+    "kyt-kyt-obmin-uman-com-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-uman.com.ua/",
+      "settlements": [
+        "Умань"
+      ]
+    },
+    "kyt-obmin-khmelnitskiy-ua": {
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.km.ua/",
+      "settlements": [
+        "Хмельницький"
+      ]
+    },
+    "kyt-obmin24-ck-ua": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin.ck.ua/",
+      "settlements": [
+        "Черкаси"
+      ]
+    },
+    "kyt-obmenka-cn-ua": {
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.cn.ua/",
+      "settlements": [
+        "Чернігів"
+      ]
+    },
+    "kyt-obmin-chernivtsi-ua": {
+      "status": "updated",
+      "rows": 12,
+      "source": "https://kyt-obmin.cv.ua/",
+      "settlements": [
+        "Чернівці"
+      ]
+    },
+    "x-change-kropyvnytskyi": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://x-change-x.com/kropyvnytskyi/",
+      "settlements": [
+        "Кропивницький"
+      ]
+    },
+    "x-change-kyiv": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://x-change-x.com/",
+      "settlements": [
+        "Київ"
+      ]
+    },
+    "x-change-zhytomyr": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://x-change-x.com/zhytomyr/",
+      "settlements": [
+        "Житомир"
+      ]
+    },
+    "x-change-vinnitsa": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://x-change-x.com/vinnitsa/",
+      "settlements": [
+        "Вінниця"
+      ]
+    },
+    "x-change-chernivtsi": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://x-change-x.com/chernivtsi/",
+      "settlements": [
+        "Чернівці"
+      ]
+    },
+    "x-change-khmelnytskyi": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://x-change-x.com/khmelnytskyi/",
+      "settlements": [
+        "Хмельницький"
+      ]
+    },
+    "x-change-ternopil": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://x-change-x.com/ternopil/",
+      "settlements": [
+        "Тернопіль"
+      ]
+    },
+    "x-change-rivne": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://x-change-x.com/rivne/",
+      "settlements": [
+        "Рівне"
+      ]
+    },
+    "ifs-kyiv": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obminvalut.com.ua/",
+      "settlements": [
+        "Київ"
+      ]
+    },
+    "ifs-lviv": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obminvalut.com.ua/lviv/",
+      "settlements": [
+        "Львів"
+      ]
+    },
+    "garant-kyiv": {
+      "status": "updated",
+      "rows": 2,
+      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv",
+      "settlements": [
+        "Київ"
+      ]
+    },
+    "garant-irpin": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/irpen",
+      "settlements": [
+        "Ірпінь"
+      ]
+    },
+    "topobmin-if": {
+      "status": "updated",
+      "rows": 4,
+      "source": "https://topobmin.com/",
+      "settlements": [
+        "Івано-Франківськ"
+      ]
+    },
+    "obmenka-kharkov": {
+      "status": "error",
+      "reason": "Expected cash price section missing",
+      "source": "https://kharkov.obmenka.ua/"
+    },
+    "komin": {
+      "source": "https://cib.com.ua/uk/converter-valut",
+      "scope": "national",
+      "status": "error",
+      "reason": "<urlopen error timed out>"
     },
     "unex": {
       "status": "error",
