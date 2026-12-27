@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27T17:24:04.240Z",
-  "runId": "52144134268",
+  "checkedAt": "2026-12-27T18:15:07.196Z",
+  "runId": "52150317554",
   "updated": 3,
   "banks": {
     "raif": {
@@ -53,11 +53,6 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
-    },
     "procredit": {
       "status": "updated",
       "reason": null,
@@ -67,6 +62,11 @@
     "unex": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
     },
     "universal": {
       "status": "skipped",
