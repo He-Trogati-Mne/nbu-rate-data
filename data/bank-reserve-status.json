@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-27T18:15:07.196Z",
-  "runId": "52150317554",
-  "updated": 3,
+  "checkedAt": "2026-12-27T19:51:00.201Z",
+  "runId": "52162032798",
+  "updated": 4,
   "banks": {
     "raif": {
       "status": "updated",
@@ -68,17 +68,27 @@
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
     },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "universal": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "mib": {
+    "bizbank": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
     "agroprosperis": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     },
     "polikom": {
       "status": "not_updated",

@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27T18:15:07.149Z",
-  "runId": "52150317554",
+  "checkedAt": "2026-12-27T19:51:00.151Z",
+  "runId": "52162032798",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -77,15 +77,15 @@
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
-    "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "universal": {
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
@@ -94,6 +94,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "bizbank": {
+      "status": "not_updated",
+      "primaryReason": "https://www.bisbank.com.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "agroprosperis": {
       "status": "not_updated",
@@ -113,6 +119,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "polikom": {
       "status": "not_updated",
       "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
@@ -121,5 +133,5 @@
     }
   },
   "updated": 1,
-  "total": 18
+  "total": 20
 }
