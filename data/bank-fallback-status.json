@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27T09:30:02.210Z",
-  "runId": "52087838297",
+  "checkedAt": "2026-12-27T14:09:49.688Z",
+  "runId": "52119955697",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -29,12 +29,6 @@
     "globus": {
       "status": "not_updated",
       "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "grant": {
-      "status": "not_updated",
-      "primaryReason": "https://www.grant.ua/: robots.txt network: page.goto: net::ERR_EMPTY_RESPONSE at https://www.grant.ua/robots.txt",
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
@@ -104,11 +98,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
+    "agroprosperis": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)"
     },
     "avangard": {
       "status": "delegated",
@@ -116,11 +110,11 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "agroprosperis": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-27 банк не опублікував готівкові курси USD/EUR (прочерки)"
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
@@ -142,5 +136,5 @@
     }
   },
   "updated": 2,
-  "total": 20
+  "total": 19
 }
