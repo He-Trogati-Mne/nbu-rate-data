@@ -1,43 +1,15 @@
 {
-  "checkedAt": "2026-12-27T14:09:49.727Z",
-  "runId": "52119955697",
-  "updated": 3,
+  "checkedAt": "2026-12-27T16:06:09.811Z",
+  "runId": "52134361937",
+  "updated": 2,
   "banks": {
     "raif": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://raiffeisen.ua/currency"
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "pivdenny": {
-      "status": "not_updated",
-      "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
-      "attempts": 1
-    },
-    "industrial": {
-      "status": "not_updated",
-      "reason": "https://industrialbank.ua/ua/: HTTP 403",
-      "attempts": 1
-    },
-    "altbank": {
-      "status": "not_updated",
-      "reason": "https://altbank.ua/: robots.txt HTTP 500",
-      "attempts": 1
-    },
-    "avangard": {
-      "status": "not_updated",
-      "reason": "https://avgd.ua/: HTTP 403",
-      "attempts": 1
-    },
-    "family": {
-      "status": "not_updated",
-      "reason": "https://www.fbank.com.ua/: HTTP 403",
-      "attempts": 1
-    },
-    "trust-capital": {
-      "status": "not_updated",
-      "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
-      "attempts": 1
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "lviv": {
       "status": "skipped",
@@ -58,17 +30,33 @@
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
     },
+    "industrial": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "procredit": {
       "status": "updated",
       "reason": null,
       "attempts": 1,
       "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile"
     },
-    "unex": {
+    "universal": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "universal": {
+    "altbank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "avangard": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
@@ -76,7 +64,11 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "mib": {
+    "family": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "trust-capital": {
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
