@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27T22:31:26.422Z",
-  "runId": "52181258401",
+  "checkedAt": "2026-12-28T01:00:02.004Z",
+  "runId": "52198501456",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -19,12 +19,6 @@
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -83,18 +77,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "mib": {
-      "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
-    "avangard": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
@@ -106,6 +88,18 @@
       "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-28 банк не опублікував готівкові курси USD/EUR (прочерки)",
       "attempts": [],
       "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-28 банк не опублікував готівкові курси USD/EUR (прочерки)"
+    },
+    "avangard": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
+    "mib": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
@@ -119,13 +113,13 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "sky": {
+    "polikom": {
       "status": "not_updated",
-      "primaryReason": "fetch failed",
+      "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 18
 }

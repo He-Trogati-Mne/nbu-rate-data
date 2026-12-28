@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-27T22:31:26.462Z",
-  "runId": "52181258401",
-  "updated": 4,
+  "checkedAt": "2026-12-28T01:00:02.056Z",
+  "runId": "52198501456",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -49,11 +49,6 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "pravex": {
-      "status": "not_updated",
-      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": 1
-    },
     "idea": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -72,10 +67,6 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
@@ -85,11 +76,14 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "sky": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "polikom": {
+      "status": "not_updated",
+      "reason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": 1
     }
   },
   "status": "finished"

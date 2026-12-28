@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-27T22:29:03.647894+00:00",
-  "runId": "52181258401",
+  "checkedAt": "2026-12-28T00:56:42.569583+00:00",
+  "runId": "52198501456",
   "updated": 66,
   "total": 73,
-  "quoteRows": 576,
+  "quoteRows": 575,
   "settlements": 32,
   "failed": 7,
   "sources": {
@@ -48,12 +48,9 @@
       ]
     },
     "polikom": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.policombank.com/kurs-valjut",
-      "settlements": [
-        "Чернігів"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://www.policombank.com/kurs-valjut"
     },
     "radabank": {
       "status": "error",
@@ -86,7 +83,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Івано-Франківськ",
+        "Дніпро",
         "Київ",
         "Кременчук",
         "Львів",
@@ -96,9 +93,9 @@
         "Чернівці"
       ],
       "cityErrors": {
-        "Дніпро": "HTTP Error 500: Internal Server Error",
         "Житомир": "HTTP Error 500: Internal Server Error",
         "Запоріжжя": "HTTP Error 500: Internal Server Error",
+        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -581,9 +578,12 @@
       ]
     },
     "obmenka-kharkov": {
-      "status": "error",
-      "reason": "robots.txt HTTP 502; source skipped",
-      "source": "https://kharkov.obmenka.ua/"
+      "status": "updated",
+      "rows": 2,
+      "source": "https://kharkov.obmenka.ua/",
+      "settlements": [
+        "Харків"
+      ]
     },
     "komin": {
       "source": "https://cib.com.ua/uk/converter-valut",
