@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-28T01:09:49.088Z",
-  "runId": "52198798250",
+  "checkedAt": "2026-12-28T03:17:53.138Z",
+  "runId": "52215367442",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,17 +26,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "industrial": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
+    },
+    "poltava": {
+      "status": "not_updated",
+      "primaryReason": "https://poltavabank.com/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
+    "industrial": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "mtb": {
       "status": "updated",
@@ -112,12 +118,6 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "polikom": {
       "status": "not_updated",

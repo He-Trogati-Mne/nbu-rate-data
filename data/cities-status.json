@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-28T01:06:46.712753+00:00",
-  "runId": "52198798250",
-  "updated": 66,
+  "checkedAt": "2026-12-28T03:15:12.397053+00:00",
+  "runId": "52215367442",
+  "updated": 65,
   "total": 73,
-  "quoteRows": 584,
+  "quoteRows": 573,
   "settlements": 32,
-  "failed": 7,
+  "failed": 8,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -28,7 +28,7 @@
     },
     "poltava": {
       "status": "error",
-      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "reason": "<urlopen error timed out>",
       "source": "https://poltavabank.com/"
     },
     "accord": {
@@ -80,13 +80,10 @@
     },
     "namomente": {
       "status": "updated",
-      "rows": 34,
+      "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Івано-Франківськ",
         "Дніпро",
-        "Житомир",
-        "Запоріжжя",
         "Київ",
         "Кременчук",
         "Львів",
@@ -96,6 +93,9 @@
         "Чернівці"
       ],
       "cityErrors": {
+        "Житомир": "HTTP Error 500: Internal Server Error",
+        "Запоріжжя": "HTTP Error 500: Internal Server Error",
+        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -578,12 +578,9 @@
       ]
     },
     "obmenka-kharkov": {
-      "status": "updated",
-      "rows": 2,
-      "source": "https://kharkov.obmenka.ua/",
-      "settlements": [
-        "Харків"
-      ]
+      "status": "error",
+      "reason": "Expected cash price section missing",
+      "source": "https://kharkov.obmenka.ua/"
     },
     "komin": {
       "source": "https://cib.com.ua/uk/converter-valut",
