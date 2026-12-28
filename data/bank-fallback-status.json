@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-28T01:00:02.004Z",
-  "runId": "52198501456",
+  "checkedAt": "2026-12-28T01:09:49.088Z",
+  "runId": "52198798250",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -31,6 +31,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -77,17 +83,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
+    "mib": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "agroprosperis": {
-      "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-28 банк не опублікував готівкові курси USD/EUR (прочерки)",
-      "attempts": [],
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-28 банк не опублікував готівкові курси USD/EUR (прочерки)"
+      "reason": "Source access restricted; no retry"
     },
     "avangard": {
       "status": "delegated",
@@ -95,11 +95,11 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "mib": {
+    "agroprosperis": {
       "status": "not_updated",
-      "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-28 банк не опублікував готівкові курси USD/EUR (прочерки)",
       "attempts": [],
-      "reason": "Source access restricted; no retry"
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-28 банк не опублікував готівкові курси USD/EUR (прочерки)"
     },
     "family": {
       "status": "delegated",
@@ -113,6 +113,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "polikom": {
       "status": "not_updated",
       "primaryReason": "https://www.policombank.com/kurs-valjut: robots.txt network: page.goto: Timeout 30000ms exceeded.",
@@ -121,5 +127,5 @@
     }
   },
   "updated": 1,
-  "total": 18
+  "total": 19
 }
