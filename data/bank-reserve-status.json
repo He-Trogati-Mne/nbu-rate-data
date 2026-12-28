@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-28T08:03:13.493Z",
-  "runId": "52252511873",
-  "updated": 2,
+  "checkedAt": "2026-12-28T12:25:24.690Z",
+  "runId": "52293835827",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "updated",
@@ -44,6 +44,36 @@
       "status": "not_updated",
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
+    },
+    "pumb": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "procredit": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile"
+    },
+    "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",

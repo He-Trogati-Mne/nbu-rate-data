@@ -1,12 +1,18 @@
 {
-  "checkedAt": "2026-12-28T08:03:13.451Z",
-  "runId": "52252511873",
+  "checkedAt": "2026-12-28T12:25:24.648Z",
+  "runId": "52293835827",
   "banks": {
     "raif": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "pumb": {
+      "status": "not_updated",
+      "primaryReason": "https://about.pumb.ua/info/currency_converter: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     },
     "pivdenny": {
       "status": "delegated",
@@ -83,17 +89,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "avangard": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
     "komin": {
       "status": "not_updated",
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
+    },
+    "avangard": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "family": {
       "status": "delegated",
@@ -109,5 +115,5 @@
     }
   },
   "updated": 1,
-  "total": 16
+  "total": 17
 }
