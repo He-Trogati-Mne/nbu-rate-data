@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-28T15:06:52.468528+00:00",
-  "runId": "52322057326",
-  "updated": 63,
+  "checkedAt": "2026-12-28T15:42:07.275198+00:00",
+  "runId": "52328500476",
+  "updated": 52,
   "total": 73,
-  "quoteRows": 567,
-  "settlements": 32,
-  "failed": 10,
+  "quoteRows": 327,
+  "settlements": 28,
+  "failed": 21,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -86,7 +86,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Запоріжжя",
+        "Житомир",
         "Київ",
         "Кременчук",
         "Львів",
@@ -97,7 +97,7 @@
       ],
       "cityErrors": {
         "Дніпро": "HTTP Error 500: Internal Server Error",
-        "Житомир": "HTTP Error 500: Internal Server Error",
+        "Запоріжжя": "HTTP Error 500: Internal Server Error",
         "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
@@ -117,12 +117,9 @@
       ]
     },
     "kyt-poltava": {
-      "status": "updated",
-      "rows": 8,
-      "source": "https://kyt-obmin.pl.ua/",
-      "settlements": [
-        "Полтава"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin.pl.ua/"
     },
     "obmen-pl": {
       "status": "updated",
@@ -231,68 +228,44 @@
       ]
     },
     "kyt-kyt-obmin-kh-ua": {
-      "status": "updated",
-      "rows": 92,
-      "source": "https://kyt-obmin.kh.ua/",
-      "settlements": [
-        "Харків"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin.kh.ua/"
     },
     "kyt-kyt-obmin-bc-com-ua": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://kyt-obmin-bc.com.ua/",
-      "settlements": [
-        "Біла Церква"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin-bc.com.ua/"
     },
     "kyt-obmenka-vinnica-ua": {
-      "status": "updated",
-      "rows": 8,
-      "source": "https://kyt-obmin.vn.ua/",
-      "settlements": [
-        "Вінниця"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin.vn.ua/"
     },
     "kyt-kyt-obmin-gluhiv-com-ua": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://kyt-obmin-glh.com.ua/",
-      "settlements": [
-        "Глухів"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin-glh.com.ua/"
     },
     "kyt-obmen-dp-ua": {
-      "status": "updated",
-      "rows": 24,
-      "source": "https://kyt-obmin.dp.ua/",
-      "settlements": [
-        "Дніпро"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin.dp.ua/"
     },
     "kyt-obmin-zt-ua": {
-      "status": "updated",
-      "rows": 64,
-      "source": "https://kyt-obmin.zt.ua/",
-      "settlements": [
-        "Житомир"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin.zt.ua/"
     },
     "kyt-obmen-zaporizhzhe-ua": {
-      "status": "updated",
-      "rows": 8,
-      "source": "https://kyt-obmin.zp.ua/",
-      "settlements": [
-        "Запоріжжя"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin.zp.ua/"
     },
     "kyt-kyt-obmin-zviahel-com-ua": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://kyt-obmin-zvh.com.ua/",
-      "settlements": [
-        "Звягель"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin-zvh.com.ua/"
     },
     "kyt-obmin24-if-ua": {
       "status": "updated",
@@ -311,12 +284,9 @@
       ]
     },
     "kyt-kyt-obmin-kamianske-com-ua": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://kyt-obmin-kmn.com.ua/",
-      "settlements": [
-        "Кам’янське"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin-kmn.com.ua/"
     },
     "kyt-obmenka24-kiev-ua": {
       "status": "updated",
@@ -367,12 +337,9 @@
       ]
     },
     "kyt-obmenka24-mk-ua": {
-      "status": "updated",
-      "rows": 20,
-      "source": "https://kyt-obmin.mk.ua/",
-      "settlements": [
-        "Миколаїв"
-      ]
+      "status": "error",
+      "reason": "The read operation timed out",
+      "source": "https://kyt-obmin.mk.ua/"
     },
     "kyt-kyt-obmin-mukachevo-com-ua": {
       "status": "updated",
