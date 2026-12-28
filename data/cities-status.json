@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-28T16:09:54.528526+00:00",
-  "runId": "52333476417",
-  "updated": 63,
+  "checkedAt": "2026-12-28T18:19:00.789643+00:00",
+  "runId": "52356437316",
+  "updated": 64,
   "total": 73,
-  "quoteRows": 567,
+  "quoteRows": 569,
   "settlements": 32,
-  "failed": 10,
+  "failed": 9,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -86,7 +86,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Житомир",
+        "Запоріжжя",
         "Київ",
         "Кременчук",
         "Львів",
@@ -97,7 +97,7 @@
       ],
       "cityErrors": {
         "Дніпро": "HTTP Error 500: Internal Server Error",
-        "Запоріжжя": "HTTP Error 500: Internal Server Error",
+        "Житомир": "HTTP Error 500: Internal Server Error",
         "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
@@ -551,9 +551,12 @@
       ]
     },
     "garant-kyiv": {
-      "status": "error",
-      "reason": "No unambiguous UAH cash price",
-      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv"
+      "status": "updated",
+      "rows": 2,
+      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv",
+      "settlements": [
+        "Київ"
+      ]
     },
     "garant-irpin": {
       "status": "updated",
