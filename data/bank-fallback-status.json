@@ -1,12 +1,24 @@
 {
-  "checkedAt": "2026-12-28T18:59:11.971Z",
-  "runId": "52363146344",
+  "checkedAt": "2026-12-28T19:37:19.332Z",
+  "runId": "52369472581",
   "banks": {
     "raif": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "ukrsib": {
+      "status": "not_updated",
+      "primaryReason": "https://ukrsibbank.com/currency-cash/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
+    "sense": {
+      "status": "not_updated",
+      "primaryReason": "https://sensebank.ua/currency-exchange: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "pumb": {
       "status": "not_updated",
@@ -26,11 +38,60 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "https://www.intesasanpaolobank.ua/kursy-valyut: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "piraeus": {
+      "status": "not_updated",
+      "primaryReason": "https://www.piraeusbank.ua/ua/kursy-valyut-dlya-operatsiy-iz-platizhnymy-kartkamy: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.piraeusbank.ua/ua/kursy-valyut-dlya-operatsiy-iz-platizhnymy-kartkamy",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "poltava": {
+      "status": "not_updated",
+      "primaryReason": "https://poltavabank.com/: robots.txt network: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://poltavabank.com/robots.txt",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
+    "ukrcapital": {
+      "status": "not_updated",
+      "primaryReason": "https://www.ukrcapital.com.ua/: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
+    "grant": {
+      "status": "updated",
+      "primaryReason": "https://www.grant.ua/ua/private/currency/: немає повної перевіреної пари купівлі та продажу USD/EUR",
+      "attempts": [
+        {
+          "url": "https://www.grant.ua/",
+          "http": 200,
+          "tables": 2,
+          "status": "updated"
+        }
+      ],
+      "source": "https://www.grant.ua/",
+      "via": "fallback-browser",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
     },
     "industrial": {
       "status": "delegated",
@@ -59,6 +120,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "procredit": {
+      "status": "not_updated",
+      "primaryReason": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile: HTTP 571",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "unex": {
       "status": "not_updated",
       "primaryReason": "https://unexbank.ua/: HTTP 403",
@@ -70,12 +137,6 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "procredit": {
-      "status": "not_updated",
-      "primaryReason": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile: HTTP 571",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "universal": {
       "status": "not_updated",
@@ -95,6 +156,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -106,14 +173,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
-  "total": 17
+  "updated": 2,
+  "total": 25
 }

@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-28T18:59:12.007Z",
-  "runId": "52363146344",
-  "updated": 2,
+  "checkedAt": "2026-12-28T19:37:23.746Z",
+  "runId": "52369472581",
+  "updated": 9,
   "banks": {
     "raif": {
       "status": "updated",
@@ -44,6 +44,76 @@
       "status": "not_updated",
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
+    },
+    "ukrsib": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://ukrsibbank.com/currency-cash/"
+    },
+    "sense": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://sensebank.ua/currency-exchange"
+    },
+    "pumb": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "a-bank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "pravex": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.intesasanpaolobank.ua/kursy-valyut"
+    },
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "piraeus": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.piraeusbank.ua/"
+    },
+    "poltava": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://poltavabank.com/"
+    },
+    "ukrcapital": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.ukrcapital.com.ua/"
+    },
+    "procredit": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile"
+    },
+    "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",
