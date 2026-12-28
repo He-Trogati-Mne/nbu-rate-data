@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-28T20:45:58.901Z",
-  "runId": "52381425180",
+  "checkedAt": "2026-12-28T23:54:03.748Z",
+  "runId": "52411748566",
   "updated": 3,
   "banks": {
     "raif": {
@@ -52,6 +52,15 @@
     "lviv": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "a-bank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": 1
     },
     "idea": {
       "status": "skipped",
