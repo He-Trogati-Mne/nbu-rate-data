@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-28T15:42:07.275198+00:00",
-  "runId": "52328500476",
-  "updated": 52,
+  "checkedAt": "2026-12-28T16:09:54.528526+00:00",
+  "runId": "52333476417",
+  "updated": 63,
   "total": 73,
-  "quoteRows": 327,
-  "settlements": 28,
-  "failed": 21,
+  "quoteRows": 567,
+  "settlements": 32,
+  "failed": 10,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -117,9 +117,12 @@
       ]
     },
     "kyt-poltava": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin.pl.ua/"
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.pl.ua/",
+      "settlements": [
+        "Полтава"
+      ]
     },
     "obmen-pl": {
       "status": "updated",
@@ -228,44 +231,68 @@
       ]
     },
     "kyt-kyt-obmin-kh-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin.kh.ua/"
+      "status": "updated",
+      "rows": 92,
+      "source": "https://kyt-obmin.kh.ua/",
+      "settlements": [
+        "Харків"
+      ]
     },
     "kyt-kyt-obmin-bc-com-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin-bc.com.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-bc.com.ua/",
+      "settlements": [
+        "Біла Церква"
+      ]
     },
     "kyt-obmenka-vinnica-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin.vn.ua/"
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.vn.ua/",
+      "settlements": [
+        "Вінниця"
+      ]
     },
     "kyt-kyt-obmin-gluhiv-com-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin-glh.com.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-glh.com.ua/",
+      "settlements": [
+        "Глухів"
+      ]
     },
     "kyt-obmen-dp-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin.dp.ua/"
+      "status": "updated",
+      "rows": 24,
+      "source": "https://kyt-obmin.dp.ua/",
+      "settlements": [
+        "Дніпро"
+      ]
     },
     "kyt-obmin-zt-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin.zt.ua/"
+      "status": "updated",
+      "rows": 64,
+      "source": "https://kyt-obmin.zt.ua/",
+      "settlements": [
+        "Житомир"
+      ]
     },
     "kyt-obmen-zaporizhzhe-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin.zp.ua/"
+      "status": "updated",
+      "rows": 8,
+      "source": "https://kyt-obmin.zp.ua/",
+      "settlements": [
+        "Запоріжжя"
+      ]
     },
     "kyt-kyt-obmin-zviahel-com-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin-zvh.com.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-zvh.com.ua/",
+      "settlements": [
+        "Звягель"
+      ]
     },
     "kyt-obmin24-if-ua": {
       "status": "updated",
@@ -284,9 +311,12 @@
       ]
     },
     "kyt-kyt-obmin-kamianske-com-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin-kmn.com.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://kyt-obmin-kmn.com.ua/",
+      "settlements": [
+        "Кам’янське"
+      ]
     },
     "kyt-obmenka24-kiev-ua": {
       "status": "updated",
@@ -337,9 +367,12 @@
       ]
     },
     "kyt-obmenka24-mk-ua": {
-      "status": "error",
-      "reason": "The read operation timed out",
-      "source": "https://kyt-obmin.mk.ua/"
+      "status": "updated",
+      "rows": 20,
+      "source": "https://kyt-obmin.mk.ua/",
+      "settlements": [
+        "Миколаїв"
+      ]
     },
     "kyt-kyt-obmin-mukachevo-com-ua": {
       "status": "updated",

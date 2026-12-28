@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-28T15:45:38.148Z",
-  "runId": "52328500476",
+  "checkedAt": "2026-12-28T16:12:57.117Z",
+  "runId": "52333476417",
   "updated": 35,
   "refreshed": 35,
   "total": 48,
@@ -59,7 +59,7 @@
         "status": "not_updated",
         "reason": "https://bank.com.ua/currency-metals-rates: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-28T15:45:41.722Z"
+        "checkedAt": "2026-12-28T16:13:01.038Z"
       }
     },
     "oschad": {
@@ -162,12 +162,6 @@
       "rateDate": "2026-12-28",
       "rateType": "card"
     },
-    "idea": {
-      "status": "not_updated",
-      "reason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
-      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
-      "previousSource": "minfin.com.ua"
-    },
     "otp": {
       "status": "updated",
       "source": "https://www.otpbank.com.ua/",
@@ -177,6 +171,12 @@
         "EUR"
       ],
       "rateDate": null
+    },
+    "idea": {
+      "status": "not_updated",
+      "reason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
+      "previousUpdatedAt": "2026-11-22T08:41:37.646Z",
+      "previousSource": "minfin.com.ua"
     },
     "kredo": {
       "status": "updated",
@@ -236,6 +236,16 @@
       ],
       "rateDate": null
     },
+    "alliance": {
+      "status": "updated",
+      "source": "https://www.alb.ua/",
+      "via": "browser",
+      "currencies": [
+        "USD",
+        "EUR"
+      ],
+      "rateDate": null
+    },
     "bank34": {
       "status": "updated",
       "source": "https://bank34.ua/",
@@ -244,16 +254,6 @@
         "USD",
         "EUR",
         "GBP"
-      ],
-      "rateDate": null
-    },
-    "alliance": {
-      "status": "updated",
-      "source": "https://www.alb.ua/",
-      "via": "browser",
-      "currencies": [
-        "USD",
-        "EUR"
       ],
       "rateDate": null
     },
@@ -267,7 +267,7 @@
         "status": "not_updated",
         "reason": "https://industrialbank.ua/ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-28T15:45:43.226Z"
+        "checkedAt": "2026-12-28T16:13:02.929Z"
       }
     },
     "grant": {
@@ -373,7 +373,7 @@
         "status": "not_updated",
         "reason": "https://altbank.ua/: robots.txt HTTP 500",
         "attempts": 1,
-        "checkedAt": "2026-12-28T15:45:46.522Z"
+        "checkedAt": "2026-12-28T16:13:06.130Z"
       }
     },
     "universal": {
@@ -388,16 +388,15 @@
       "previousUpdatedAt": "2026-12-03T16:26:22.561Z",
       "previousSource": "ii-bank.com.ua"
     },
-    "agroprosperis": {
+    "accord": {
       "status": "updated",
-      "source": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
+      "source": "https://accordbank.com.ua/",
       "via": "html",
       "currencies": [
         "USD",
         "EUR"
       ],
-      "rateDate": "2026-12-28",
-      "rateType": "cash"
+      "rateDate": null
     },
     "avangard": {
       "status": "not_updated",
@@ -409,18 +408,19 @@
         "status": "not_updated",
         "reason": "https://avgd.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-28T15:45:48.128Z"
+        "checkedAt": "2026-12-28T16:13:07.830Z"
       }
     },
-    "accord": {
+    "agroprosperis": {
       "status": "updated",
-      "source": "https://accordbank.com.ua/",
+      "source": "https://ap-bank.com/page/kurs-valjut-na-sogodni",
       "via": "html",
       "currencies": [
         "USD",
         "EUR"
       ],
-      "rateDate": null
+      "rateDate": "2026-12-28",
+      "rateType": "cash"
     },
     "bizbank": {
       "status": "updated",
@@ -452,7 +452,7 @@
         "status": "not_updated",
         "reason": "https://www.fbank.com.ua/: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-28T15:45:49.529Z"
+        "checkedAt": "2026-12-28T16:13:09.440Z"
       }
     },
     "trust-capital": {
@@ -465,7 +465,7 @@
         "status": "not_updated",
         "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
         "attempts": 1,
-        "checkedAt": "2026-12-28T15:45:51.021Z"
+        "checkedAt": "2026-12-28T16:13:11.143Z"
       }
     },
     "clearing": {
@@ -490,7 +490,7 @@
         "status": "not_updated",
         "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
         "attempts": 1,
-        "checkedAt": "2026-12-28T15:46:34.629Z"
+        "checkedAt": "2026-12-28T16:13:55.739Z"
       }
     },
     "oksi": {
