@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-29T01:33:57.218818+00:00",
-  "runId": "52425947008",
-  "updated": 60,
+  "checkedAt": "2026-12-29T02:21:37.931204+00:00",
+  "runId": "52432348995",
+  "updated": 66,
   "total": 73,
-  "quoteRows": 553,
+  "quoteRows": 577,
   "settlements": 32,
-  "failed": 13,
+  "failed": 7,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -56,12 +56,9 @@
       ]
     },
     "radabank": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.radabank.com.ua/",
-      "settlements": [
-        "Дніпро"
-      ]
+      "status": "error",
+      "reason": "robots.txt HTTP 403; source skipped",
+      "source": "https://www.radabank.com.ua/"
     },
     "kredo": {
       "status": "updated",
@@ -136,9 +133,12 @@
       ]
     },
     "obmenka-11": {
-      "status": "error",
-      "reason": "robots.txt HTTP 429; source skipped",
-      "source": "https://www.obmenka.kharkiv.ua/uk/home/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://www.obmenka.kharkiv.ua/uk/home/",
+      "settlements": [
+        "Харків"
+      ]
     },
     "obmenka-12": {
       "status": "updated",
@@ -165,9 +165,12 @@
       ]
     },
     "obmen-20": {
-      "status": "error",
-      "reason": "robots.txt HTTP 429; source skipped",
-      "source": "https://www.obmen.zp.ua/"
+      "status": "updated",
+      "rows": 3,
+      "source": "https://www.obmen.zp.ua/",
+      "settlements": [
+        "Запоріжжя"
+      ]
     },
     "grand-24": {
       "status": "updated",
@@ -178,14 +181,20 @@
       ]
     },
     "luchesk-26": {
-      "status": "error",
-      "reason": "robots.txt HTTP 429; source skipped",
-      "source": "https://luchesk.lutsk.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://luchesk.lutsk.ua/",
+      "settlements": [
+        "Луцьк"
+      ]
     },
     "salut-25": {
-      "status": "error",
-      "reason": "robots.txt HTTP 429; source skipped",
-      "source": "https://salut.exchange/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://salut.exchange/",
+      "settlements": [
+        "Луцьк"
+      ]
     },
     "gost-29": {
       "status": "updated",
@@ -204,9 +213,12 @@
       ]
     },
     "miniai-28": {
-      "status": "error",
-      "reason": "robots.txt HTTP 429; source skipped",
-      "source": "https://miniai.com.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://miniai.com.ua/",
+      "settlements": [
+        "Луцьк"
+      ]
     },
     "rdfexchange-36": {
       "status": "updated",
@@ -529,14 +541,20 @@
       ]
     },
     "ifs-kyiv": {
-      "status": "error",
-      "reason": "robots.txt HTTP 429; source skipped",
-      "source": "https://obminvalut.com.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obminvalut.com.ua/",
+      "settlements": [
+        "Київ"
+      ]
     },
     "ifs-lviv": {
-      "status": "error",
-      "reason": "robots.txt HTTP 429; source skipped",
-      "source": "https://obminvalut.com.ua/lviv/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obminvalut.com.ua/lviv/",
+      "settlements": [
+        "Львів"
+      ]
     },
     "garant-kyiv": {
       "status": "updated",
