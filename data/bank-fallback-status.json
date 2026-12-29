@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-29T00:59:26.260Z",
-  "runId": "52420893368",
+  "checkedAt": "2026-12-29T01:36:51.743Z",
+  "runId": "52425947008",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -32,12 +32,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "globus": {
-      "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -58,6 +52,12 @@
       "branch": "Центральне відділення, Одеса",
       "rateType": "cash",
       "rateDate": null
+    },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "radabank": {
       "status": "updated",
@@ -98,12 +98,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
@@ -116,6 +110,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -127,8 +127,20 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "oksi": {
+      "status": "not_updated",
+      "primaryReason": "https://oxibank.ua/: robots.txt HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "pinbank": {
+      "status": "not_updated",
+      "primaryReason": "https://www.pinbank.ua/: robots.txt HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
     }
   },
   "updated": 2,
-  "total": 18
+  "total": 20
 }
