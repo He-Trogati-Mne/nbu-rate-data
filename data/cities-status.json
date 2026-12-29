@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-29T21:53:55.306914+00:00",
-  "runId": "52621800375",
-  "updated": 64,
+  "checkedAt": "2026-12-29T22:28:13.032956+00:00",
+  "runId": "52627435156",
+  "updated": 57,
   "total": 73,
-  "quoteRows": 568,
+  "quoteRows": 540,
   "settlements": 32,
-  "failed": 9,
+  "failed": 16,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -86,7 +86,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Запоріжжя",
+        "Івано-Франківськ",
         "Київ",
         "Кременчук",
         "Львів",
@@ -98,7 +98,7 @@
       "cityErrors": {
         "Дніпро": "HTTP Error 500: Internal Server Error",
         "Житомир": "HTTP Error 500: Internal Server Error",
-        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
+        "Запоріжжя": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -109,12 +109,9 @@
       "source": "https://kit-group.kursvalut.com/"
     },
     "x-change": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://x-change-x.com/poltava/",
-      "settlements": [
-        "Полтава"
-      ]
+      "status": "error",
+      "reason": "Invalid quote date",
+      "source": "https://x-change-x.com/poltava/"
     },
     "kyt-poltava": {
       "status": "updated",
@@ -141,14 +138,20 @@
       ]
     },
     "obmenka-12": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://obmenka.sumy.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obmenka.sumy.ua/",
+      "settlements": [
+        "Суми"
+      ]
     },
     "obmen-valut-9": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://obmen-valut.kharkov.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obmen-valut.kharkov.ua/",
+      "settlements": [
+        "Харків"
+      ]
     },
     "thebitok-14": {
       "status": "updated",
@@ -471,68 +474,44 @@
       ]
     },
     "x-change-kropyvnytskyi": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://x-change-x.com/kropyvnytskyi/",
-      "settlements": [
-        "Кропивницький"
-      ]
+      "status": "error",
+      "reason": "Invalid quote date",
+      "source": "https://x-change-x.com/kropyvnytskyi/"
     },
     "x-change-kyiv": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://x-change-x.com/",
-      "settlements": [
-        "Київ"
-      ]
+      "status": "error",
+      "reason": "Invalid quote date",
+      "source": "https://x-change-x.com/"
     },
     "x-change-zhytomyr": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://x-change-x.com/zhytomyr/",
-      "settlements": [
-        "Житомир"
-      ]
+      "status": "error",
+      "reason": "Invalid quote date",
+      "source": "https://x-change-x.com/zhytomyr/"
     },
     "x-change-vinnitsa": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://x-change-x.com/vinnitsa/",
-      "settlements": [
-        "Вінниця"
-      ]
+      "status": "error",
+      "reason": "Invalid quote date",
+      "source": "https://x-change-x.com/vinnitsa/"
     },
     "x-change-chernivtsi": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://x-change-x.com/chernivtsi/",
-      "settlements": [
-        "Чернівці"
-      ]
+      "status": "error",
+      "reason": "Invalid quote date",
+      "source": "https://x-change-x.com/chernivtsi/"
     },
     "x-change-khmelnytskyi": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://x-change-x.com/khmelnytskyi/",
-      "settlements": [
-        "Хмельницький"
-      ]
+      "status": "error",
+      "reason": "Invalid quote date",
+      "source": "https://x-change-x.com/khmelnytskyi/"
     },
     "x-change-ternopil": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://x-change-x.com/ternopil/",
-      "settlements": [
-        "Тернопіль"
-      ]
+      "status": "error",
+      "reason": "Invalid quote date",
+      "source": "https://x-change-x.com/ternopil/"
     },
     "x-change-rivne": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://x-change-x.com/rivne/",
-      "settlements": [
-        "Рівне"
-      ]
+      "status": "error",
+      "reason": "Invalid quote date",
+      "source": "https://x-change-x.com/rivne/"
     },
     "ifs-kyiv": {
       "status": "updated",

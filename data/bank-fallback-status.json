@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-29T21:57:00.114Z",
-  "runId": "52621800375",
+  "checkedAt": "2026-12-29T22:31:18.546Z",
+  "runId": "52627435156",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -25,6 +25,12 @@
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -112,8 +118,14 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
+      "attempts": [],
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 17
+  "total": 19
 }
