@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T22:34:55.242Z",
-  "startedAt": "2026-12-29T22:28:12.521Z",
-  "runId": "52627435156",
+  "checkedAt": "2026-12-29T23:33:35.171Z",
+  "startedAt": "2026-12-29T23:30:07.066Z",
+  "runId": "52637080230",
   "banks": {
     "total": 50,
-    "updated": 36,
-    "notUpdated": 14,
+    "updated": 35,
+    "notUpdated": 15,
     "unknown": 0,
     "items": [
       {
         "id": "privat",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:28:42.253Z",
+        "updatedAt": "2026-12-29T23:30:40.742Z",
         "rateDate": null,
         "via": "api",
         "reason": null,
@@ -21,7 +21,7 @@
       {
         "id": "mono",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:28:42.703Z",
+        "updatedAt": "2026-12-29T23:30:41.267Z",
         "rateDate": null,
         "via": "api",
         "reason": null,
@@ -30,7 +30,7 @@
       {
         "id": "raif",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:31:20.440Z",
+        "updatedAt": "2026-12-29T23:32:16.287Z",
         "rateDate": null,
         "via": "reserve-render",
         "reason": null,
@@ -39,7 +39,7 @@
       {
         "id": "ukrsib",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:30:43.808Z",
+        "updatedAt": "2026-12-29T23:31:39.118Z",
         "rateDate": "2026-12-30",
         "via": "browser",
         "reason": null,
@@ -48,7 +48,7 @@
       {
         "id": "sense",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:30:42.294Z",
+        "updatedAt": "2026-12-29T23:31:37.511Z",
         "rateDate": "2026-12-30",
         "via": "browser",
         "reason": null,
@@ -73,9 +73,18 @@
         "health": "suspicious"
       },
       {
+        "id": "ukrexim",
+        "status": "updated",
+        "updatedAt": "2026-12-29T23:31:32.719Z",
+        "rateDate": null,
+        "via": "browser",
+        "reason": null,
+        "health": "ok"
+      },
+      {
         "id": "ukrgas",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:24.891Z",
+        "updatedAt": "2026-12-29T23:31:04.539Z",
         "rateDate": "2026-12-29",
         "via": "html",
         "reason": null,
@@ -84,7 +93,7 @@
       {
         "id": "oschad",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:25.351Z",
+        "updatedAt": "2026-12-29T23:31:04.648Z",
         "rateDate": "2026-12-30",
         "via": "html",
         "reason": null,
@@ -102,25 +111,16 @@
       {
         "id": "credit-agricole",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:25.862Z",
+        "updatedAt": "2026-12-29T23:31:05.374Z",
         "rateDate": "2026-12-29",
         "via": "html",
         "reason": null,
         "health": "ok"
       },
       {
-        "id": "ukrexim",
-        "status": "updated",
-        "updatedAt": "2026-12-29T22:30:37.652Z",
-        "rateDate": null,
-        "via": "browser",
-        "reason": null,
-        "health": "ok"
-      },
-      {
         "id": "a-bank",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:26.630Z",
+        "updatedAt": "2026-12-29T23:31:05.589Z",
         "rateDate": "2026-12-30",
         "via": "api",
         "reason": null,
@@ -138,16 +138,16 @@
       {
         "id": "tas",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:27.260Z",
+        "updatedAt": "2026-12-29T23:31:06.512Z",
         "rateDate": "2026-12-30",
         "via": "api",
         "reason": null,
         "health": "ok"
       },
       {
-        "id": "globus",
+        "id": "kredo",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:27.431Z",
+        "updatedAt": "2026-12-29T23:31:07.306Z",
         "rateDate": null,
         "via": "html",
         "reason": null,
@@ -165,7 +165,16 @@
       {
         "id": "otp",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:28.333Z",
+        "updatedAt": "2026-12-29T23:31:07.757Z",
+        "rateDate": null,
+        "via": "html",
+        "reason": null,
+        "health": "ok"
+      },
+      {
+        "id": "globus",
+        "status": "updated",
+        "updatedAt": "2026-12-29T23:31:08.052Z",
         "rateDate": null,
         "via": "html",
         "reason": null,
@@ -174,25 +183,16 @@
       {
         "id": "piraeus",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:30:47.370Z",
+        "updatedAt": "2026-12-29T23:31:43.640Z",
         "rateDate": null,
         "via": "browser",
         "reason": null,
         "health": "ok"
       },
       {
-        "id": "kredo",
-        "status": "updated",
-        "updatedAt": "2026-12-29T22:29:28.847Z",
-        "rateDate": null,
-        "via": "html",
-        "reason": null,
-        "health": "ok"
-      },
-      {
         "id": "poltava",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:30:48.284Z",
+        "updatedAt": "2026-12-29T23:31:44.061Z",
         "rateDate": "2026-12-29",
         "via": "browser",
         "reason": null,
@@ -201,7 +201,7 @@
       {
         "id": "polikom",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:29.863Z",
+        "updatedAt": "2026-12-29T23:31:09.418Z",
         "rateDate": "2026-12-30",
         "via": "html",
         "reason": null,
@@ -210,7 +210,7 @@
       {
         "id": "ukrcapital",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:30:50.379Z",
+        "updatedAt": "2026-12-29T23:31:46.308Z",
         "rateDate": null,
         "via": "browser",
         "reason": null,
@@ -219,16 +219,16 @@
       {
         "id": "bank34",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:31.692Z",
+        "updatedAt": "2026-12-29T23:31:11.460Z",
         "rateDate": null,
         "via": "html",
         "reason": null,
         "health": "ok"
       },
       {
-        "id": "grant",
+        "id": "alliance",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:30:52.394Z",
+        "updatedAt": "2026-12-29T23:31:48.405Z",
         "rateDate": null,
         "via": "browser",
         "reason": null,
@@ -244,27 +244,27 @@
         "health": "stale"
       },
       {
-        "id": "asvio",
+        "id": "grant",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:33.757Z",
-        "rateDate": null,
-        "via": "api",
-        "reason": null,
-        "health": "ok"
-      },
-      {
-        "id": "alliance",
-        "status": "updated",
-        "updatedAt": "2026-12-29T22:30:51.142Z",
+        "updatedAt": "2026-12-29T23:31:48.780Z",
         "rateDate": null,
         "via": "browser",
         "reason": null,
         "health": "ok"
       },
       {
+        "id": "asvio",
+        "status": "updated",
+        "updatedAt": "2026-12-29T23:31:13.795Z",
+        "rateDate": null,
+        "via": "api",
+        "reason": null,
+        "health": "ok"
+      },
+      {
         "id": "mtb",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:28:13.032Z",
+        "updatedAt": "2026-12-29T23:30:07.459Z",
         "rateDate": null,
         "via": "verified-city-adapter",
         "reason": null,
@@ -273,7 +273,7 @@
       {
         "id": "vostok",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:35.335Z",
+        "updatedAt": "2026-12-29T23:31:14.281Z",
         "rateDate": "2026-12-30",
         "via": "html",
         "reason": null,
@@ -282,7 +282,7 @@
       {
         "id": "radabank",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:31:25.187Z",
+        "updatedAt": "2026-12-29T23:32:21.278Z",
         "rateDate": null,
         "via": "reserve-render",
         "reason": null,
@@ -291,7 +291,7 @@
       {
         "id": "credit-dnipro",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:30:59.074Z",
+        "updatedAt": "2026-12-29T23:31:56.689Z",
         "rateDate": "2026-12-29",
         "via": "browser",
         "reason": null,
@@ -299,11 +299,11 @@
       },
       {
         "id": "procredit",
-        "status": "updated",
+        "status": "not_updated",
         "updatedAt": "2026-12-29T22:31:58.091Z",
         "rateDate": "2026-12-30",
-        "via": "reserve-render",
-        "reason": null,
+        "via": null,
+        "reason": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile: HTTP 571",
         "health": "ok"
       },
       {
@@ -325,15 +325,6 @@
         "health": "stale"
       },
       {
-        "id": "accord",
-        "status": "updated",
-        "updatedAt": "2026-12-29T22:29:36.714Z",
-        "rateDate": null,
-        "via": "html",
-        "reason": null,
-        "health": "ok"
-      },
-      {
         "id": "universal",
         "status": "not_updated",
         "updatedAt": "2026-11-24T22:39:14.106Z",
@@ -352,6 +343,15 @@
         "health": "stale"
       },
       {
+        "id": "accord",
+        "status": "updated",
+        "updatedAt": "2026-12-29T23:31:17.223Z",
+        "rateDate": null,
+        "via": "html",
+        "reason": null,
+        "health": "ok"
+      },
+      {
         "id": "avangard",
         "status": "not_updated",
         "updatedAt": null,
@@ -363,7 +363,7 @@
       {
         "id": "bizbank",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:30:56.366Z",
+        "updatedAt": "2026-12-29T23:31:52.461Z",
         "rateDate": null,
         "via": "browser",
         "reason": null,
@@ -372,7 +372,7 @@
       {
         "id": "agroprosperis",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:37.676Z",
+        "updatedAt": "2026-12-29T23:31:17.891Z",
         "rateDate": "2026-12-30",
         "via": "html",
         "reason": null,
@@ -408,7 +408,7 @@
       {
         "id": "clearing",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:31:05.226Z",
+        "updatedAt": "2026-12-29T23:32:02.091Z",
         "rateDate": "2026-12-29",
         "via": "browser",
         "reason": null,
@@ -417,25 +417,7 @@
       {
         "id": "metabank",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:29:38.739Z",
-        "rateDate": null,
-        "via": "html",
-        "reason": null,
-        "health": "ok"
-      },
-      {
-        "id": "oksi",
-        "status": "updated",
-        "updatedAt": "2026-12-29T22:29:39.207Z",
-        "rateDate": null,
-        "via": "html",
-        "reason": null,
-        "health": "ok"
-      },
-      {
-        "id": "pinbank",
-        "status": "updated",
-        "updatedAt": "2026-12-29T22:29:40.718Z",
+        "updatedAt": "2026-12-29T23:31:18.817Z",
         "rateDate": null,
         "via": "html",
         "reason": null,
@@ -444,18 +426,36 @@
       {
         "id": "sky",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:32:39.483Z",
+        "updatedAt": "2026-12-29T23:31:19.780Z",
         "rateDate": null,
-        "via": "reserve-render",
+        "via": "api",
+        "reason": null,
+        "health": "ok"
+      },
+      {
+        "id": "oksi",
+        "status": "updated",
+        "updatedAt": "2026-12-29T23:31:20.384Z",
+        "rateDate": null,
+        "via": "html",
+        "reason": null,
+        "health": "ok"
+      },
+      {
+        "id": "pinbank",
+        "status": "updated",
+        "updatedAt": "2026-12-29T23:31:20.797Z",
+        "rateDate": null,
+        "via": "html",
         "reason": null,
         "health": "ok"
       },
       {
         "id": "krystal",
         "status": "updated",
-        "updatedAt": "2026-12-29T22:30:34.185Z",
+        "updatedAt": "2026-12-29T23:32:01.266Z",
         "rateDate": null,
-        "via": "html",
+        "via": "browser",
         "reason": null,
         "health": "ok"
       }
@@ -466,7 +466,7 @@
     "updated": 45,
     "notUpdated": 0,
     "unknown": 0,
-    "updatedAt": "2026-12-29T22:28:41.787Z",
+    "updatedAt": "2026-12-29T23:30:40.259Z",
     "quoteDate": "2026-12-30",
     "source": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json"
   },
@@ -1149,7 +1149,7 @@
       "status": "finished",
       "exitCode": 0,
       "signal": null,
-      "seconds": 27
+      "seconds": 32
     },
     "city_unex": {
       "status": "finished",
@@ -1158,10 +1158,7 @@
       "seconds": 0
     },
     "settlements": {
-      "status": "error",
-      "exitCode": 1,
-      "signal": null,
-      "seconds": 1
+      "status": "weekly_success_already_recorded"
     },
     "core": {
       "status": "finished",
@@ -1173,7 +1170,7 @@
       "status": "finished",
       "exitCode": 0,
       "signal": null,
-      "seconds": 115
+      "seconds": 72
     },
     "bank_fallbacks": {
       "status": "finished",
@@ -1185,61 +1182,25 @@
       "status": "finished",
       "exitCode": 0,
       "signal": null,
-      "seconds": 82
-    },
-    "exchanger_catalog": {
-      "status": "finished",
-      "exitCode": 0,
-      "signal": null,
-      "seconds": 46
+      "seconds": 55
     },
     "stocks": {
       "status": "finished",
       "exitCode": 0,
       "signal": null,
-      "seconds": 31
+      "seconds": 23
     },
     "extras_and_nbu_history": {
       "status": "finished",
       "exitCode": 0,
       "signal": null,
-      "seconds": 2
-    },
-    "nbu_currency_backfill": {
-      "status": "finished",
-      "exitCode": 0,
-      "signal": null,
-      "seconds": 23
-    },
-    "crypto_history": {
-      "status": "finished",
-      "exitCode": 0,
-      "signal": null,
-      "seconds": 25
-    },
-    "bank_registry": {
-      "status": "finished",
-      "exitCode": 0,
-      "signal": null,
       "seconds": 1
     },
-    "kraken_archive": {
-      "status": "finished",
-      "exitCode": 0,
-      "signal": null,
-      "seconds": 5
+    "crypto_history": {
+      "status": "daily_success_already_recorded"
     },
-    "binance_archive": {
-      "status": "finished",
-      "exitCode": 0,
-      "signal": null,
-      "seconds": 0
-    },
-    "archive_coverage": {
-      "status": "finished",
-      "exitCode": 0,
-      "signal": null,
-      "seconds": 0
+    "bank_registry": {
+      "status": "daily_success_already_recorded"
     },
     "bank_health": {
       "status": "finished",
