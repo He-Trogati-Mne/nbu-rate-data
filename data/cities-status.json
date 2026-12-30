@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-30T04:55:31.772204+00:00",
-  "runId": "52682534532",
-  "updated": 56,
+  "checkedAt": "2026-12-30T11:17:39.634895+00:00",
+  "runId": "52738737894",
+  "updated": 54,
   "total": 73,
-  "quoteRows": 533,
+  "quoteRows": 531,
   "settlements": 32,
-  "failed": 17,
+  "failed": 19,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -56,12 +56,9 @@
       ]
     },
     "radabank": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.radabank.com.ua/",
-      "settlements": [
-        "Дніпро"
-      ]
+      "status": "error",
+      "reason": "robots.txt HTTP 403; source skipped",
+      "source": "https://www.radabank.com.ua/"
     },
     "kredo": {
       "status": "updated",
@@ -89,7 +86,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Івано-Франківськ",
+        "Запоріжжя",
         "Київ",
         "Кременчук",
         "Львів",
@@ -101,7 +98,7 @@
       "cityErrors": {
         "Дніпро": "HTTP Error 500: Internal Server Error",
         "Житомир": "HTTP Error 500: Internal Server Error",
-        "Запоріжжя": "HTTP Error 500: Internal Server Error",
+        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -146,12 +143,9 @@
       "source": "https://obmenka.sumy.ua/"
     },
     "obmen-valut-9": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://obmen-valut.kharkov.ua/",
-      "settlements": [
-        "Харків"
-      ]
+      "status": "error",
+      "reason": "Expected cash price section missing",
+      "source": "https://obmen-valut.kharkov.ua/"
     },
     "thebitok-14": {
       "status": "updated",
@@ -226,9 +220,12 @@
       ]
     },
     "cash47-38": {
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "source": "https://cash47.com.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://cash47.com.ua/",
+      "settlements": [
+        "Мукачево"
+      ]
     },
     "kyt-kyt-obmin-kh-ua": {
       "status": "updated",
@@ -527,12 +524,9 @@
       ]
     },
     "garant-kyiv": {
-      "status": "updated",
-      "rows": 1,
-      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv",
-      "settlements": [
-        "Київ"
-      ]
+      "status": "error",
+      "reason": "No unambiguous UAH cash price",
+      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv"
     },
     "garant-irpin": {
       "status": "updated",
@@ -543,17 +537,17 @@
       ]
     },
     "topobmin-if": {
-      "status": "error",
-      "reason": "<urlopen error [Errno 101] Network is unreachable>",
-      "source": "https://topobmin.com/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://topobmin.com/",
+      "settlements": [
+        "Івано-Франківськ"
+      ]
     },
     "obmenka-kharkov": {
-      "status": "updated",
-      "rows": 2,
-      "source": "https://kharkov.obmenka.ua/",
-      "settlements": [
-        "Харків"
-      ]
+      "status": "error",
+      "reason": "Expected cash price section missing",
+      "source": "https://kharkov.obmenka.ua/"
     },
     "komin": {
       "source": "https://cib.com.ua/uk/converter-valut",
