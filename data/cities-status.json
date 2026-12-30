@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-29T23:30:07.459763+00:00",
-  "runId": "52637080230",
-  "updated": 56,
+  "checkedAt": "2026-12-30T01:33:58.786102+00:00",
+  "runId": "52655480700",
+  "updated": 57,
   "total": 73,
-  "quoteRows": 542,
+  "quoteRows": 538,
   "settlements": 32,
-  "failed": 17,
+  "failed": 16,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -83,12 +83,10 @@
     },
     "namomente": {
       "status": "updated",
-      "rows": 31,
+      "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Івано-Франківськ",
-        "Дніпро",
-        "Запоріжжя",
+        "Житомир",
         "Київ",
         "Кременчук",
         "Львів",
@@ -98,7 +96,9 @@
         "Чернівці"
       ],
       "cityErrors": {
-        "Житомир": "HTTP Error 500: Internal Server Error",
+        "Дніпро": "HTTP Error 500: Internal Server Error",
+        "Запоріжжя": "HTTP Error 500: Internal Server Error",
+        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -551,9 +551,12 @@
       ]
     },
     "obmenka-kharkov": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://kharkov.obmenka.ua/"
+      "status": "updated",
+      "rows": 2,
+      "source": "https://kharkov.obmenka.ua/",
+      "settlements": [
+        "Харків"
+      ]
     },
     "komin": {
       "source": "https://cib.com.ua/uk/converter-valut",
