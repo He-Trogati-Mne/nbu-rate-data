@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-30T14:45:20.649Z",
-  "runId": "52772620817",
+  "checkedAt": "2026-12-30T16:17:12.956Z",
+  "runId": "52789123865",
   "updated": 4,
   "banks": {
     "raif": {
@@ -75,20 +75,16 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
-    "metabank": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
     },
-    "krystal": {
+    "sky": {
       "status": "updated",
       "reason": null,
       "attempts": 1,
-      "source": "https://crystalbank.com.ua/"
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"

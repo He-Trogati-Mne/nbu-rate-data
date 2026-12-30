@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-30T14:45:20.606Z",
-  "runId": "52772620817",
+  "checkedAt": "2026-12-30T16:17:12.916Z",
+  "runId": "52789123865",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -95,12 +95,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "metabank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.mbank.com.ua/: robots.txt HTTP 503",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -119,13 +113,13 @@
       "attempts": [],
       "reason": "Could not verify robots.txt"
     },
-    "krystal": {
+    "sky": {
       "status": "not_updated",
-      "primaryReason": "https://crystalbank.com.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "primaryReason": "fetch failed",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 18
 }
