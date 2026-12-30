@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-30T03:43:56.676503+00:00",
-  "runId": "52673182503",
+  "checkedAt": "2026-12-30T04:55:31.772204+00:00",
+  "runId": "52682534532",
   "updated": 56,
   "total": 73,
-  "quoteRows": 536,
+  "quoteRows": 533,
   "settlements": 32,
   "failed": 17,
   "sources": {
@@ -56,9 +56,12 @@
       ]
     },
     "radabank": {
-      "status": "error",
-      "reason": "robots.txt HTTP 403; source skipped",
-      "source": "https://www.radabank.com.ua/"
+      "status": "updated",
+      "rows": 3,
+      "source": "https://www.radabank.com.ua/",
+      "settlements": [
+        "Дніпро"
+      ]
     },
     "kredo": {
       "status": "updated",
@@ -86,7 +89,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Житомир",
+        "Івано-Франківськ",
         "Київ",
         "Кременчук",
         "Львів",
@@ -97,8 +100,8 @@
       ],
       "cityErrors": {
         "Дніпро": "HTTP Error 500: Internal Server Error",
+        "Житомир": "HTTP Error 500: Internal Server Error",
         "Запоріжжя": "HTTP Error 500: Internal Server Error",
-        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -223,12 +226,9 @@
       ]
     },
     "cash47-38": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://cash47.com.ua/",
-      "settlements": [
-        "Мукачево"
-      ]
+      "status": "error",
+      "reason": "<urlopen error [Errno 101] Network is unreachable>",
+      "source": "https://cash47.com.ua/"
     },
     "kyt-kyt-obmin-kh-ua": {
       "status": "updated",
@@ -543,17 +543,17 @@
       ]
     },
     "topobmin-if": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://topobmin.com/",
-      "settlements": [
-        "Івано-Франківськ"
-      ]
+      "status": "error",
+      "reason": "<urlopen error [Errno 101] Network is unreachable>",
+      "source": "https://topobmin.com/"
     },
     "obmenka-kharkov": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://kharkov.obmenka.ua/"
+      "status": "updated",
+      "rows": 2,
+      "source": "https://kharkov.obmenka.ua/",
+      "settlements": [
+        "Харків"
+      ]
     },
     "komin": {
       "source": "https://cib.com.ua/uk/converter-valut",

@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-30T03:46:45.916Z",
-  "runId": "52673182503",
+  "checkedAt": "2026-12-30T04:58:30.858Z",
+  "runId": "52682534532",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,6 +26,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
@@ -37,6 +43,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -54,10 +66,19 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "procredit": {
       "status": "not_updated",
@@ -83,6 +104,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
@@ -95,11 +122,11 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
+    "agroprosperis": {
       "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-30 банк не опублікував готівкові курси USD/EUR (прочерки)",
       "attempts": [],
-      "reason": "Could not verify robots.txt"
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-30 банк не опублікував готівкові курси USD/EUR (прочерки)"
     },
     "family": {
       "status": "delegated",
@@ -112,14 +139,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "metabank": {
-      "status": "not_updated",
-      "primaryReason": "https://www.mbank.com.ua/: robots.txt HTTP 503",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
-  "total": 18
+  "updated": 2,
+  "total": 20
 }
