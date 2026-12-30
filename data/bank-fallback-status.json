@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-30T01:37:02.164Z",
-  "runId": "52655480700",
+  "checkedAt": "2026-12-30T03:46:45.916Z",
+  "runId": "52673182503",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -112,8 +112,14 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "metabank": {
+      "status": "not_updated",
+      "primaryReason": "https://www.mbank.com.ua/: robots.txt HTTP 503",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 17
+  "total": 18
 }
