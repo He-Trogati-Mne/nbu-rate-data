@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-30T21:35:53.013Z",
-  "runId": "52844236572",
+  "checkedAt": "2026-12-30T22:22:02.863Z",
+  "runId": "52851589495",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -25,6 +25,18 @@
       "primaryReason": "https://banklviv.ua/exchages: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "idea": {
       "status": "not_updated",
@@ -101,12 +113,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -119,6 +125,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "metabank": {
       "status": "not_updated",
       "primaryReason": "https://www.mbank.com.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
@@ -127,5 +139,5 @@
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 21
 }

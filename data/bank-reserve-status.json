@@ -1,13 +1,12 @@
 {
-  "checkedAt": "2026-12-30T21:35:53.051Z",
-  "runId": "52844236572",
-  "updated": 3,
+  "checkedAt": "2026-12-30T22:22:02.908Z",
+  "runId": "52851589495",
+  "updated": 2,
   "banks": {
     "raif": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://raiffeisen.ua/currency"
+      "status": "not_updated",
+      "reason": "partial currency coverage",
+      "attempts": 1
     },
     "pivdenny": {
       "status": "not_updated",
@@ -52,6 +51,15 @@
     "lviv": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "a-bank": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "pravex": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
+      "attempts": 1
     },
     "idea": {
       "status": "skipped",

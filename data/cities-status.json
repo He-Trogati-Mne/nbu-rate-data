@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-30T21:32:53.220809+00:00",
-  "runId": "52844236572",
-  "updated": 56,
+  "checkedAt": "2026-12-30T22:19:10.030717+00:00",
+  "runId": "52851589495",
+  "updated": 57,
   "total": 73,
-  "quoteRows": 534,
+  "quoteRows": 540,
   "settlements": 32,
-  "failed": 17,
+  "failed": 16,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -138,14 +138,20 @@
       ]
     },
     "obmenka-12": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://obmenka.sumy.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obmenka.sumy.ua/",
+      "settlements": [
+        "Суми"
+      ]
     },
     "obmen-valut-9": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://obmen-valut.kharkov.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obmen-valut.kharkov.ua/",
+      "settlements": [
+        "Харків"
+      ]
     },
     "thebitok-14": {
       "status": "updated",
@@ -548,12 +554,9 @@
       ]
     },
     "obmenka-kharkov": {
-      "status": "updated",
-      "rows": 2,
-      "source": "https://kharkov.obmenka.ua/",
-      "settlements": [
-        "Харків"
-      ]
+      "status": "error",
+      "reason": "Expected cash price section missing",
+      "source": "https://kharkov.obmenka.ua/"
     },
     "komin": {
       "source": "https://cib.com.ua/uk/converter-valut",
