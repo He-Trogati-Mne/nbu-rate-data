@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-31T05:33:42.094737+00:00",
-  "runId": "52909309224",
-  "updated": 57,
+  "checkedAt": "2026-12-31T06:07:13.909543+00:00",
+  "runId": "52913304145",
+  "updated": 56,
   "total": 73,
-  "quoteRows": 540,
+  "quoteRows": 537,
   "settlements": 32,
-  "failed": 16,
+  "failed": 17,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -86,7 +86,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Запоріжжя",
+        "Івано-Франківськ",
         "Київ",
         "Кременчук",
         "Львів",
@@ -98,7 +98,7 @@
       "cityErrors": {
         "Дніпро": "HTTP Error 500: Internal Server Error",
         "Житомир": "HTTP Error 500: Internal Server Error",
-        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
+        "Запоріжжя": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -138,12 +138,9 @@
       ]
     },
     "obmenka-12": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://obmenka.sumy.ua/",
-      "settlements": [
-        "Суми"
-      ]
+      "status": "error",
+      "reason": "Expected cash price section missing",
+      "source": "https://obmenka.sumy.ua/"
     },
     "obmen-valut-9": {
       "status": "updated",
@@ -530,12 +527,9 @@
       ]
     },
     "garant-kyiv": {
-      "status": "updated",
-      "rows": 1,
-      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv",
-      "settlements": [
-        "Київ"
-      ]
+      "status": "error",
+      "reason": "No unambiguous UAH cash price",
+      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv"
     },
     "garant-irpin": {
       "status": "updated",
@@ -554,9 +548,12 @@
       ]
     },
     "obmenka-kharkov": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://kharkov.obmenka.ua/"
+      "status": "updated",
+      "rows": 2,
+      "source": "https://kharkov.obmenka.ua/",
+      "settlements": [
+        "Харків"
+      ]
     },
     "komin": {
       "source": "https://cib.com.ua/uk/converter-valut",
