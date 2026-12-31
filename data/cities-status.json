@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-31T18:14:01.884627+00:00",
-  "runId": "53014936765",
+  "checkedAt": "2026-12-31T19:11:00.538228+00:00",
+  "runId": "53022919470",
   "updated": 64,
   "total": 73,
-  "quoteRows": 570,
+  "quoteRows": 572,
   "settlements": 32,
   "failed": 9,
   "sources": {
@@ -83,10 +83,11 @@
     },
     "namomente": {
       "status": "updated",
-      "rows": 25,
+      "rows": 28,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Житомир",
+        "Дніпро",
+        "Запоріжжя",
         "Київ",
         "Кременчук",
         "Львів",
@@ -96,8 +97,7 @@
         "Чернівці"
       ],
       "cityErrors": {
-        "Дніпро": "HTTP Error 500: Internal Server Error",
-        "Запоріжжя": "HTTP Error 500: Internal Server Error",
+        "Житомир": "HTTP Error 500: Internal Server Error",
         "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
@@ -552,7 +552,7 @@
     },
     "garant-kyiv": {
       "status": "updated",
-      "rows": 3,
+      "rows": 2,
       "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv",
       "settlements": [
         "Київ"
