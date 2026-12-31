@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-30T23:32:15.172Z",
-  "runId": "52861719762",
+  "checkedAt": "2026-12-31T00:07:04.148Z",
+  "runId": "52867115788",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,29 +26,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "pravex": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "alliance": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "alliance": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "mtb": {
       "status": "updated",
@@ -133,5 +127,5 @@
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 19
 }
