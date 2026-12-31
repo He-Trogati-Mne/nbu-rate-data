@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-31T19:11:00.538228+00:00",
-  "runId": "53022919470",
+  "checkedAt": "2026-12-31T19:49:02.086914+00:00",
+  "runId": "53028105275",
   "updated": 64,
   "total": 73,
-  "quoteRows": 572,
+  "quoteRows": 569,
   "settlements": 32,
   "failed": 9,
   "sources": {
@@ -83,11 +83,10 @@
     },
     "namomente": {
       "status": "updated",
-      "rows": 28,
+      "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
         "Дніпро",
-        "Запоріжжя",
         "Київ",
         "Кременчук",
         "Львів",
@@ -98,6 +97,7 @@
       ],
       "cityErrors": {
         "Житомир": "HTTP Error 500: Internal Server Error",
+        "Запоріжжя": "HTTP Error 500: Internal Server Error",
         "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
