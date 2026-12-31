@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-31T06:10:02.478Z",
-  "runId": "52913304145",
+  "checkedAt": "2026-12-31T14:25:28.586Z",
+  "runId": "52980948342",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -38,12 +38,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "alliance": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "mtb": {
       "status": "updated",
       "primaryReason": "Не знайдено перевірених актуальних курсів USD/EUR у потрібному блоці",
@@ -59,17 +53,17 @@
       "rateType": "cash",
       "rateDate": null
     },
+    "alliance": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "radabank": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "procredit": {
-      "status": "not_updated",
-      "primaryReason": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile: HTTP 571",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "unex": {
       "status": "not_updated",
@@ -83,6 +77,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "procredit": {
+      "status": "not_updated",
+      "primaryReason": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile: HTTP 571",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "universal": {
       "status": "not_updated",
       "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
@@ -95,23 +95,11 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "agroprosperis": {
-      "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-31 банк не опублікував готівкові курси USD/EUR (прочерки)",
-      "attempts": [],
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2026-12-31 банк не опублікував готівкові курси USD/EUR (прочерки)"
-    },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "family": {
       "status": "delegated",
@@ -124,8 +112,14 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
-  "total": 19
+  "total": 18
 }
