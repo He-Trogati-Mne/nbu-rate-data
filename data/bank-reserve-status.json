@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-31T03:20:25.895Z",
-  "runId": "52892587444",
+  "checkedAt": "2026-12-31T05:36:47.549Z",
+  "runId": "52909309224",
   "updated": 2,
   "banks": {
     "raif": {
@@ -79,14 +79,13 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "agroprosperis": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
-    },
-    "metabank": {
-      "status": "not_updated",
-      "reason": "https://www.mbank.com.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
       "attempts": 1
     }
   },
