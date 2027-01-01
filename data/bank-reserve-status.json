@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-01T01:04:38.300Z",
-  "runId": "53066059606",
+  "checkedAt": "2027-01-01T01:50:55.188Z",
+  "runId": "53071391560",
   "updated": 2,
   "banks": {
     "raif": {
@@ -17,6 +17,12 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
+    },
+    "radabank": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -55,17 +61,6 @@
       "reason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": 1
     },
-    "globus": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://globusbank.com.ua/"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
-    },
     "unex": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -83,6 +78,11 @@
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
+    },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
     }
   },
   "status": "finished"

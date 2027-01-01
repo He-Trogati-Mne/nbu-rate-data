@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T01:07:03.055Z",
+  "updatedAt": "2027-01-01T01:53:15.710Z",
   "source": "https://minfin.com.ua/ua/currency/auction/",
   "note": "Адреси з оголошень; не підтвердження ліцензії, наявності валют або актуального курсу.",
   "data": [
@@ -12,18 +12,37 @@
       "sources": [
         "https://minfin.com.ua/ua/currency/auction/exchanger/czk/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/eur/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/try/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/usd/buy/all/"
       ],
       "currencies": [
         "CZK",
         "EUR",
+        "TRY",
         "USD"
       ],
-      "lastSeenAt": "2027-01-01T01:07:03.055Z",
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
       "id": "0fa3eb5f5ef9192af83cffd0",
       "provider": "minfin.com.ua",
       "kind": "exchange",
       "firstSeenAt": "2026-12-31T19:53:48.552Z"
+    },
+    {
+      "city": "kharkiv",
+      "settlement": "Харків",
+      "katottg": "UA63120270010096107",
+      "address": "просп. Гагаріна 177",
+      "sources": [
+        "https://minfin.com.ua/ua/currency/auction/exchanger/try/buy/all/"
+      ],
+      "currencies": [
+        "TRY"
+      ],
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
+      "id": "055f7c49e6b309fb460eaadb",
+      "provider": "minfin.com.ua",
+      "kind": "exchange",
+      "firstSeenAt": "2027-01-01T01:53:15.710Z"
     },
     {
       "city": "kyiv",
@@ -98,7 +117,7 @@
         "SEK",
         "USD"
       ],
-      "lastSeenAt": "2027-01-01T01:07:03.055Z",
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
       "id": "bedbabe93e31c624df38fda0",
       "provider": "minfin.com.ua",
       "kind": "exchange",
@@ -294,7 +313,7 @@
         "NOK",
         "SEK"
       ],
-      "lastSeenAt": "2027-01-01T01:07:03.055Z",
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
       "id": "e81424bc8eec4e5e8def1f36",
       "provider": "minfin.com.ua",
       "kind": "exchange",
@@ -387,7 +406,7 @@
         "TRY",
         "USD"
       ],
-      "lastSeenAt": "2027-01-01T01:07:03.055Z",
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
       "id": "74b5592b297fb30b5e544066",
       "provider": "minfin.com.ua",
       "kind": "exchange",
@@ -523,7 +542,7 @@
         "TRY",
         "USD"
       ],
-      "lastSeenAt": "2027-01-01T01:07:03.055Z",
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
       "id": "17b7750be5a84b00e30cab83",
       "provider": "minfin.com.ua",
       "kind": "exchange",
@@ -620,15 +639,17 @@
         "https://minfin.com.ua/ua/currency/auction/exchanger/cny/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/dkk/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/nok/buy/all/",
-        "https://minfin.com.ua/ua/currency/auction/exchanger/ron/buy/all/"
+        "https://minfin.com.ua/ua/currency/auction/exchanger/ron/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/try/buy/all/"
       ],
       "currencies": [
         "CNY",
         "DKK",
         "NOK",
-        "RON"
+        "RON",
+        "TRY"
       ],
-      "lastSeenAt": "2027-01-01T01:07:03.055Z",
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
       "id": "d47f1ba8fa65ca54fefc3659",
       "provider": "minfin.com.ua",
       "kind": "exchange",
@@ -695,13 +716,15 @@
       "address": "вул. Мельника 16",
       "sources": [
         "https://minfin.com.ua/ua/currency/auction/exchanger/huf/buy/all/",
-        "https://minfin.com.ua/ua/currency/auction/exchanger/sek/buy/all/"
+        "https://minfin.com.ua/ua/currency/auction/exchanger/sek/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/try/buy/all/"
       ],
       "currencies": [
         "HUF",
-        "SEK"
+        "SEK",
+        "TRY"
       ],
-      "lastSeenAt": "2026-12-28T03:20:14.185Z",
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
       "id": "ec803d2cd7c20ed3accb7ae0",
       "provider": "minfin.com.ua",
       "kind": "exchange",
@@ -734,16 +757,18 @@
         "https://minfin.com.ua/ua/currency/auction/exchanger/huf/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/nok/buy/all/",
         "https://minfin.com.ua/ua/currency/auction/exchanger/ron/buy/all/",
-        "https://minfin.com.ua/ua/currency/auction/exchanger/sek/buy/all/"
+        "https://minfin.com.ua/ua/currency/auction/exchanger/sek/buy/all/",
+        "https://minfin.com.ua/ua/currency/auction/exchanger/try/buy/all/"
       ],
       "currencies": [
         "DKK",
         "HUF",
         "NOK",
         "RON",
-        "SEK"
+        "SEK",
+        "TRY"
       ],
-      "lastSeenAt": "2026-12-28T03:20:14.185Z",
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
       "id": "4715bc396108045ecd38975f",
       "provider": "minfin.com.ua",
       "kind": "exchange",
@@ -822,7 +847,7 @@
         "TRY",
         "USD"
       ],
-      "lastSeenAt": "2027-01-01T01:07:03.055Z",
+      "lastSeenAt": "2027-01-01T01:53:15.710Z",
       "id": "edcecc26ef78f18c1a1663df",
       "provider": "minfin.com.ua",
       "kind": "exchange",
