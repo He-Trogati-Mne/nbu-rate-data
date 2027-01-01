@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-01T17:47:26.782Z",
-  "runId": "53175162749",
+  "checkedAt": "2027-01-01T19:00:17.501Z",
+  "runId": "53184103159",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,6 +26,12 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "a-bank": {
+      "status": "not_updated",
+      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
@@ -37,18 +43,6 @@
       "primaryReason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": [],
       "reason": "No fallback configured"
-    },
-    "globus": {
-      "status": "not_updated",
-      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     },
     "industrial": {
       "status": "delegated",
@@ -95,6 +89,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "universal": {
+      "status": "not_updated",
+      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
+      "attempts": [],
+      "reason": "Source access restricted; no retry"
+    },
     "mib": {
       "status": "not_updated",
       "primaryReason": "https://www.ii-bank.com.ua/uk/corporate-clients: robots.txt disallows collection",
@@ -106,12 +106,6 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "universal": {
-      "status": "not_updated",
-      "primaryReason": "https://www.universalbank.com.ua/: HTTP 403",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
     },
     "family": {
       "status": "delegated",
@@ -125,9 +119,15 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "piraeus": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://www.piraeusbank.ua/ua/kursy-valyut-dlya-operatsiy-iz-platizhnymy-kartkamy: page.goto: Navigation to \"https://www.piraeusbank.ua/ua/kursy-valyut-dlya-operatsiy-iz-platizhnymy-kartkamy\" is interrupted by another navigation to \"chrome-error://chromewebdata/\"",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
+    "sky": {
+      "status": "not_updated",
+      "primaryReason": "fetch failed",
       "attempts": [],
       "reason": "No fallback configured"
     }
