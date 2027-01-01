@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-01T01:50:55.155Z",
-  "runId": "53071391560",
+  "checkedAt": "2027-01-01T01:58:42.823Z",
+  "runId": "53072067668",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -32,17 +32,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "alliance": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "alliance": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "mtb": {
       "status": "updated",
@@ -65,6 +65,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "procredit": {
+      "status": "not_updated",
+      "primaryReason": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile: HTTP 571",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "unex": {
       "status": "not_updated",
       "primaryReason": "https://unexbank.ua/: HTTP 403",
@@ -76,12 +82,6 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "procredit": {
-      "status": "not_updated",
-      "primaryReason": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile: HTTP 571",
-      "attempts": [],
-      "reason": "No fallback configured"
     },
     "universal": {
       "status": "not_updated",
