@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2027-01-01T06:39:18.856Z",
-  "runId": "53101405386",
-  "updated": 2,
+  "checkedAt": "2027-01-01T07:26:31.944Z",
+  "runId": "53106338187",
+  "updated": 3,
   "banks": {
     "raif": {
       "status": "not_updated",
@@ -17,12 +17,6 @@
       "status": "not_updated",
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
-    },
-    "radabank": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://www.radabank.com.ua/"
     },
     "altbank": {
       "status": "not_updated",
@@ -56,10 +50,22 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "piraeus": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.piraeusbank.ua/"
+    },
     "alliance": {
       "status": "not_updated",
       "reason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": 1
+    },
+    "globus": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://globusbank.com.ua/"
     },
     "procredit": {
       "status": "updated",
@@ -71,6 +77,11 @@
       "status": "skipped",
       "reason": "restricted or no approved source"
     },
+    "komin": {
+      "status": "not_updated",
+      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": 1
+    },
     "universal": {
       "status": "skipped",
       "reason": "restricted or no approved source"
@@ -78,15 +89,6 @@
     "mib": {
       "status": "skipped",
       "reason": "restricted or no approved source"
-    },
-    "agroprosperis": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "komin": {
-      "status": "not_updated",
-      "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": 1
     }
   },
   "status": "finished"
