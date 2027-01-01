@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2027-01-01T05:18:55.430162+00:00",
-  "runId": "53093539725",
-  "updated": 63,
+  "checkedAt": "2027-01-01T06:02:28.889080+00:00",
+  "runId": "53097914985",
+  "updated": 62,
   "total": 73,
-  "quoteRows": 535,
+  "quoteRows": 532,
   "settlements": 31,
-  "failed": 10,
+  "failed": 11,
   "sources": {
     "piraeus": {
       "status": "error",
@@ -72,7 +72,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Запоріжжя",
+        "Івано-Франківськ",
         "Київ",
         "Кременчук",
         "Львів",
@@ -84,7 +84,7 @@
       "cityErrors": {
         "Дніпро": "HTTP Error 500: Internal Server Error",
         "Житомир": "HTTP Error 500: Internal Server Error",
-        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
+        "Запоріжжя": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -151,12 +151,9 @@
       ]
     },
     "obmen-20": {
-      "status": "updated",
-      "rows": 3,
-      "source": "https://www.obmen.zp.ua/",
-      "settlements": [
-        "Запоріжжя"
-      ]
+      "status": "error",
+      "reason": "Expected cash price section missing",
+      "source": "https://www.obmen.zp.ua/"
     },
     "grand-24": {
       "status": "error",
