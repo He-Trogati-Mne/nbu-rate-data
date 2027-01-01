@@ -1,8 +1,14 @@
 {
-  "checkedAt": "2027-01-01T19:45:09.787Z",
-  "runId": "53189507346",
+  "checkedAt": "2027-01-01T20:27:37.438Z",
+  "runId": "53194629680",
   "banks": {
     "raif": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
+    },
+    "pivdenny": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
@@ -13,12 +19,6 @@
       "primaryReason": "https://about.pumb.ua/info/currency_converter: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
-    },
-    "pivdenny": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
     },
     "lviv": {
       "status": "not_updated",
@@ -32,17 +32,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "industrial": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
     "alliance": {
       "status": "not_updated",
       "primaryReason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": [],
       "reason": "No fallback configured"
+    },
+    "industrial": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "mtb": {
       "status": "updated",
@@ -101,12 +101,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -118,6 +112,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,

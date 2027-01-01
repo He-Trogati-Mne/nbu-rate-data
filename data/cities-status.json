@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2027-01-01T19:42:15.476987+00:00",
-  "runId": "53189507346",
+  "checkedAt": "2027-01-01T20:24:36.674910+00:00",
+  "runId": "53194629680",
   "updated": 59,
   "total": 73,
-  "quoteRows": 522,
+  "quoteRows": 525,
   "settlements": 31,
   "failed": 14,
   "sources": {
@@ -69,10 +69,11 @@
     },
     "namomente": {
       "status": "updated",
-      "rows": 25,
+      "rows": 28,
       "source": "https://namomente.ua/rates",
       "settlements": [
         "Дніпро",
+        "Запоріжжя",
         "Київ",
         "Кременчук",
         "Львів",
@@ -83,7 +84,6 @@
       ],
       "cityErrors": {
         "Житомир": "HTTP Error 500: Internal Server Error",
-        "Запоріжжя": "HTTP Error 500: Internal Server Error",
         "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
@@ -128,7 +128,7 @@
     },
     "obmenka-12": {
       "status": "error",
-      "reason": "<urlopen error [Errno -5] No address associated with hostname>",
+      "reason": "Expected cash price section missing",
       "source": "https://obmenka.sumy.ua/"
     },
     "obmen-valut-9": {
