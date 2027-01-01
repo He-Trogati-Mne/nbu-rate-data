@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-01T09:43:34.409Z",
-  "runId": "53120693380",
+  "checkedAt": "2027-01-01T10:03:49.522Z",
+  "runId": "53122607722",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -32,12 +32,6 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "piraeus": {
-      "status": "not_updated",
-      "primaryReason": "https://www.piraeusbank.ua/ua/kursy-valyut-dlya-operatsiy-iz-platizhnymy-kartkamy: HTTP 404",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "alliance": {
       "status": "not_updated",
       "primaryReason": "Не знайдено перевірених курсів після JavaScript",
@@ -65,11 +59,26 @@
       "rateType": "cash",
       "rateDate": null
     },
+    "globus": {
+      "status": "not_updated",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "procredit": {
       "status": "not_updated",
@@ -107,6 +116,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -118,14 +133,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
+  "updated": 2,
   "total": 19
 }

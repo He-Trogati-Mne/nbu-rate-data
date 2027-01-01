@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2027-01-01T09:41:22.700624+00:00",
-  "runId": "53120693380",
-  "updated": 62,
+  "checkedAt": "2027-01-01T10:00:42.594794+00:00",
+  "runId": "53122607722",
+  "updated": 61,
   "total": 73,
-  "quoteRows": 532,
+  "quoteRows": 536,
   "settlements": 31,
-  "failed": 11,
+  "failed": 12,
   "sources": {
     "piraeus": {
       "status": "error",
@@ -42,9 +42,12 @@
       ]
     },
     "radabank": {
-      "status": "error",
-      "reason": "robots.txt HTTP 403; source skipped",
-      "source": "https://www.radabank.com.ua/"
+      "status": "updated",
+      "rows": 3,
+      "source": "https://www.radabank.com.ua/",
+      "settlements": [
+        "Дніпро"
+      ]
     },
     "kredo": {
       "status": "updated",
@@ -69,10 +72,13 @@
     },
     "namomente": {
       "status": "updated",
-      "rows": 25,
+      "rows": 34,
       "source": "https://namomente.ua/rates",
       "settlements": [
+        "Івано-Франківськ",
         "Дніпро",
+        "Житомир",
+        "Запоріжжя",
         "Київ",
         "Кременчук",
         "Львів",
@@ -82,9 +88,6 @@
         "Чернівці"
       ],
       "cityErrors": {
-        "Житомир": "HTTP Error 500: Internal Server Error",
-        "Запоріжжя": "HTTP Error 500: Internal Server Error",
-        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -206,12 +209,9 @@
       ]
     },
     "cash47-38": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://cash47.com.ua/",
-      "settlements": [
-        "Мукачево"
-      ]
+      "status": "error",
+      "reason": "<urlopen error [Errno 101] Network is unreachable>",
+      "source": "https://cash47.com.ua/"
     },
     "kyt-kyt-obmin-kh-ua": {
       "status": "updated",
@@ -550,12 +550,9 @@
       ]
     },
     "topobmin-if": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://topobmin.com/",
-      "settlements": [
-        "Івано-Франківськ"
-      ]
+      "status": "error",
+      "reason": "<urlopen error [Errno 101] Network is unreachable>",
+      "source": "https://topobmin.com/"
     },
     "obmenka-kharkov": {
       "status": "error",
