@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-01T19:00:17.501Z",
-  "runId": "53184103159",
+  "checkedAt": "2027-01-01T19:45:09.787Z",
+  "runId": "53189507346",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -26,29 +26,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "a-bank": {
-      "status": "not_updated",
-      "primaryReason": "https://a-bank.com.ua/backend/api/v1/rates: HTTP 429",
-      "attempts": [],
-      "reason": "Source access restricted; no retry"
-    },
     "idea": {
       "status": "not_updated",
       "primaryReason": "https://ideabank.ua/uk/kurs-valyut: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "alliance": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "alliance": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "mtb": {
       "status": "updated",
@@ -107,6 +101,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -118,20 +118,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 1,
-  "total": 20
+  "total": 18
 }
