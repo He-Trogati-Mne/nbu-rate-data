@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-01T10:03:49.559Z",
-  "runId": "53122607722",
+  "checkedAt": "2027-01-01T17:47:26.815Z",
+  "runId": "53175162749",
   "updated": 2,
   "banks": {
     "raif": {
@@ -18,9 +18,15 @@
       "reason": "https://industrialbank.ua/ua/: HTTP 403",
       "attempts": 1
     },
+    "radabank": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://www.radabank.com.ua/"
+    },
     "altbank": {
       "status": "not_updated",
-      "reason": "https://altbank.ua/: robots.txt network: page.goto: Timeout 15000ms exceeded.",
+      "reason": "https://altbank.ua/: robots.txt HTTP 500",
       "attempts": 1
     },
     "avangard": {
@@ -38,46 +44,11 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
-    "pumb": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "lviv": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "idea": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "alliance": {
-      "status": "not_updated",
-      "reason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": 1
-    },
     "globus": {
       "status": "updated",
       "reason": null,
       "attempts": 1,
       "source": "https://globusbank.com.ua/"
-    },
-    "procredit": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile"
-    },
-    "unex": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "universal": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
-    },
-    "mib": {
-      "status": "skipped",
-      "reason": "restricted or no approved source"
     },
     "komin": {
       "status": "not_updated",
