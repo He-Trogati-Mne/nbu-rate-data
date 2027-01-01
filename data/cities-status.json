@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2027-01-01T22:10:39.608062+00:00",
-  "runId": "53207136104",
-  "updated": 59,
+  "checkedAt": "2027-01-01T23:31:41.762417+00:00",
+  "runId": "53216656955",
+  "updated": 60,
   "total": 73,
-  "quoteRows": 522,
+  "quoteRows": 526,
   "settlements": 31,
-  "failed": 14,
+  "failed": 13,
   "sources": {
     "piraeus": {
       "status": "error",
@@ -72,7 +72,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Дніпро",
+        "Івано-Франківськ",
         "Київ",
         "Кременчук",
         "Львів",
@@ -82,9 +82,9 @@
         "Чернівці"
       ],
       "cityErrors": {
+        "Дніпро": "HTTP Error 500: Internal Server Error",
         "Житомир": "HTTP Error 500: Internal Server Error",
         "Запоріжжя": "HTTP Error 500: Internal Server Error",
-        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
@@ -111,9 +111,12 @@
       ]
     },
     "obmen-pl": {
-      "status": "error",
-      "reason": "<urlopen error timed out>",
-      "source": "https://obmen.pl.ua/"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://obmen.pl.ua/",
+      "settlements": [
+        "Полтава"
+      ]
     },
     "obmenka-11": {
       "status": "updated",

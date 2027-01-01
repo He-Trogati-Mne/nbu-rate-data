@@ -1,14 +1,8 @@
 {
-  "checkedAt": "2027-01-01T22:13:32.198Z",
-  "runId": "53207136104",
+  "checkedAt": "2027-01-01T23:34:26.904Z",
+  "runId": "53216656955",
   "banks": {
     "raif": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
-    "pivdenny": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
@@ -19,6 +13,12 @@
       "primaryReason": "https://about.pumb.ua/info/currency_converter: HTTP 403",
       "attempts": [],
       "reason": "Source access restricted; no retry"
+    },
+    "pivdenny": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "lviv": {
       "status": "not_updated",
@@ -107,12 +107,6 @@
       "attempts": [],
       "reason": "Render collector"
     },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
-    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -124,6 +118,12 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "komin": {
+      "status": "not_updated",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
+      "attempts": [],
+      "reason": "Could not verify robots.txt"
     }
   },
   "updated": 1,
