@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-01T07:26:31.909Z",
-  "runId": "53106338187",
+  "checkedAt": "2027-01-01T09:20:19.316Z",
+  "runId": "53118067816",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -32,29 +32,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "piraeus": {
-      "status": "not_updated",
-      "primaryReason": "https://www.piraeusbank.ua/ua/kursy-valyut-dlya-operatsiy-iz-platizhnymy-kartkamy: HTTP 404",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "alliance": {
       "status": "not_updated",
       "primaryReason": "Не знайдено перевірених курсів після JavaScript",
       "attempts": [],
       "reason": "No fallback configured"
     },
-    "industrial": {
-      "status": "delegated",
-      "primaryReason": "Немає підтвердженої відповіді Render",
-      "attempts": [],
-      "reason": "Render collector"
-    },
     "globus": {
       "status": "not_updated",
       "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
+    },
+    "industrial": {
+      "status": "delegated",
+      "primaryReason": "Немає підтвердженої відповіді Render",
+      "attempts": [],
+      "reason": "Render collector"
     },
     "mtb": {
       "status": "updated",
@@ -142,5 +136,5 @@
     }
   },
   "updated": 2,
-  "total": 20
+  "total": 19
 }
