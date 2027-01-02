@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-02T17:26:16.096Z",
-  "runId": "53331336525",
+  "checkedAt": "2027-01-02T19:53:17.419Z",
+  "runId": "53349036644",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -32,17 +32,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "alliance": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
+    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
     },
-    "alliance": {
+    "globus": {
       "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "primaryReason": "https://globusbank.com.ua/: robots.txt network: page.goto: Timeout 30000ms exceeded.",
       "attempts": [],
-      "reason": "No fallback configured"
+      "reason": "Could not verify robots.txt"
     },
     "mtb": {
       "status": "updated",
@@ -60,10 +66,19 @@
       "rateDate": null
     },
     "radabank": {
-      "status": "delegated",
+      "status": "updated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
-      "reason": "Render collector"
+      "source": "https://www.radabank.com.ua/",
+      "via": "verified-city-adapter",
+      "currencies": [
+        "USD",
+        "EUR",
+        "PLN"
+      ],
+      "branch": "Головний банк, вул. В. Мономаха, 5",
+      "rateType": "cash",
+      "rateDate": null
     },
     "procredit": {
       "status": "not_updated",
@@ -95,17 +110,23 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
+    "agroprosperis": {
+      "status": "not_updated",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2027-01-02 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "attempts": [],
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2027-01-02 банк не опублікував готівкові курси USD/EUR (прочерки)"
+    },
     "avangard": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
     },
-    "agroprosperis": {
+    "komin": {
       "status": "not_updated",
-      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2027-01-02 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
-      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2027-01-02 банк не опублікував готівкові курси USD/EUR (прочерки)"
+      "reason": "Could not verify robots.txt"
     },
     "family": {
       "status": "delegated",
@@ -118,14 +139,8 @@
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
-    },
-    "komin": {
-      "status": "not_updated",
-      "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
-      "attempts": [],
-      "reason": "Could not verify robots.txt"
     }
   },
-  "updated": 1,
-  "total": 19
+  "updated": 2,
+  "total": 20
 }
