@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2027-01-01T23:34:26.952Z",
-  "runId": "53216656955",
-  "updated": 1,
+  "checkedAt": "2027-01-02T03:44:24.923Z",
+  "runId": "53243437164",
+  "updated": 2,
   "banks": {
     "raif": {
       "status": "not_updated",
@@ -48,6 +48,12 @@
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
+    },
+    "sky": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"

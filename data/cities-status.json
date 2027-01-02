@@ -1,16 +1,30 @@
 {
-  "checkedAt": "2027-01-01T23:31:41.762417+00:00",
-  "runId": "53216656955",
-  "updated": 60,
+  "checkedAt": "2027-01-02T03:41:41.779286+00:00",
+  "runId": "53243437164",
+  "updated": 61,
   "total": 73,
-  "quoteRows": 526,
-  "settlements": 31,
-  "failed": 13,
+  "quoteRows": 560,
+  "settlements": 32,
+  "failed": 12,
   "sources": {
     "piraeus": {
-      "status": "error",
-      "reason": "no verified branch rows",
-      "source": "https://www.piraeusbank.ua/ua/home/kursy-valyut"
+      "status": "updated",
+      "rows": 34,
+      "source": "https://www.piraeusbank.ua/ua/home/kursy-valyut",
+      "settlements": [
+        "Івано-Франківськ",
+        "Ірпінь",
+        "Вінниця",
+        "Дніпро",
+        "Житомир",
+        "Київ",
+        "Львів",
+        "Одеса",
+        "Харків",
+        "Хмельницький",
+        "Черкаси",
+        "Шпола"
+      ]
     },
     "poltava": {
       "status": "error",
@@ -72,7 +86,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Івано-Франківськ",
+        "Запоріжжя",
         "Київ",
         "Кременчук",
         "Львів",
@@ -84,7 +98,7 @@
       "cityErrors": {
         "Дніпро": "HTTP Error 500: Internal Server Error",
         "Житомир": "HTTP Error 500: Internal Server Error",
-        "Запоріжжя": "HTTP Error 500: Internal Server Error",
+        "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
       }
