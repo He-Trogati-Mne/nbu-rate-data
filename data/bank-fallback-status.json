@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-02T10:53:51.738Z",
-  "runId": "53286995701",
+  "checkedAt": "2027-01-02T17:26:16.096Z",
+  "runId": "53331336525",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -32,17 +32,17 @@
       "attempts": [],
       "reason": "Source access restricted; no retry"
     },
-    "alliance": {
-      "status": "not_updated",
-      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
-      "attempts": [],
-      "reason": "No fallback configured"
-    },
     "industrial": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
       "attempts": [],
       "reason": "Render collector"
+    },
+    "alliance": {
+      "status": "not_updated",
+      "primaryReason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": [],
+      "reason": "No fallback configured"
     },
     "mtb": {
       "status": "updated",
