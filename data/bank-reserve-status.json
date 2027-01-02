@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-02T03:44:24.923Z",
-  "runId": "53243437164",
+  "checkedAt": "2027-01-02T08:23:11.347Z",
+  "runId": "53271355721",
   "updated": 2,
   "banks": {
     "raif": {
@@ -44,16 +44,49 @@
       "reason": "https://tc-bank.com/ua/kursy-valyut.html: HTTP 403",
       "attempts": 1
     },
+    "pumb": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "lviv": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "idea": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "alliance": {
+      "status": "not_updated",
+      "reason": "Не знайдено перевірених курсів після JavaScript",
+      "attempts": 1
+    },
+    "procredit": {
+      "status": "updated",
+      "reason": null,
+      "attempts": 1,
+      "source": "https://procreditbank.com.ua/api/v1/currency/last?rate=mobile"
+    },
+    "unex": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "universal": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "mib": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
+    "agroprosperis": {
+      "status": "skipped",
+      "reason": "restricted or no approved source"
+    },
     "komin": {
       "status": "not_updated",
       "reason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": 1
-    },
-    "sky": {
-      "status": "updated",
-      "reason": null,
-      "attempts": 1,
-      "source": "https://api.sky.bank/currency/get-offices-currency-rates"
     }
   },
   "status": "finished"

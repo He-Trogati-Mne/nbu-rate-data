@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2027-01-02T03:44:24.873Z",
-  "runId": "53243437164",
+  "checkedAt": "2027-01-02T08:23:11.304Z",
+  "runId": "53271355721",
   "banks": {
     "raif": {
       "status": "delegated",
@@ -101,6 +101,12 @@
       "attempts": [],
       "reason": "Render collector"
     },
+    "agroprosperis": {
+      "status": "not_updated",
+      "primaryReason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2027-01-02 банк не опублікував готівкові курси USD/EUR (прочерки)",
+      "attempts": [],
+      "reason": "https://ap-bank.com/page/kurs-valjut-na-sogodni: на 2027-01-02 банк не опублікував готівкові курси USD/EUR (прочерки)"
+    },
     "family": {
       "status": "delegated",
       "primaryReason": "Немає підтвердженої відповіді Render",
@@ -118,12 +124,6 @@
       "primaryReason": "https://cib.com.ua/uk/converter-valut: robots.txt network: page.goto: Timeout 22000ms exceeded.",
       "attempts": [],
       "reason": "Could not verify robots.txt"
-    },
-    "sky": {
-      "status": "not_updated",
-      "primaryReason": "fetch failed",
-      "attempts": [],
-      "reason": "No fallback configured"
     }
   },
   "updated": 1,

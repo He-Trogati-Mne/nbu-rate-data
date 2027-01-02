@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2027-01-02T03:41:41.779286+00:00",
-  "runId": "53243437164",
-  "updated": 61,
+  "checkedAt": "2027-01-02T08:19:50.314537+00:00",
+  "runId": "53271355721",
+  "updated": 62,
   "total": 73,
-  "quoteRows": 560,
+  "quoteRows": 563,
   "settlements": 32,
-  "failed": 12,
+  "failed": 11,
   "sources": {
     "piraeus": {
       "status": "updated",
@@ -86,7 +86,7 @@
       "rows": 25,
       "source": "https://namomente.ua/rates",
       "settlements": [
-        "Запоріжжя",
+        "Дніпро",
         "Київ",
         "Кременчук",
         "Львів",
@@ -96,8 +96,8 @@
         "Чернівці"
       ],
       "cityErrors": {
-        "Дніпро": "HTTP Error 500: Internal Server Error",
         "Житомир": "HTTP Error 500: Internal Server Error",
+        "Запоріжжя": "HTTP Error 500: Internal Server Error",
         "Івано-Франківськ": "HTTP Error 500: Internal Server Error",
         "Кам’янське": "City heading mismatch",
         "Хмельницький": "City heading mismatch"
@@ -141,12 +141,9 @@
       ]
     },
     "obmenka-12": {
-      "status": "updated",
-      "rows": 4,
-      "source": "https://obmenka.sumy.ua/",
-      "settlements": [
-        "Суми"
-      ]
+      "status": "error",
+      "reason": "Expected cash price section missing",
+      "source": "https://obmenka.sumy.ua/"
     },
     "obmen-valut-9": {
       "status": "updated",
@@ -165,9 +162,12 @@
       ]
     },
     "obmen-20": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://www.obmen.zp.ua/"
+      "status": "updated",
+      "rows": 3,
+      "source": "https://www.obmen.zp.ua/",
+      "settlements": [
+        "Запоріжжя"
+      ]
     },
     "grand-24": {
       "status": "error",
@@ -549,13 +549,16 @@
     },
     "garant-kyiv": {
       "status": "error",
-      "reason": "Expected cash price section missing",
+      "reason": "No unambiguous UAH cash price",
       "source": "https://garant.money/uk-UA/gorod-kursov-valiut/kyiv"
     },
     "garant-irpin": {
-      "status": "error",
-      "reason": "Expected cash price section missing",
-      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/irpen"
+      "status": "updated",
+      "rows": 4,
+      "source": "https://garant.money/uk-UA/gorod-kursov-valiut/irpen",
+      "settlements": [
+        "Ірпінь"
+      ]
     },
     "topobmin-if": {
       "status": "updated",
